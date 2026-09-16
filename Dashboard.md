@@ -1,0 +1,29 @@
+# Dashboard
+
+`http://localhost:8766/` (stdlib HTTP, no dependencies), refreshes every
+second. Machine-readable snapshot: `/api/state`. Liveness probe:
+`/health` → `{status, uptime, players_online, memory_mb}`.
+
+## Panels
+
+- **World** — connected surface map (rooms + labeled exits); per-room
+  players (HP bars), NPCs (alive/dead/hp), ground loot. Dungeon instances
+  are NOT merged into the map (private per party).
+- **Market** — treasury, lifetime tax, open orders, buy/sell history.
+- **Dungeons** — world buffs, live bosses, per-instance floor progress.
+- **GM** — console on the loopback GM stream: reward gold/item, timed 2×
+  buffs, elite boss spawns, announcements, heals, teleports, slays, kicks;
+  autocomplete, presets, per-action tax previews.
+- **Performance** — one row per online client (score, kills, deaths,
+  gold, HP, room); all-time leaderboard; live command feed.
+- **History** — player-count + top-score line charts (30s sampling,
+  ~1hr buffer).
+- **Track character** — follow one character's recent actions (survives
+  busy servers, unlike the world feed).
+
+## Notes
+
+Telemetry knobs live in the "Telemetry + live dashboard" block of
+`server.py` (`HTTP_PORT`, `ACTIVITY_LOG_SIZE`, `TRACK_LOG_SIZE`,
+`SCORE_HISTORY_SIZE`). `TEXTMMO_VERBOSE=1` (as `start.bat` does) also
+prints every command, HTTP request, and connect/disconnect to console.

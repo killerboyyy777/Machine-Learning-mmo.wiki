@@ -1,0 +1,38 @@
+# Configuration
+
+Delete a key (or the whole file) to fall back to the built-in default.
+Both files are optional; per-key type coercion warns and keeps the
+default on failure.
+
+## `server_config.json` (game server)
+
+Sections and keys (see file for current values):
+
+- Scoring/economy/leveling/dungeon/quest constants (XP curve, level
+  bonuses, tax rate + minimum, market slots, dungeon scaling, quest
+  rewards/inputs).
+- Capacity: `MAX_TOTAL_CONNECTIONS`, `MAX_PLAYERS_PER_ROOM`,
+  `SCORES_SAVE_SECONDS`, `SCORE_ENTRY_MAX`, `SCORE_ENTRY_TTL_SECONDS`.
+
+## `ml/ml_config.json` (agent reward shaping)
+
+- `reward_shaping`: `SOCIAL_PER_ALLY`, `FORMATION_BONUS`,
+  `FORMATION_COOLDOWN_STEPS`, `XP_LEVEL_BONUS`, `ECON_INV_LAMBDA`.
+- `curriculum`: `CURRICULUM_THRESHOLDS` (score cutoffs for stages 1–3).
+
+## Environment variables
+
+| Variable | Effect |
+|---|---|
+| `TEXTMMO_GM_SEED` | Seed GM treasury gold at startup (tests use 700) |
+| `TEXTMMO_REQUIRE_TOKEN` | `1` requires a token on every login |
+| `TEXTMMO_MAX_CONNECTIONS` | Override connection cap (default 1000) |
+| `TEXTMMO_MAX_ROOM_PLAYERS` | Override per-room cap (default 12) |
+| `TEXTMMO_OUTBOUND_QUEUE` | Per-player outbound queue (default 64) |
+| `TEXTMMO_VERBOSE` | `1` logs every command/HTTP/connect event |
+| `TEXTMMO_LOG_FILE` | Append server stdout/stderr to a file |
+
+## Ports
+
+- `8765` game WebSocket · `8766` dashboard HTTP · `8767` GM stream
+  (loopback-only). All hardcoded; see [[Troubleshooting]] on conflicts.
