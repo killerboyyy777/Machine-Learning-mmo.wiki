@@ -35,4 +35,7 @@ Sections and keys (see file for current values):
 ## Ports
 
 - `8765` game WebSocket · `8766` dashboard HTTP · `8767` GM stream
-  (loopback-only). All hardcoded; see [[Troubleshooting]] on conflicts.
+  (loopback-only). Override via flags:
+  `python server.py --host 127.0.0.1 --port 8775 --http-port 8776
+  --gm-port 8777` (`--host` covers game + dashboard; GM stays
+  loopback-only regardless). See [[Troubleshooting]] on conflicts.
