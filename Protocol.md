@@ -4,6 +4,16 @@ Every message is JSON. Client → server messages have a `cmd` field;
 server → client messages have a `type` field. Directions use FULL names
 (`north`, not `n`; `up`/`down`/`enter` for dungeons).
 
+## Versioning
+
+Wire-protocol version is currently **1** (`PROTOCOL_VERSION` in both
+`server.py` and `ml_env.py` — they must match). Clients SHOULD send
+their version on login (`{"cmd": "login", "name": ..., "protocol_version":
+1}`); the server echoes its own version plus the client's in the
+`welcome` event. Mismatches only warn (the ML env reports
+`version_match` in step info) — old version-less clients keep working
+unchanged. Bump the constant on any breaking protocol change.
+
 ## Client commands
 
 ```json

@@ -109,12 +109,16 @@ optional `--baseline` runs the same seeds for a delta line:
 
 ```bash
 python -m torch_agents.eval --checkpoint torch_agents/ml_best.json --seeds 10
-python -m torch_agents.eval --checkpoint A.pt --baseline B.pt --seeds 10
+python -m torch_agents.eval --checkpoint A.pt --baseline B.pt --seeds 50
 ```
 
 Seeds control agent-side RNG only; the world is the shared persistent
-server, so treat scores as comparative. For publishable comparisons use
-`--seeds 50` (see issue: statistical tests).
+server, so treat scores as comparative. With `--baseline` and `--test
+ttest` (default), identical seeds give a paired comparison: mean diff,
+paired-t p-value, Cohen's d, 95% CI, and a SIGNIFICANT/INCONCLUSIVE
+verdict (needs ≥5 seeds; exact Student-t math, no scipy needed).
+`--out run.json` writes the full record (checkpoints, seeds, per-seed
+scores, comparison) for the experiment UI.
 
 ## Population-based training (conductor)
 
