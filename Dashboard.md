@@ -24,10 +24,21 @@ second. Machine-readable snapshot: `/api/state`. Liveness probe:
 ## Tabs
 
 **Overview** (default landing): health cards derived client-side from
-the snapshot (players, connections, treasury, orders, dungeons, uptime),
-trend charts, recent activity. Agents / Quests / Crafting / Config tabs
-are placeholders pointing at their issues until Phases 3-4 land them.
-Only the active tab renders each tick, so hidden tabs cost no DOM churn.
+the snapshot (players, connections, treasury, orders, lifetime trades,
+dungeons, uptime) plus a Healthy/Idle status pill, players/top-score/
+market-orders trend charts, and the last 10 activity entries. Agents /
+Quests / Crafting / Config tabs are placeholders pointing at their
+issues until Phases 3-4 land them. Only the active tab renders each
+tick, so hidden tabs cost no DOM churn.
+
+## World map v2
+
+Canvas 2D replacing the old SVG: same BFS-layered layout, drag to pan,
+wheel to zoom, click a room for a slide-in detail drawer (players, NPCs,
+items, gold, exits; live-refreshed while open). No quadtree, dirty
+rects, or rAF loop — 32 nodes redrawn per 1s tick is trivial; revisit if
+the map ever grows 10x. Rooms grid stays unvirtualized for the same
+reason.
 
 ## Notes
 
