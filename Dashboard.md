@@ -21,6 +21,14 @@ second. Machine-readable snapshot: `/api/state`. Liveness probe:
 - **Track character** — follow one character's recent actions (survives
   busy servers, unlike the world feed).
 
+## Tabs
+
+**Overview** (default landing): health cards derived client-side from
+the snapshot (players, connections, treasury, orders, dungeons, uptime),
+trend charts, recent activity. Agents / Quests / Crafting / Config tabs
+are placeholders pointing at their issues until Phases 3-4 land them.
+Only the active tab renders each tick, so hidden tabs cost no DOM churn.
+
 ## Notes
 
 Telemetry knobs live in the "Telemetry + live dashboard" block of
