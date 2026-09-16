@@ -13,7 +13,10 @@ second. Machine-readable snapshot: `/api/state`. Liveness probe:
 - **Dungeons** — world buffs, live bosses, per-instance floor progress.
 - **GM** — console on the loopback GM stream: reward gold/item, timed 2×
   buffs, elite boss spawns, announcements, heals, teleports, slays, kicks;
-  autocomplete, presets, per-action tax previews.
+  autocomplete, presets, per-action tax previews. **Loopback-only caveat:**
+  the GM stream binds `127.0.0.1`, so this tab works on the server machine
+  only — opening the dashboard from another LAN machine shows everything
+  except GM actions.
 - **Performance** — one row per online client (score, kills, deaths,
   gold, HP, room); all-time leaderboard; live command feed.
 - **History** — player-count + top-score line charts (30s sampling,

@@ -111,8 +111,9 @@ epsilon-greedy with linear decay.
   normalized prediction error rides the TD target with weight
   `rnd_lambda` (`--rnd-lambda 0` disables it fully). Tune `--rnd-lr`.
 - **Checkpoints** (`torch.save` format, separate from the linear JSON
-  weights): embed git SHA, config hash, obs/action dims, timestamp
-  (`checkpoint_version()`); old checkpoints warn instead of crashing.
+  weights): embed git SHA, config hash, obs/action dims, timestamp via
+  the shared `ml/versioning.py` (linear checkpoints carry the same
+  metadata); old checkpoints warn instead of crashing.
 
 ```bash
 python3 server.py                                  # terminal 1
@@ -150,8 +151,10 @@ episodes and minimum fitness delta so noise doesn't churn the population.
 Large-scale agent management: `Registry` (linear/torch pool with
 stable/experimental branches), `Supervisor` (per-task isolation, crash
 recovery, step watchdog, mixer + death-metric integration),
-`ChurnManager` (Poisson arrivals, geometric lifetimes, wave startup),
-`Mixer` (adaptive floor reallocation), `MetricsLogger` (JSONL),
+`ChurnManager` (Poisson arrivals, lifetimes counted in completed
+episodes via the supervisor hook, differential wave startup),
+`Mixer` (adaptive floor reallocation), `MetricsLogger` (JSONL with
+size rotation caps),
 `PBTManager`, and `runners.py` (`make_env_factory`,
 `make_linear_policy`, `make_torch_policy` — the seams that let the
 conductor actually run agents).

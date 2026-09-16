@@ -20,6 +20,13 @@ Sections and keys (see file for current values):
   `FORMATION_COOLDOWN_STEPS`, `XP_LEVEL_BONUS`, `ECON_INV_LAMBDA`.
 - `curriculum`: `CURRICULUM_THRESHOLDS` (score cutoffs for stages 1–3).
 
+## Scores backups
+
+Every save rotates `scores.json` → `scores.json.1` → `scores.json.2`
+(`SCORES_BACKUP_GENERATIONS`). Load prefers the primary file and falls
+back with a warning when it is missing or corrupt — one torn write can
+never lose the world.
+
 ## Environment variables
 
 | Variable | Effect |

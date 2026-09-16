@@ -40,10 +40,12 @@ traceback noise in the connection handler.
 
 ## Stale checkpoints
 
-Checkpoints embed git SHA, config hash, and obs/action dims
-(`checkpoint_version()`). Shape mismatches warn and start fresh instead
-of crashing. The repo's checked-in `ml_best.json` files predate the
-quest/curriculum expansions — expect the warning; retrain.
+Checkpoints are local-only (all `*weights.json`/`ml_best.json` are
+gitignored, none are shipped). Every save embeds git SHA, config hash,
+and obs/action dims via the shared `ml/versioning.py` (linear and torch
+alike). Shape mismatches warn and start fresh instead of crashing; git
+or config drift prints version notes. If you see the warning on a file
+you just trained, the env changed under it — retrain, don't fight it.
 
 ## Ports already in use
 
