@@ -80,6 +80,24 @@ just a comparison point for RL runs. Roles: gather→sell loop, dungeon
 clearer, market flipper (margin arbitrage), market maker (two-sided
 liquidity flow).
 
+## Agent plugins (`ml/plugins/`)
+
+Every agent ships as an `AgentPlugin`: subclass, set `name`/`agent_type`,
+declare `config_schema()`, implement `act(obs, agent_id, mask)` (learned)
+or `select(env)` (scripted). Built-ins (`linear`, `torch`, `gather`,
+`dungeon`, `market`, `maker`) are examples; drop any `*.py` with a
+`@register`ed subclass into `--plugin-dir` for custom kinds. The
+conductor runs weighted multi-kind slots:
+
+```bash
+python ml/conductor/soak.py --agents 30 --slot gather --slot dungeon \
+  --slot torch:checkpoint=X.pt,epsilon=0.1  # repeat a slot to weight it
+```
+
+`name:param=val` fills policy config; `env_*` keys
+(`env_reward_mode=...`) route to the env factory. Status and soak
+summaries break down alive/episodes/reward per agent type.
+
 ## PyTorch DQN (`torch_agents/dqn_agent.py`)
 
 3-layer MLP (128→128) with 5 heads: Q-values + gold/loot/market/quest
