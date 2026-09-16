@@ -16,6 +16,8 @@ python tests/test_curriculum.py    # stage gating + auto-advance
 python tests/test_rnd.py           # curiosity bonus/persistence (torch)
 python tests/test_runners.py       # env_factory + policies (torch)
 python tests/test_env_reset.py     # reset timeouts (no hangs)
+python tests/test_dashboard.py     # dashboard markup/JS consistency
+python tests/test_eval_stats.py    # paired stats + version handshake (torch import)
 python tests/test_persistence.py   # save/load round-trips (torch)
 ```
 
