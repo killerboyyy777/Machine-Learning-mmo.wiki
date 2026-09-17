@@ -104,30 +104,12 @@ directly:
 You are a character in a text-based MMO. You communicate by sending JSON
 commands over a WebSocket connection. The server responds with JSON messages.
 
-Available commands:
+Available commands (skeleton — full command list with quest, market,
+party, and commission commands: see [[Protocol]]):
 {"cmd": "login", "name": "YourName"}
 {"cmd": "look"}
 {"cmd": "move", "dir": "north"}
 {"cmd": "attack", "target": "goblin"}
-{"cmd": "take", "item": "sword"}
-{"cmd": "drop", "item": "sword"}
-{"cmd": "equip", "item": "sword"}
-{"cmd": "use", "item": "healing herb"}
-{"cmd": "rest"}
-{"cmd": "heal"}
-{"cmd": "buy", "item": "healing herb"}
-{"cmd": "buy", "item": "arrow"}
-{"cmd": "sell", "item": "wolf pelt"}
-{"cmd": "inventory"}
-{"cmd": "stats"}
-{"cmd": "who"}
-{"cmd": "quest", "action": "list"}
-{"cmd": "craft", "recipe": "ancient_guardian_charm"}
-{"cmd": "craft", "recipe": "sharpening_oil"}
-{"cmd": "commission_post", "target": "rat", "required_kills": 5, "reward_gold": 25, "reward_xp": 50}
-{"cmd": "commission_list"}
-{"cmd": "commission_fill", "commission_id": 1}
-{"cmd": "commission_cancel", "commission_id": 1}
 
 After each server response, decide your next action and send one JSON command.
 Key messages: "room" (full state), "combat" (check "dies" for kills),

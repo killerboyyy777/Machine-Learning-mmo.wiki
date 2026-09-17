@@ -90,7 +90,7 @@ or `select(env)` (scripted). Built-ins (`linear`, `torch`, `gather`,
 conductor runs weighted multi-kind slots:
 
 ```bash
-python ml/conductor/soak.py --agents 30 --slot gather --slot dungeon \
+python ml/conductor/soak.py --agents 50 --slot gather --slot dungeon \
   --slot torch:checkpoint=X.pt,epsilon=0.1  # repeat a slot to weight it
 ```
 

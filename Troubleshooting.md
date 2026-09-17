@@ -15,29 +15,6 @@ shows 0 connections, the agent tasks are wedged or dead: check
 `soak_status.jsonl` (`supervisor_running` vs `alive`, frozen `episodes`)
 and `soak.log` for tracebacks.
 
-## A run freezes a few minutes in
-
-Classic cause (fixed): `Mixer.rebalance()` used to loop forever on
-uniform reward signal — every floor over target pops onto itself. If you
-see 100%-CPU spin with a frozen status file on old code, update; the
-current donor/receiver pass always terminates.
-
-## Player count grows without bound
-
-Classic cause (fixed): stopping a task never closed its env, so each
-churn death left a ghost socket with a live reader — the server saw a
-healthy logged-in player forever. Rule of thumb: server `connections`
-should track conductor `alive`. If they diverge upward, check that task
-shutdown closes envs (`AgentTask.aclose`).
-
-## Agents can't (re)login: "already in use"
-
-A disconnect cleanup was skipped, leaking the name lock. Current code
-clears `logged_in` first and always pops the entry (`except
-BaseException` — `CancelledError` is not an `Exception`). If you see it:
-restart the server (locks are in-memory) and check `server.log` for
-traceback noise in the connection handler.
-
 ## Stale checkpoints
 
 Checkpoints are local-only (all `*weights.json`/`ml_best.json` are
