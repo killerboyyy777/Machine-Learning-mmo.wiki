@@ -67,7 +67,7 @@ incoming-damage reduction.
 Dungeons are **instanced and per-party**, not one shared map. The
 graveyard has an `enter` doorway. Entering auto-creates a solo party for
 you (or reuses your existing party) and instantiates a **private,
-infinitely-deep staircase** owned by that party: every member walks the
+50-floor staircase** owned by that party: every member walks the
 exact same floors, and other players/bots get their own instance. Floors
 are built lazily the first time anyone steps onto them.
 
@@ -84,8 +84,8 @@ Rules:
 - **The Warden of the Deep** holds the last floor (50): a single fixed
   boss (350 HP / 28 attack, 10-minute respawn) dropping a `Warden's
   Trophy` plus 150 gold. The trophy crafts into the **`Warden's Blade`**
-  (fixed 13 damage, best weapon in the game — 2× Iron Ore + Serpent
-  Scale, tier 4). No scaling blades exist; the stairs crumble below
+  (fixed 13 damage, best weapon in the game — 2× Serpent Scale + 2× Iron
+  Ore + resin, tier 4). No scaling blades exist; the stairs crumble below
   floor 50.
 - **Exit rules**: floor 1 **always** has an `up` exit back to the
   graveyard (the retreat path). Deeper floors show *no exits* until the
@@ -115,8 +115,9 @@ crafting, market trades, and quest turn-ins. The curve is closed-form:
 **+5 max HP and +1 attack** and fully heals you. Levels persist in
 `score_entries` (restored on login). XP is deliberately *not* multiplied
 by the variety/difficulty curves — score is the anti-grind metric, level
-is a loose progression metric. Tuning constants: `LEVEL_HP_PER_LEVEL`,
-`LEVEL_ATK_PER_LEVEL`, `XP_BASE`, `XP_GROWTH`.
+is a loose progression metric. Tuning constants
+(`LEVEL_HP_PER_LEVEL`, `LEVEL_ATK_PER_LEVEL`, `XP_BASE`, `XP_GROWTH`)
+live in `server_config.json`; see [[Configuration]].
 
 ## Player market & GM treasury
 
@@ -152,8 +153,8 @@ the same pattern — accept by the NPC, complete the objective, turn in by
 the NPC — and take a `quest` field (`guard_charm` default) to select which
 one. Send `{"cmd": "quest", "action": "list"}` any time to see every
 quest, its giver and room, and whether you hold it or it is ready to turn
-in. New quest givers only need a `QUEST_GIVERS` entry; killing one pays
-almost nothing (0.1 pts/XP, no gold), so farming givers is never worth it.
+in. New quest givers only need a `QUEST_GIVERS` entry; killing one costs
+score (−0.5, no XP or gold), so farming givers is never worth it.
 
 **1. Town Guard's charm quest** (`guard_charm`): accept in Town Square →
 craft the Ancient Guardian Charm (1× Treant Bark + 1× Troll Hide + 1×
@@ -170,11 +171,12 @@ Healing Herb → **20 XP, 10 gold, 8 score**. Repeatable.
 Ore + Mountain Berry) → **40 XP, 20 gold, 12 score**. Repeatable.
 
 Sister Maren also heals: `{"cmd": "heal"}` restores you fully, but only
-on her tile. `rest` (+5 HP anywhere) still works as field dressing.
+on her tile. `rest` (+5 HP in rest areas) still works as field dressing.
 
 Quest state rides along in `stats` events and persists in `scores.json`.
-Tuning constants live in the "Quests" block of `server.py` and are
-mirrored symbolically in `ml_env.py` (`QUESTS`). The `/api/state`
+Tuning constants live in the `quests` block of `server_config.json`
+(see [[Configuration]]) and are mirrored symbolically in `ml_env.py`
+(`QUESTS`). The `/api/state`
 snapshot exposes a `quests` section (catalog, live counts, lifetime
 completions, turn-ins/min).
 
@@ -193,7 +195,8 @@ The system resists grinding the same loop forever via two mechanics:
 - **Variety decay** — repeating the same actions multiplies gains down.
 - **Global difficulty curve** — marginal reward shrinks as total score grows.
 
-Tuning constants live at the top of `server.py`.
+Tuning constants live in `server_config.json` (see [[Configuration]]);
+`server.py` holds code fallbacks.
 
 ## Multiplayer mechanics
 

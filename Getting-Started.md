@@ -13,7 +13,7 @@ startup). On Windows you can also just run `start.bat` — it starts the
 engine, shows where to find the game and the dashboard, and turns on live
 console logging.
 
-Dungeons are **instanced**: a private, infinitely-deep staircase is created
+Dungeons are **instanced**: a private, 50-floor staircase is created
 per party the first time someone uses the `enter` doorway on the
 graveyard — see [[Game-Systems]] Parties & the dungeon.
 

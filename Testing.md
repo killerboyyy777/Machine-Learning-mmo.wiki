@@ -19,6 +19,7 @@ python tests/test_env_reset.py     # reset timeouts (no hangs)
 python tests/test_dashboard.py     # dashboard markup/JS consistency
 python tests/test_eval_stats.py    # paired stats + version handshake (torch import)
 python tests/test_persistence.py   # save/load round-trips (torch)
+python tests/test_scores_backup.py # scores rotation + recovery, server flags
 ```
 
 ## Live (needs a server)
@@ -44,6 +45,7 @@ while idling — the test re-syncs and retries).
   artifact; fails below the alive gate.
 - `release.yml`: tag `vX.Y` → smoke test → GitHub release.
 - `automerge.yml`: approves + auto-merges Dependabot patch/minor on
-  green CI. Majors need a human.
+  green CI. Majors need a human. Blocked until the repo is public/Pro
+  (allowlist + auto-merge don't apply on private free tier).
 - `release-drafter.yml`: rolling draft notes grouped by `area:*` labels.
 - Pre-commit (`.pre-commit-config.yaml`): black, ruff, mypy, fast tests.

@@ -54,13 +54,17 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "gather", "node": "pine_timber"}
 {"cmd": "commission_post", "target": "rat", "required_kills": 5, "reward_gold": 25, "reward_xp": 50}
 {"cmd": "commission_list"}
-{"cmd": "commission_fill", "commission_id": 42}   // pays only with verified kills of the target since posting (no self-fills); repeated poster+filler pairs earn diminishing rewards (escrow remainder sunk to treasury)
+{"cmd": "commission_fill", "commission_id": 42}   // pays only with verified kills of the target since posting (no self-fills, any letter case); repeated poster+filler pairs earn diminishing rewards (escrow remainder sunk to treasury). XP capped at 500/bounty, kills at 100.
 {"cmd": "commission_cancel", "commission_id": 42}
 {"cmd": "quest", "action": "list"}         // what quests exist, where, and their state
 {"cmd": "quest", "action": "accept"}       // Town Guard quest (default: guard_charm)
 {"cmd": "quest", "action": "turn_in"}
 {"cmd": "quest", "action": "accept", "quest": "delver"} // Depth Delver quest (clear floors)
 {"cmd": "quest", "action": "turn_in", "quest": "delver"}
+{"cmd": "quest", "action": "accept", "quest": "remedy"} // Sister Maren: bring 3x Healing Herb
+{"cmd": "quest", "action": "turn_in", "quest": "remedy"}
+{"cmd": "quest", "action": "accept", "quest": "tonic"}   // Sister Maren: brew 1x Fortitude Tonic
+{"cmd": "quest", "action": "turn_in", "quest": "tonic"}
 ```
 
 GM commands are only accepted on the dedicated loopback GM stream
@@ -91,7 +95,9 @@ Server → client messages have a `type` field:
 - `stats` — hp/max_hp/attack/gold/equipped weapon + `score`, `variety`,
   `level`, `xp`, `xp_to_next`, `party_size`, `inv`, `market_orders`, and the
   quest flags (`quest_guard_active` / `guard_charm_crafted` for the charm
-  quest, `quest_delver_active` / `quest_delver_ready` for the delver quest).
+  quest, `quest_delver_active` / `quest_delver_ready` for the delver quest,
+  `quest_remedy_active` / `quest_remedy_ready` and `quest_tonic_active` /
+  `quest_tonic_ready` for Sister Maren's quests).
 - `score` — sent when your score changes.
 - `xp` — sent when your XP changes (gained/total/reason).
 - `level_up` — you leveled up (+5 max HP, +1 attack, full heal).
