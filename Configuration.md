@@ -53,6 +53,7 @@ never lose the world.
 | `TEXTMMO_OUTBOUND_QUEUE` | Per-player outbound queue (default 64) |
 | `TEXTMMO_VERBOSE` | `1` logs every command/HTTP/connect event |
 | `TEXTMMO_LOG_FILE` | Append server stdout/stderr to a file |
+| `TEXTMMO_GM_HOST` | GM bind (default `127.0.0.1`; compose sets `0.0.0.0` for intra-network reachability) |
 
 ## Ports
 
@@ -60,4 +61,4 @@ never lose the world.
   (loopback-only). Override via flags:
   `python server.py --host 127.0.0.1 --port 8775 --http-port 8776
   --gm-port 8777` (`--host` covers game + dashboard; GM stays
-  loopback-only regardless). See [[Troubleshooting]] on conflicts.
+  loopback-only by default). See [[Troubleshooting]] on conflicts.
