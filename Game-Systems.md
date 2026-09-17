@@ -76,7 +76,12 @@ Rules:
 - **Auto-party**: solo players enter alone; parties enter together and
   share one instance. `party_invite`/`party_accept`/`party_leave`/
   `party_info` manage membership (max `PARTY_MAX_MEMBERS` = 4). Leaving a
-  solo party destroys its dungeon instance.
+  solo party destroys its dungeon instance. Leaving (or switching away
+  from) a party whose dungeon still has live guards stamps a 60s
+  re-entry delay (`DUNGEON_REENTER_DELAY_SECONDS`) — quit-and-re-enter
+  no longer mints a fresh Floor 1 on demand, which closes Floor-1 reset
+  farming. Clean leaves and disconnects from cleared instances stamp
+  nothing.
 - **Enemies scale without bound — until floor 50.** HP grows `×1.35` per
   floor, attack `×1.5`, and guard count rises 1→4. Kills drop a `Dungeon
   Relic` worth more each floor. There is no level cap; nobody can farm it
@@ -112,12 +117,13 @@ moves.
 Characters earn XP from kills, room discovery, dungeon floor clears,
 crafting, market trades, and quest turn-ins. The curve is closed-form:
 `xp_to_next(level) = round(100 × 1.5^(level-1))`. Leveling up grants
-**+5 max HP and +1 attack** and fully heals you. Levels persist in
-`score_entries` (restored on login). XP is deliberately *not* multiplied
-by the variety/difficulty curves — score is the anti-grind metric, level
-is a loose progression metric. Tuning constants
-(`LEVEL_HP_PER_LEVEL`, `LEVEL_ATK_PER_LEVEL`, `XP_BASE`, `XP_GROWTH`)
-live in `server_config.json`; see [[Configuration]].
+**+5 max HP and +1 attack** and restores that much HP (not a full heal;
+login still fully restores). Levels persist in `score_entries`
+(restored on login). XP scales by the same variety × difficulty curve as
+score, so repeat-loop XP farms decay exactly like score farms (reported
+gains are post-curve). Tuning constants (`LEVEL_HP_PER_LEVEL`,
+`LEVEL_ATK_PER_LEVEL`, `XP_BASE`, `XP_GROWTH`) live in
+`server_config.json`; see [[Configuration]].
 
 ## Player market & GM treasury
 
@@ -130,10 +136,12 @@ in the world**:
   (offline sellers are credited a `gold_bank` paid out on their next
   login), and puts the item in your inventory. With no `id` it auto-buys
   the cheapest affordable order.
-- Every completed sale pays `TAX_RATE` (10%, minimum `TAX_MINIMUM` = 1
-  gold) into the **GM treasury** (`tax_treasury`), tracked separately
-  from the lifetime stat (`tax_collected_lifetime`). An operator can seed
-  initial liquidity with `TEXTMMO_GM_SEED=<gold>`.
+- Every completed sale pays `TAX_RATE` into the **GM treasury**
+  (`tax_treasury`), tracked separately from the lifetime stat
+  (`tax_collected_lifetime`). Rounding is commercial half-up (not
+  banker's half-even), minimum `TAX_MINIMUM` = 1 gold, and the tax never
+  takes the whole price — 1g trades pay the seller in full at 0 tax. An
+  operator can seed initial liquidity with `TEXTMMO_GM_SEED=<gold>`.
 - Each seller holds at most `MARKET_ORDER_SLOTS_BASE` (3) open orders.
   Extra stall slots are bought with `market_expand`: the fee doubles per
   slot (50g, 100g, 200g, …) and goes to the GM treasury, so big traders
@@ -154,7 +162,9 @@ the NPC — and take a `quest` field (`guard_charm` default) to select which
 one. Send `{"cmd": "quest", "action": "list"}` any time to see every
 quest, its giver and room, and whether you hold it or it is ready to turn
 in. New quest givers only need a `QUEST_GIVERS` entry; killing one costs
-score (−0.5, no XP or gold), so farming givers is never worth it.
+score (−0.5, no XP or gold), so farming givers is never worth it. Quest
+givers cannot be attacked by players at all (town protection); GM slay
+still works for stuck NPCs.
 
 **1. Town Guard's charm quest** (`guard_charm`): accept in Town Square →
 craft the Ancient Guardian Charm (1× Treant Bark + 1× Troll Hide + 1×

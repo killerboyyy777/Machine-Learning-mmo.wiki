@@ -52,7 +52,8 @@ Constructor flag `reward_mode` (same obs/actions, reward only):
   (per-ally bonus while grouped, one-time formation bonus on joining a
   party, both diminish-scaled).
 - `"xp"`: raw XP gained + `XP_LEVEL_BONUS` per level-up. Pure
-  combat/quest signal, ignores gold.
+  combat/quest signal, ignores gold. (Server-side XP already reflects
+  variety/diminish grind decay, so the purity is over post-curve gains.)
 - `"econ"`: `gold_delta` + `ECON_INV_LAMBDA` × merchant-value delta of
   carried items. Pure market/craft/loot signal, ignores XP.
 
