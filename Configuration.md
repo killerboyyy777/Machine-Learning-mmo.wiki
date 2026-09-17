@@ -13,6 +13,21 @@ Sections and keys (see file for current values):
   rewards/inputs).
 - Capacity: `MAX_TOTAL_CONNECTIONS`, `MAX_PLAYERS_PER_ROOM`,
   `SCORES_SAVE_SECONDS`, `SCORE_ENTRY_MAX`, `SCORE_ENTRY_TTL_SECONDS`.
+- Commissions/market/party: `COMMISSION_MAX_XP`, `COMMISSION_MAX_KILLS`,
+  `COMMISSION_MAX_OPEN_PER_POSTER` (5), `COMMISSION_COLLAB_CAP`,
+  `COMMISSION_TTL_SECONDS`, `MARKET_ORDER_TTL_SECONDS`,
+  `PARTY_INVITE_TTL_SECONDS`. Boolean values accept `"true"/"1"/"yes"/
+  "on"` (anything else is false) — a string `"false"` never enables a
+  gate.
+
+### `--config` overlays
+
+`python server.py --config <path>` re-applies configuration from another
+file, leaving the prod `server_config.json` untouched. The soak overlay
+(`ml/conductor/soak_server_config.json`, never auto-loaded) compresses
+only time — market/invite/terminal-commission TTLs in minutes, caps at
+prod values — so expiry and prune paths fire inside a run. Never point a
+prod or training server at the overlay.
 
 ## `ml/ml_config.json` (agent reward shaping)
 

@@ -159,6 +159,10 @@ score (−0.5, no XP or gold), so farming givers is never worth it.
 **1. Town Guard's charm quest** (`guard_charm`): accept in Town Square →
 craft the Ancient Guardian Charm (1× Treant Bark + 1× Troll Hide + 1×
 Ectoplasm) → turn in for **50 XP, 25 gold, 15 score**. Repeatable.
+Turn-in (and the ready flag) requires the crafted flag *and* the charm
+in your inventory — like remedy/tonic gate on their inputs — so dropping
+or selling the charm blocks turn-in instead of consuming what you don't
+hold.
 
 **2. Depth Delver quest** (`delver`): accept (records cleared-floor
 baseline) → clear `QUEST_DELVER_FLOORS` (default 1) new floors → turn in

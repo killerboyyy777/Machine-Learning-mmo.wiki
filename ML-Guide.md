@@ -74,20 +74,22 @@ today's behavior, byte-identical.
 `ml_botfarm.py` runs N bots sharing one policy (`--bots 4`, staggered
 starts, best-policy promotion to `ml_best.json`).
 
-**Scripted baselines** (`--scripted gather|dungeon|market|maker|mixed`):
-fixed behavior-tree policies over the valid-action mask — no learning,
-just a comparison point for RL runs. Roles: gather→sell loop, dungeon
-clearer, market flipper (margin arbitrage), market maker (two-sided
-liquidity flow).
+**Scripted baselines** (`--scripted
+gather|dungeon|market|maker|commissioner|mixed`): fixed behavior-tree
+policies over the valid-action mask — no learning, just a comparison
+point for RL runs. Roles: gather→sell loop, dungeon clearer, market
+flipper (margin arbitrage), market maker (two-sided liquidity flow),
+commissioner (deterministic bounty post → kill → fill → cancel cycle, the
+regression driver for commission paths).
 
 ## Agent plugins (`ml/plugins/`)
 
 Every agent ships as an `AgentPlugin`: subclass, set `name`/`agent_type`,
 declare `config_schema()`, implement `act(obs, agent_id, mask)` (learned)
 or `select(env)` (scripted). Built-ins (`linear`, `torch`, `gather`,
-`dungeon`, `market`, `maker`) are examples; drop any `*.py` with a
-`@register`ed subclass into `--plugin-dir` for custom kinds. The
-conductor runs weighted multi-kind slots:
+`dungeon`, `market`, `maker`, `commissioner`) are examples; drop any
+`*.py` with a `@register`ed subclass into `--plugin-dir` for custom
+kinds. The conductor runs weighted multi-kind slots:
 
 ```bash
 python ml/conductor/soak.py --agents 50 --slot gather --slot dungeon \

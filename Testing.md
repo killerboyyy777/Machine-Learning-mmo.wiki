@@ -20,6 +20,7 @@ python tests/test_dashboard.py     # dashboard markup/JS consistency
 python tests/test_eval_stats.py    # paired stats + version handshake (torch import)
 python tests/test_persistence.py   # save/load round-trips (torch)
 python tests/test_scores_backup.py # scores rotation + recovery, server flags
+python tests/test_env_parsing.py   # commission-line parsing, pack-mask fidelity (no server)
 ```
 
 ## Live (needs a server)
@@ -41,8 +42,13 @@ while idling — the test re-syncs and retries).
 
 - `tests.yml`: offline job, live job (fresh server, seed 700),
   persistence job (torch), pip-audit job.
-- `soak.yml`: nightly 50-agent/1-hour conductor soak with metrics
-  artifact; fails below the alive gate.
+- `soak.yml`: nightly 50-agent/1-hour conductor soak on the short-TTL
+  overlay with mixed role slots (`linear`/`gather`/`dungeon`/`market`/
+  `maker`/`commissioner`); uploads metrics, status, `soak_report.json`
+  (server table sizes via loopback `gm_tables`, treasury values, log
+  error counts, per-type rewards), and the server log; fails below the
+  alive gate (the report is informational — the verdict stays
+  liveness-based until the snapshot catches a real drift).
 - `release.yml`: tag `vX.Y` → smoke test → GitHub release.
 - `automerge.yml`: approves + auto-merges Dependabot patch/minor on
   green CI. Majors need a human. Blocked until the repo is public/Pro

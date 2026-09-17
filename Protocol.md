@@ -54,7 +54,7 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "gather", "node": "pine_timber"}
 {"cmd": "commission_post", "target": "rat", "required_kills": 5, "reward_gold": 25, "reward_xp": 50}
 {"cmd": "commission_list"}
-{"cmd": "commission_fill", "commission_id": 42}   // pays only with verified kills of the target since posting (no self-fills, any letter case); repeated poster+filler pairs earn diminishing rewards (escrow remainder sunk to treasury). XP capped at 500/bounty, kills at 100.
+{"cmd": "commission_fill", "commission_id": 42}   // pays only with verified kills of the target since posting (no self-fills, any letter case); repeated poster+filler pairs earn diminishing rewards (escrow remainder sunk to treasury). XP capped at 500/bounty, kills at 100, max 5 open bounties per poster (poster identity is case-insensitive throughout).
 {"cmd": "commission_cancel", "commission_id": 42}
 {"cmd": "quest", "action": "list"}         // what quests exist, where, and their state
 {"cmd": "quest", "action": "accept"}       // Town Guard quest (default: guard_charm)
