@@ -9,7 +9,7 @@ Run everything from the repo root.
 `TextMMOEnv` is a thin Gym-style wrapper around the WebSocket protocol —
 an ML client is just another connection speaking the same JSON as any bot.
 It turns the protocol into fixed-size numeric observations and a small
-discrete action space (currently 175 observation dims, 49 actions).
+discrete action space (currently 181 observation dims, 53 actions).
 
 ```python
 import asyncio

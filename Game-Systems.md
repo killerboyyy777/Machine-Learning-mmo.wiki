@@ -89,8 +89,9 @@ Rules:
 - **The Warden of the Deep** holds the last floor (50): a single fixed
   boss (350 HP / 28 attack, 10-minute respawn) dropping a `Warden's
   Trophy` plus 150 gold. The trophy crafts into the **`Warden's Blade`**
-  (fixed 13 damage, best weapon in the game — 2× Serpent Scale + 2× Iron
-  Ore + resin, tier 4). No scaling blades exist; the stairs crumble below
+  (fixed 13 damage, best weapon in the game — 1× Warden's Trophy + 2× Iron
+  Ore + 1× Serpent Scale, tier 4; the Serpentbrand is the separate
+  mid-tier blade). No scaling blades exist; the stairs crumble below
   floor 50.
 - **Exit rules**: floor 1 **always** has an `up` exit back to the
   graveyard (the retreat path). Deeper floors show *no exits* until the
@@ -161,10 +162,11 @@ the same pattern — accept by the NPC, complete the objective, turn in by
 the NPC — and take a `quest` field (`guard_charm` default) to select which
 one. Send `{"cmd": "quest", "action": "list"}` any time to see every
 quest, its giver and room, and whether you hold it or it is ready to turn
-in. New quest givers only need a `QUEST_GIVERS` entry; killing one costs
-score (−0.5, no XP or gold), so farming givers is never worth it. Quest
-givers cannot be attacked by players at all (town protection); GM slay
-still works for stuck NPCs.
+in. New quest givers only need a `QUEST_GIVERS` entry. Quest givers
+cannot be attacked by players at all (town protection rejects the attack
+pre-damage); GM slay still works for stuck NPCs. (The old −0.5 score
+penalty branch still exists in the kill path but is unreachable via
+player attacks.)
 
 **1. Town Guard's charm quest** (`guard_charm`): accept in Town Square →
 craft the Ancient Guardian Charm (1× Treant Bark + 1× Troll Hide + 1×

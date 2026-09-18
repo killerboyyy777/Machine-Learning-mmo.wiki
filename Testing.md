@@ -21,6 +21,10 @@ python tests/test_eval_stats.py    # paired stats + version handshake (torch imp
 python tests/test_persistence.py   # save/load round-trips (torch)
 python tests/test_scores_backup.py # scores rotation + recovery, server flags
 python tests/test_env_parsing.py   # commission-line parsing, pack-mask fidelity (no server)
+python tests/test_plugins.py       # plugin registry, slots, arity
+python tests/test_training_loops.py # linear/torch update math (torch parts skip without it)
+python tests/test_conductor_run.py # supervised episodes end to end (fake envs)
+python tests/test_gm_unit.py       # gm_reward/gm_tables/gm_kick treasury flows (no server)
 ```
 
 ## Live (needs a server)
@@ -51,7 +55,7 @@ while idling — the test re-syncs and retries).
   liveness-based until the snapshot catches a real drift).
 - `release.yml`: tag `vX.Y` → smoke test → GitHub release.
 - `automerge.yml`: approves + auto-merges Dependabot patch/minor on
-  green CI. Majors need a human. Blocked until the repo is public/Pro
-  (allowlist + auto-merge don't apply on private free tier).
+  green CI. Majors need a human. (Repo is public, so allowlist +
+  auto-merge apply.)
 - `release-drafter.yml`: rolling draft notes grouped by `area:*` labels.
 - Pre-commit (`.pre-commit-config.yaml`): black, ruff, mypy, fast tests.

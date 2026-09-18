@@ -100,7 +100,7 @@ Server → client messages have a `type` field:
   `quest_tonic_ready` for Sister Maren's quests).
 - `score` — sent when your score changes.
 - `xp` — sent when your XP changes (gained/total/reason).
-- `level_up` — you leveled up (+5 max HP, +1 attack, full heal).
+- `level_up` — you leveled up (+5 max HP, +1 attack, and that much HP restored — not a full heal).
 - `combat` — a line of combat text (pattern-match `"dies"` for kills).
 - `message` — room events (someone arrived, left, spoke).
 - `death` — you died and respawned at start room.
