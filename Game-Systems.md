@@ -120,7 +120,8 @@ crafting, market trades, and quest turn-ins. The curve is closed-form:
 `xp_to_next(level) = round(100 × 1.5^(level-1))`. Leveling up grants
 **+5 max HP and +1 attack** and restores that much HP (not a full heal;
 login still fully restores). Levels persist in `score_entries`
-(restored on login). XP scales by the same variety × difficulty curve as
+(restored on login). Brand-new characters are staked **10 gold** on first
+login (`STARTING_GOLD` in `server_config.json`, once per score entry). XP scales by the same variety × difficulty curve as
 score, so repeat-loop XP farms decay exactly like score farms (reported
 gains are post-curve). Tuning constants (`LEVEL_HP_PER_LEVEL`,
 `LEVEL_ATK_PER_LEVEL`, `XP_BASE`, `XP_GROWTH`) live in
@@ -184,7 +185,7 @@ for **30 XP, 15 gold, 10 score**. Baseline resets, repeats forever.
 Healing Herb → **20 XP, 10 gold, 8 score**. Repeatable.
 
 **4. Sister Maren's tonic quest** (`tonic`): brew 1× Fortitude Tonic (Iron
-Ore + Mountain Berry) → **40 XP, 20 gold, 12 score**. Repeatable.
+Ore + Mountain Berry + Mountain Herb) → **40 XP, 20 gold, 12 score**. Repeatable.
 
 Sister Maren also heals: `{"cmd": "heal"}` restores you fully, but only
 on her tile. `rest` (+5 HP in rest areas) still works as field dressing.

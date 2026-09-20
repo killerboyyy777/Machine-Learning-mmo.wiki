@@ -18,6 +18,7 @@ python tests/test_runners.py       # env_factory + policies (torch)
 python tests/test_env_reset.py     # reset timeouts (no hangs)
 python tests/test_dashboard.py     # dashboard markup/JS consistency
 python tests/test_eval_stats.py    # paired stats + version handshake (torch import)
+python tests/test_farm_resume.py   # checkpoint resume: weights + training_steps survive restarts
 python tests/test_persistence.py   # save/load round-trips (torch)
 python tests/test_scores_backup.py # scores rotation + recovery, server flags
 python tests/test_env_parsing.py   # commission-line parsing, pack-mask fidelity (no server)
