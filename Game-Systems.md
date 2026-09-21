@@ -210,6 +210,11 @@ you fell** (pick it up with `{"cmd": "take", "item": "gold"}`), **10%
 vanishes permanently**, you keep the rest. The score penalty scales with
 what you lost: a flat 5.0 floor plus 0.1 per gold removed.
 
+> **PLANNED (post-v0.7.0, #334): wilderness rules.** Wild rooms will
+> additionally drop carried items on death (score scaled by floor value),
+> and wild entry will require level 2+. Safe lands keep the gold-only
+> rules above; starter weapon and purse stay immune everywhere.
+
 The system resists grinding the same loop forever via two mechanics:
 - **Variety decay** — repeating the same actions multiplies gains down.
 - **Global difficulty curve** — marginal reward shrinks as total score grows.
