@@ -4,6 +4,12 @@
 second. Machine-readable snapshot: `/api/state`. Liveness probe:
 `/health` → `{status, uptime, players_online, memory_mb}`.
 
+Two consoles share the port: `/` serves the original dashboard
+(`dashboard.html` — the **Panels** section below) while `/v2` serves
+the rebuild (`dashboard2.html` — **Tabs** and **World map v2**).
+Both read the same snapshot; the GM tab exists in both and only works
+on the server machine (loopback-only GM stream).
+
 ## Panels
 
 - **World** — connected surface map (rooms + labeled exits); per-room

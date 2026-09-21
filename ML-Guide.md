@@ -183,3 +183,55 @@ Exits nonzero when fewer than `--min-agents` are alive at the end.
 Writes `soak.log` (all output + crash tracebacks), `soak_status.jsonl`
 (periodic snapshots), `metrics.jsonl`, and the final registry. Nightly
 CI runs the 50-agent/1-hour config (`.github/workflows/soak.yml`).
+
+### Full operator flags (from `soak.py --help`)
+
+```
+usage: soak.py [-h] [--agents AGENTS] [--duration DURATION] [--url URL]
+               [--gm-url GM_URL] [--server-log SERVER_LOG]
+               [--base-dir BASE_DIR] [--min-agents MIN_AGENTS]
+               [--reward-mode {score,xp,econ}] [--max-steps MAX_STEPS]
+               [--step-timeout STEP_TIMEOUT] [--arrivals ARRIVALS]
+               [--lifetime LIFETIME] [--wave-size WAVE_SIZE]
+               [--wave-delay WAVE_DELAY] [--checkpoint CHECKPOINT]
+               [--slot SPEC] [--plugin-dir PLUGIN_DIR]
+               [--status-every STATUS_EVERY] [--status-file STATUS_FILE]
+               [--reset {none,lineage,cell,all}] [--resume | --no-resume]
+```
+
+- `--agents` (50) — population size.
+- `--duration` (3600.0) — run length, seconds.
+- `--url` — game server WebSocket.
+- `--gm-url` — loopback GM stream for the end-of-run tables snapshot.
+- `--server-log` — server stdout path; the report counts handler-error
+  lines and tracebacks in it when given.
+- `--base-dir` (`soak_run`) — registry, metrics, and status output dir.
+- `--min-agents` (40) — FAIL when fewer agents are alive at the end.
+- `--reward-mode` (score|xp|econ) — env reward shaping.
+- `--max-steps` (500) — env steps per episode (episodes drive
+  mixer/PBT/status).
+- `--step-timeout` (30.0) — hung `env.step` ends the episode instead
+  of wedging.
+- `--arrivals` (5) — arrivals per minute (episode-driven deaths run
+  ~2.2/min at 50 agents, so 2/min bleeds — 5 holds the cap with
+  headroom for churn dips; see #214).
+- `--lifetime` (15) — mean lifetime in completed episodes (~15
+  episodes sustains turnover in an hour).
+- `--wave-size` (10) / `--wave-delay` (2.0) — agents per startup wave,
+  seconds between waves.
+- `--checkpoint` — linear weights (default: `ml/ml_best.json` when
+  present).
+- `--slot` (repeatable) — agent slot `NAME[:key=val,...]` with `env_*`
+  keys routed to the env; repeat a slot to raise its weight. Example:
+  `--slot gather --slot torch:checkpoint=X,epsilon=0.1`.
+- `--plugin-dir` — extra directory of `AgentPlugin` *.py files.
+- `--status-every` (300.0) — seconds between status snapshots
+  (0 disables); `--status-file` — JSONL status log (default
+  `<base-dir>/soak_status.jsonl`).
+- `--reset` (none|lineage|cell|all) — pre-run wipe ladder over the
+  registry tree (#290): none resumes as-is (default); lineage forgets
+  ancestry; cell additionally forgets learned weights; all starts
+  fresh.
+- `--resume` / `--no-resume` — resume the previous run's population
+  (default on; `--no-resume` starts empty; `--reset all` implies
+  fresh).

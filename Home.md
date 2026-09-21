@@ -12,6 +12,8 @@ alike.
 
 ## Play the game
 
+- [[First-Session]] — a guided first ten minutes, every command walked
+- [[World-Map]] — all 32 rooms, key NPCs, shops, and loot
 - [[Game-Systems]] — equipment, carry cap, ammo, world-building,
   parties & instanced dungeons, leveling, market & treasury, quests,
   scoring, multiplayer rules, capacity limits, accounts & tokens

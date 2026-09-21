@@ -83,7 +83,13 @@ auth; the game port rejects all `gm_*` outright):
 {"cmd": "gm_teleport", "player": "Bob", "room": "market"}    // relocate (50 flat, surface only)
 {"cmd": "gm_slay", "target": "rat"}                          // kill an NPC anywhere (1 tax/HP, min 10)
 {"cmd": "gm_kick", "player": "Griefer", "reason": "spam"}    // disconnect (free)
+{"cmd": "gm_tables"}                                        // counts snapshot (no args)
 ```
+
+`gm_tables` answers with a `tables` message: `commissions_open`,
+`commissions_terminal`, `market_orders`, `pending_invites`,
+`dungeon_gold_keys`, `treasury`, `treasury_lifetime`, `players_online`.
+The soak harness reads it for end-of-run gates.
 
 ## Server messages
 

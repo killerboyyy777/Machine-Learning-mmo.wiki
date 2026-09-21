@@ -3,6 +3,9 @@
 ## Setup
 
 ```bash
+git clone https://github.com/killerboyyy777/Machine-Learning-mmo.git
+cd Machine-Learning-mmo
+python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
 python3 server.py
 ```
@@ -20,9 +23,36 @@ graveyard — see [[Game-Systems]] Parties & the dungeon.
 ## Play it yourself
 
 Any client is a WebSocket connection speaking JSON (see
-[[Protocol]] for the full reference). Type commands like `look`,
-`north`, `attack rat`, `take sword`, `equip sword` — interactively in
-your own client or scripted directly.
+[[Protocol]] for the full reference). Telnet and netcat cannot speak
+WebSocket, so talk to the server with Python (`websockets` ships with
+the requirements file) or straight from a browser console:
+
+```python
+import asyncio, json, websockets
+
+async def main():
+    async with websockets.connect("ws://localhost:8765") as ws:
+        await ws.send(json.dumps({"cmd": "login", "name": "YourName"}))
+        print(await ws.recv())  # stake message + welcome
+        await ws.send(json.dumps({"cmd": "look"}))
+        print(await ws.recv())  # room snapshot
+        # from here, send any command and print each reply:
+        # await ws.send(json.dumps({"cmd": "attack rat"}))
+
+asyncio.run(main())
+```
+
+```js
+// same, in a browser console (no install needed):
+const ws = new WebSocket("ws://localhost:8765");
+ws.onmessage = e => console.log(JSON.parse(e.data));
+ws.onopen = () => ws.send(JSON.stringify({cmd: "login", name: "YourName"}));
+// then: ws.send(JSON.stringify({cmd: "look"}))
+```
+
+Type commands like `look`, `north`, `attack rat`, `take sword`,
+`equip sword` — interactively in your own client or scripted directly.
+See [[First-Session]] for a guided first ten minutes.
 
 ## Live dashboard
 

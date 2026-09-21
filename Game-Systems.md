@@ -138,7 +138,8 @@ in the world**:
 - `market_buy` charges your gold, takes the tax, pays the seller
   (offline sellers are credited a `gold_bank` paid out on their next
   login), and puts the item in your inventory. With no `id` it auto-buys
-  the cheapest affordable order.
+  the cheapest affordable order. There is no bank UI or balance
+  readout — the payout simply arrives as gold on your next login.
 - Every completed sale pays `TAX_RATE` into the **GM treasury**
   (`tax_treasury`), tracked separately from the lifetime stat
   (`tax_collected_lifetime`). Rounding is commercial half-up (not

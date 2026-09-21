@@ -62,3 +62,20 @@ never lose the world.
   `python server.py --host 127.0.0.1 --port 8775 --http-port 8776
   --gm-port 8777` (`--host` covers game + dashboard; GM stays
   loopback-only by default). See [[Troubleshooting]] on conflicts.
+
+## Docker Compose (`compose.yaml`)
+
+- `server` — the engine; publishes host ports 8765 + 8766. The GM
+  port 8767 stays **inside** the compose network (`ws://server:8767`
+  for the soak service); publish it on the host only on trusted
+  machines (the stanza is commented in the file).
+- `botfarm` — 4 mixed-policy training bots (`BOTFARM_BOTS: -4`)
+  against the composed server.
+- `soak` profile (`docker compose --profile soak up soak`) — 6
+  agents / 120s / min 4, writing to `/tmp/soak_run`.
+- `torch-farm` profile — 2-agent PyTorch farm (builds with the
+  `INSTALL_TORCH` arg).
+- `scores.json` is ephemeral in compose (the volume line is
+  commented out); healthcheck hits `/health`. `TEXTMMO_GM_HOST`
+  is `0.0.0.0` inside the network so containers can reach each
+  other.
