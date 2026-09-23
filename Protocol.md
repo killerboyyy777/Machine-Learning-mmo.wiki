@@ -6,10 +6,10 @@ server → client messages have a `type` field. Directions use FULL names
 
 ## Versioning
 
-Wire-protocol version is currently **1** (`PROTOCOL_VERSION` in both
+Wire-protocol version is currently **2** (`PROTOCOL_VERSION` in both
 `server.py` and `ml_env.py` — they must match). Clients SHOULD send
 their version on login (`{"cmd": "login", "name": ..., "protocol_version":
-1}`); the server echoes its own version plus the client's in the
+2}`); the server echoes its own version plus the client's in the
 `welcome` event. Mismatches only warn (the ML env reports
 `version_match` in step info) — old version-less clients keep working
 unchanged. Bump the constant on any breaking protocol change.
@@ -103,13 +103,18 @@ Server → client messages have a `type` field:
   quest flags (`quest_guard_active` / `guard_charm_crafted` for the charm
   quest, `quest_delver_active` / `quest_delver_ready` for the delver quest,
   `quest_remedy_active` / `quest_remedy_ready` and `quest_tonic_active` /
-  `quest_tonic_ready` for Sister Maren's quests).
+  `quest_tonic_ready` for Sister Maren's quests), plus a `death_preview`
+  object (`risk_zone`, `gold_dropped`, `gold_lost`, `items_at_risk`,
+  `xp_loss_pct`, `xp_loss`, `level_after`) telegraphing the worst-case
+  death loss in your current room.
 - `score` — sent when your score changes.
 - `xp` — sent when your XP changes (gained/total/reason).
 - `level_up` — you leveled up (+5 max HP, +1 attack, and that much HP restored — not a full heal).
 - `combat` — a line of combat text (pattern-match `"dies"` for kills).
 - `message` — room events (someone arrived, left, spoke).
-- `death` — you died and respawned at start room.
+- `death` — you died and respawned at start room. Carries `gold_dropped`,
+  `gold_lost`, `items_dropped`, `xp_lost`, and `level` for the loss
+  accounting.
 - `party` — response to `party_info` (party id, leader, members, dungeon meta).
 - `market` — response to `market_list` (orders, treasury, tax rate + minimum).
 - `error` — invalid command (bad direction, missing target, etc).

@@ -126,7 +126,10 @@ TTL-evicted entries re-grant on return -- a ~10g/week welcome-back stipend at mo
 score, so repeat-loop XP farms decay exactly like score farms (reported
 gains are post-curve). Tuning constants (`LEVEL_HP_PER_LEVEL`,
 `LEVEL_ATK_PER_LEVEL`, `XP_BASE`, `XP_GROWTH`) live in
-`server_config.json`; see [[Configuration]].
+`server_config.json`; see [[Configuration]]. On death a character loses
+`XP_LOSS_PCT`% (5%) of their *total* XP, which de-levels them naturally
+when it crosses a threshold (no cap on levels lost, no separate
+de-level system).
 
 ## Player market & GM treasury
 
@@ -210,11 +213,14 @@ you fell** (pick it up with `{"cmd": "take", "item": "gold"}`), **10%
 vanishes permanently**, you keep the rest. The score penalty scales with
 what you lost: a flat 5.0 floor plus 0.1 per gold removed.
 
-> **PLANNED (post-v0.7.0, #334): wilderness rules.** A future wild
-> expansion (#336) will additionally drop carried items on death there
-> (score scaled by floor value), with level-gated entry. Safe lands keep
-> the gold-only rules above. No item immunity anywhere - protection is
-> positional (safe lands, gates), never item-based.
+> **Risk zones (#157):** in a room flagged `risk` in `world.json`, death
+> additionally scatters the unequipped pack as floor piles (up to
+> `DEATH_ITEM_DROP_PCT`% of it, floor value only), and that value joins the
+> score penalty. Equipped weapon/armor/offhand are protected (never
+> dropped); safe lands keep the gold-only rules above. No item immunity
+> anywhere — protection is positional (safe lands, risk gating), never
+> item-based. Every `stats` event carries a `death_preview` object
+> telegraphing the worst case in your current room.
 
 The system resists grinding the same loop forever via two mechanics:
 - **Variety decay** — repeating the same actions multiplies gains down.
