@@ -9,7 +9,10 @@ Run everything from the repo root.
 `TextMMOEnv` is a thin Gym-style wrapper around the WebSocket protocol —
 an ML client is just another connection speaking the same JSON as any bot.
 It turns the protocol into fixed-size numeric observations and a small
-discrete action space (currently 181 observation dims, 53 actions).
+ discrete action space (currently 182 observation dims, 53 actions).
+ The last observation dim is `adaptive_score`, a descent-readiness hint
+ (own level/gear/heals + dungeon floor vs personal death history) —
+ observation only, nothing gates on it.
 
 ```python
 import asyncio
@@ -76,19 +79,43 @@ today's behavior, byte-identical.
 starts, best-policy promotion to `ml_best.json`).
 
 **Scripted baselines** (`--scripted
-gather|dungeon|market|maker|commissioner|mixed`): fixed behavior-tree
-policies over the valid-action mask — no learning, just a comparison
-point for RL runs. Roles: gather→sell loop, dungeon clearer, market
-flipper (margin arbitrage), market maker (two-sided liquidity flow),
-commissioner (deterministic bounty post → kill → fill → cancel cycle, the
-regression driver for commission paths).
+gather|dungeon|market|maker|commissioner|quester|crafter|party_leader|mixed`):
+fixed behavior-tree policies over the valid-action mask — no learning,
+just a comparison point for RL runs. Roles: gather→sell loop, dungeon
+clearer (delver turn-ins are ready-gated, so active-but-unready falls
+through to descending), market flipper (margin arbitrage), market maker
+(two-sided liquidity flow), commissioner (deterministic bounty post →
+kill → fill → cancel cycle, the regression driver for commission
+paths), quester (guard/remedy/tonic accept-work-turn-in loop), crafter
+(gather-or-buy mats, craft by recipe, sell-or-use), party_leader (form
+party, invite, lead descents as a group).
+
+Explicit per-role counts via `--roles` (overrides `--scripted`):
+
+```bash
+python ml/ml_botfarm.py --bots 24 --roles gather:8,dungeon:4,market:3,maker:4,commissioner:2,flex:gather
+```
+
+`role:count` entries assign bots in order; `flex:role` fills any
+remainder (leftover bots round-robin without it). Unknown roles,
+duplicates, bad counts, or counts exceeding `--bots` fail cleanly via
+argparse. Without `--roles`, assignment is the legacy `--scripted`
+round-robin.
+
+Deadlock hardening: every scripted policy carries a stuck
+circuit-breaker — 15 consecutive same-action/same-state picks bans the
+action for 60 steps and escalates (heal → move away → look); `look`/`rest`
+are exempt safe idles. Broke makers (gold below the cheapest merchant
+price with nothing to sell/post/cancel) hold in place instead of
+random-move death loops, but still fight hostiles.
 
 ## Agent plugins (`ml/plugins/`)
 
 Every agent ships as an `AgentPlugin`: subclass, set `name`/`agent_type`,
 declare `config_schema()`, implement `act(obs, agent_id, mask)` (learned)
-or `select(env)` (scripted). Built-ins (`linear`, `torch`, `gather`,
-`dungeon`, `market`, `maker`, `commissioner`) are examples; drop any
+ or `select(env)` (scripted). Built-ins (`linear`, `torch`, `gather`,
+ `dungeon`, `market`, `maker`, `commissioner`, `quester`, `crafter`,
+ `party_leader`) are examples; drop any
 `*.py` with a `@register`ed subclass into `--plugin-dir` for custom
 kinds. The conductor runs weighted multi-kind slots:
 
@@ -102,6 +129,11 @@ python ml/conductor/soak.py --agents 50 --slot gather --slot dungeon \
 summaries break down alive/episodes/reward per agent type.
 
 ## PyTorch DQN (`torch_agents/dqn_agent.py`)
+
+Torch is an opt-in dependency: `requirements.txt` ships only
+`websockets` + `numpy`, while `requirements-train.txt` adds the CPU
+torch build (`torch==2.14.0+cpu`). The offline CI job runs without
+torch; torch-only suites skip cleanly.
 
 3-layer MLP (128→128) with 5 heads: Q-values + gold/loot/market/quest
 auxiliary predictors. Experience replay (10k), Huber TD loss,

@@ -77,11 +77,18 @@ Rules:
   share one instance. `party_invite`/`party_accept`/`party_leave`/
   `party_info` manage membership (max `PARTY_MAX_MEMBERS` = 4). Leaving a
   solo party destroys its dungeon instance. Leaving (or switching away
-  from) a party whose dungeon still has live guards stamps a 60s
-  re-entry delay (`DUNGEON_REENTER_DELAY_SECONDS`) — quit-and-re-enter
-  no longer mints a fresh Floor 1 on demand, which closes Floor-1 reset
-  farming. Clean leaves and disconnects from cleared instances stamp
-  nothing.
+  from) a party whose dungeon still has live guards stamps a re-entry
+  delay — quit-and-re-enter no longer mints a fresh Floor 1 on demand,
+  which closes Floor-1 reset farming. Clean leaves and disconnects from
+  cleared instances stamp nothing. **Death in a dungeon also stamps
+  abandon** (`respawn_player` calls `_stamp_dungeon_death`), so dying
+  no longer bypasses the delay (death-teleport closed).
+   - **Escalating cooldown**: base 60s (`DUNGEON_REENTER_DELAY_SECONDS`)
+   + 60s per consecutive death at depth
+   (`DUNGEON_REENTER_DELAY_GROWTH_SECONDS` = 60; delay = base +
+   (streak-1) x growth), resetting to base on a clear. Fresh characters
+   are expected to fail Floor 1; prepared (geared, leveled) characters
+   clear it — the dungeon is late-game content.
 - **Enemies scale without bound — until floor 50.** HP grows `×1.35` per
   floor, attack `×1.5`, and guard count rises 1→4. Kills drop a `Dungeon
   Relic` worth more each floor. There is no level cap; nobody can farm it
@@ -206,7 +213,10 @@ completions, turn-ins/min).
 
 Scores persist across restarts in `scores.json`. Points come from killing
 NPCs (weighted by difficulty) and discovering rooms, with a wealth-scaled
-penalty for death.
+penalty for death. Income-side tuning (#334): room discovery pays
+`DISCOVERY_POINTS` = 2 score + `DISCOVERY_XP` = 2 XP, and every
+`world.json` gather node pays score 1 — gather volume no longer dwarfs
+death cost the way the old 5/2 rates did.
 
 Death also splits your carried gold: **40% drops as a loose pile where
 you fell** (pick it up with `{"cmd": "take", "item": "gold"}`), **10%

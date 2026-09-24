@@ -46,14 +46,23 @@ while idling — the test re-syncs and retries).
 ## CI (`.github/workflows/`)
 
 - `tests.yml`: offline job, live job (fresh server, seed 700),
-  persistence job (torch), pip-audit job.
+  persistence job (torch), audit job (`pip-audit` on `requirements.txt`
+  every push/PR), lint job, node-harness job.
+- Lint gate (`tests.yml`, "no-new-violations black + ruff", vs the
+  merge-base with master): black must not go clean→dirty, ruff must not
+  gain violations, new files must be clean; mypy stays advisory (not
+  gated). Legacy files are exempt — only touched lines count.
 - `soak.yml`: nightly 50-agent/1-hour conductor soak on the short-TTL
-  overlay with mixed role slots (`linear`/`gather`/`dungeon`/`market`/
-  `maker`/`commissioner`); uploads metrics, status, `soak_report.json`
-  (server table sizes via loopback `gm_tables`, treasury values, log
-  error counts, per-type rewards), and the server log; fails below the
-  alive gate (the report is informational — the verdict stays
-  liveness-based until the snapshot catches a real drift).
+  overlay with `--slot` agent specs (default: one `linear` slot; repeat
+  a slot to weight it — see ML-Guide); uploads metrics, status,
+  `soak_report.json` (server table sizes via loopback `gm_tables`,
+  treasury values, log error counts, per-type rewards), and the server
+  log; fails below the alive gate (the report is informational — the
+  verdict stays liveness-based until the snapshot catches a real
+  drift).
+- `security.yml`: CodeQL (Python) on push/PR plus weekly schedule.
+- `security-weekly.yml`: schedule-only weekly `pip-audit` (push/PR
+  coverage already comes from the `tests.yml` audit job; #138).
 - `release.yml`: tag `vX.Y` → smoke test → GitHub release.
 - `automerge.yml`: approves + auto-merges Dependabot patch/minor on
   green CI. Majors need a human. (Repo is public, so allowlist +
