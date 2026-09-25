@@ -65,8 +65,9 @@ incoming-damage reduction.
 ## Parties & the dungeon
 
 Dungeons are **instanced and per-party**, not one shared map. The
-graveyard has an `enter` doorway. Entering auto-creates a solo party for
-you (or reuses your existing party) and instantiates a **private,
+graveyard has an `enter` doorway. Entering auto-creates a solo party
+for the entering character (or reuses its existing party) and
+instantiates a **private,
 50-floor staircase** owned by that party: every member walks the
 exact same floors, and other players/bots get their own instance. Floors
 are built lazily the first time anyone steps onto them.
@@ -105,7 +106,7 @@ Rules:
   floor is cleared — once you descend, you're committed to that floor. A
   cleared floor shows `up` (and `down` to the next one). Moving `up` from
   a deep uncleared floor is rejected with `The exit is sealed...`.
-- **You only see a floor once you're in it.** Room snapshots describe just
+- **Floors are visible only once entered.** Room snapshots describe just
   the room you're standing in; the next floor's layout, enemies, and loot
   are revealed only when you enter.
 - **Cleared floors stay open — until the guards respawn.** Guards always
@@ -199,7 +200,7 @@ Healing Herb → **20 XP, 10 gold, 8 score**. Repeatable.
 **4. Sister Maren's tonic quest** (`tonic`): brew 1× Fortitude Tonic (Iron
 Ore + Mountain Berry + Mountain Herb) → **40 XP, 20 gold, 12 score**. Repeatable.
 
-Sister Maren also heals: `{"cmd": "heal"}` restores you fully, but only
+Sister Maren also heals: `{"cmd": "heal"}` restores the character fully, but only
 on her tile. `rest` (+5 HP in rest areas) still works as field dressing.
 
 Quest state rides along in `stats` events and persists in `scores.json`.

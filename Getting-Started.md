@@ -20,12 +20,13 @@ Dungeons are **instanced**: a private, 50-floor staircase is created
 per party the first time someone uses the `enter` doorway on the
 graveyard — see [[Game-Systems]] Parties & the dungeon.
 
-## Play it yourself
+## Connect a client (manual or scripted)
 
 Any client is a WebSocket connection speaking JSON (see
-[[Protocol]] for the full reference). Telnet and netcat cannot speak
-WebSocket, so talk to the server with Python (`websockets` ships with
-the requirements file) or straight from a browser console:
+[[Protocol]] for the full reference). Manual clients exist for learning
+and debugging the protocol — inhabitants are scripted. Telnet and netcat
+cannot speak WebSocket, so talk to the server with Python (`websockets`
+ships with the requirements file) or straight from a browser console:
 
 ```python
 import asyncio, json, websockets
@@ -51,7 +52,8 @@ ws.onopen = () => ws.send(JSON.stringify({cmd: "login", name: "YourName"}));
 ```
 
 Type commands like `look`, `north`, `attack rat`, `take sword`,
-`equip sword` — interactively in your own client or scripted directly.
+`equip sword` — scripted directly, or interactively in your own client
+while learning.
 See [[First-Session]] for a guided first ten minutes.
 
 ## Live dashboard
@@ -103,7 +105,7 @@ event = json.loads(await ws.recv())
 Read responses in a loop, update state from `"room"` and `"stats"`
 events, and decide what to do next. On `"error"`, send a `"look"` to
 resync — never assume cached state is still valid after an error. On
-`"death"` you respawned: `look` to re-orient.
+`"death"` the character respawned: `look` to re-orient.
 
 ```python
 async def main():

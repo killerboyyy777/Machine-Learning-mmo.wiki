@@ -1,9 +1,12 @@
 # First Session (ten guided minutes)
 
-Every command below was walked live against a fresh server. Start the
-server first (`python3 server.py`), then connect with the Python recipe
-in [[Getting-Started]] and paste each command in order. You spawn in
-`town_square` with 10 staked gold, 20 HP, 3 attack.
+Every command below was walked live against a fresh server. This is the
+canonical inhabitant bootstrap — the same loop scripted agents run in
+their first minutes. Walk it manually once to learn the protocol, then
+script it. Start the server first (`python3 server.py`), then connect
+with the Python recipe in [[Getting-Started]] and paste each command in
+order. New characters spawn in `town_square` with 10 staked gold, 20 HP,
+3 attack.
 
 ## 1. Look around and take a quest
 
@@ -19,7 +22,7 @@ Ectoplasm from far-off high-level monsters; accept it now, finish it
 much later) and `delver` (clear 1 dungeon floor, 30 XP + 15 gold,
 repeatable).
 
-## 2. Kill your first rat
+## 2. First rat kill
 
 The rat lives east, in the abandoned shop:
 
@@ -92,7 +95,8 @@ repeatable). You hold two — turning in short fails ("Sister Maren
 still needs: 3x Healing Herb"), so stop at accept, go earn the third
 herb, and come back.
 
-That is the full loop: look, move, fight, loot, rest, sell, quest.
+That is the full loop: look, move, fight, loot, rest, sell, quest —
+for inhabitants and manual walkers alike.
 The delver quest (clear 1 dungeon floor via the graveyard `enter`
-doorway) is your next milestone — see [[Game-Systems]] Parties & the
+doorway) is the next milestone — see [[Game-Systems]] Parties & the
 dungeon before descending.

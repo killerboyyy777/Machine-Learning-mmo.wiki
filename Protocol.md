@@ -104,15 +104,15 @@ Server → client messages have a `type` field:
   quest, `quest_delver_active` / `quest_delver_ready` for the delver quest,
   `quest_remedy_active` / `quest_remedy_ready` and `quest_tonic_active` /
   `quest_tonic_ready` for Sister Maren's quests), plus a `death_preview`
-  object (`risk_zone`, `gold_dropped`, `gold_lost`, `items_at_risk`,
-  `xp_loss_pct`, `xp_loss`, `level_after`) telegraphing the worst-case
-  death loss in your current room.
-- `score` — sent when your score changes.
-- `xp` — sent when your XP changes (gained/total/reason).
-- `level_up` — you leveled up (+5 max HP, +1 attack, and that much HP restored — not a full heal).
+   object (`risk_zone`, `gold_dropped`, `gold_lost`, `items_at_risk`,
+   `xp_loss_pct`, `xp_loss`, `level_after`) telegraphing the worst-case
+   death loss in the character's current room.
+- `score` — sent when the character's score changes.
+- `xp` — sent when its XP changes (gained/total/reason).
+- `level_up` — the character leveled up (+5 max HP, +1 attack, and that much HP restored — not a full heal).
 - `combat` — a line of combat text (pattern-match `"dies"` for kills).
 - `message` — room events (someone arrived, left, spoke).
-- `death` — you died and respawned at start room. Carries `gold_dropped`,
+- `death` — the character died and respawned at start room. Carries `gold_dropped`,
   `gold_lost`, `items_dropped`, `xp_lost`, and `level` for the loss
   accounting.
 - `party` — response to `party_info` (party id, leader, members, dungeon meta).
