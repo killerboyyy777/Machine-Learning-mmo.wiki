@@ -26,6 +26,9 @@ python tests/test_plugins.py       # plugin registry, slots, arity
 python tests/test_training_loops.py # linear/torch update math (torch parts skip without it)
 python tests/test_conductor_run.py # supervised episodes end to end (fake envs)
 python tests/test_gm_unit.py       # gm_reward/gm_tables/gm_kick treasury flows (no server)
+python tests/test_snapshot_contract.py # /api/state shape pins (no server)
+python tests/test_snapshot_additions.py # snapshot additive-field pins (no server)
+python tests/test_training_health.py    # training-loop health gates (torch parts skip without it)
 ```
 
 ## Live (needs a server)
@@ -64,8 +67,10 @@ while idling — the test re-syncs and retries).
 - `security-weekly.yml`: schedule-only weekly `pip-audit` (push/PR
   coverage already comes from the `tests.yml` audit job; #138).
 - `release.yml`: tag `vX.Y` → smoke test → GitHub release.
-- `automerge.yml`: approves + auto-merges Dependabot patch/minor on
-  green CI. Majors need a human. (Repo is public, so allowlist +
+- `automerge.yml`: auto-merges Dependabot patch/minor on
+  green CI (its approve step is a no-op under current settings —
+  GitHub Actions may not approve PRs — so the merge itself does the
+  work). Majors need a human. (Repo is public, so allowlist +
   auto-merge apply.)
 - `release-drafter.yml`: rolling draft notes grouped by `area:*` labels.
 - Pre-commit (`.pre-commit-config.yaml`): black, ruff, mypy, fast tests.

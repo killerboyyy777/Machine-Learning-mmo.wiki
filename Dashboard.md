@@ -35,9 +35,32 @@ on the server machine (loopback-only GM stream).
 **Overview** (default landing): health cards derived client-side from
 the snapshot (players, connections, treasury, orders, lifetime trades,
 dungeons, uptime) plus a Healthy/Idle status pill, players/top-score/
-market-orders trend charts, and the last 10 activity entries. Agents /
-Quests / Crafting / Config tabs are placeholders pointing at their
-issues until Phases 3-4 land them. Only the active tab renders each
+market-orders trend charts, and the last 10 activity entries.
+
+**Runs** — lists every recorded training run; tick up to 24 to overlay
+them on one chart and diff them in a wide table. The column set follows
+the run kinds present, and each
+metric is ranked in the direction that is actually better. The comparison
+chart plots wall-clock time (or steps, when the runs log them) on the x
+axis — never the sample index, so runs sampled at different cadences are
+not miscompared; slots a run never recorded stay gaps, never invented
+values. `GET /api/runs` serves the same data (runs directory by name
+only, never an absolute path).
+
+**Config** — edits `server_config.json` and `ml/ml_config.json` in the
+browser: every tunable with type, range and help, override-vs-default
+flags, three presets (Balanced, Fast Training, Economy Focus) staged
+for review before Save. Writes need a loopback browser with a local
+`Origin`; from anywhere else the tab is read-only. Saves write to disk
+but apply on restart.
+
+**Agents** — a Start training panel that launches
+`torch_agents/torch_farm.py` without a terminal (agent count, step
+budget, seed, checkpoints, presets), showing pid, elapsed time and exit
+code; Stop signals exactly the started process. Same loopback rule as
+config writes; the reads stay LAN-visible.
+
+Only the active tab renders each
 tick, so hidden tabs cost no DOM churn.
 
 ## World map v2
