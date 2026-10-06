@@ -20,6 +20,40 @@ Rooms marked (R) are rest areas (`rest` works there).
   gather node.
 - `forge` (W) — inner forge. Soot imp (30 HP, hostile).
 
+## Guild hall
+
+- `guild_hall` (N, shelter) — the Adventurers Guild. The Guildmaster
+  (40 HP, non-hostile) posts standing bounties for the guild:
+  overpopulation culls, spike hunts, and undelved-dungeon contracts
+  (see [[Game-Systems]] Standing bounties). Indoor shelter — wild
+  rules do not apply here.
+
+## Wild frontier (wild rooms bite back)
+
+Rooms flagged `wild` add loss and reward pressure: death there drops
+more, but wild-only materials (`glacier_core` north, `abyssal_heart`
+south) feed the tier-6 recipes `stormforged_aegis` and
+`abyssal_warden_draught`. Chain rooms (shelter, 2 exits each) break
+the walks to the frontiers:
+
+- `summit_gatehouse` (S/N, shelter) — gatehouse on the north climb.
+- `howling_tunnel` (S/N, shelter) — wind-cut tunnel above the col.
+- `howling_col` (S/N/E, wild) — storm col. Tempest roc (95 HP,
+  hostile; drops `glacier_core`).
+- `glacier_crown` (S, wild) — ice crown. Glacier wyrm (105 HP,
+  hostile; drops `glacier_core`).
+- `windcarved_crag` (W, wild) — carved crag. Crag stalker (85 HP,
+  hostile; drops `glacier_core`).
+- `tideline_lighthouse` (N/S, shelter) — lighthouse on the south
+  shore walk.
+- `sunken_tunnel` (N/S, shelter) — drowned tunnel below the pools.
+- `sunken_reef` (N/S/W, wild) — sunken reef. Reef reaver (80 HP,
+  hostile; drops `abyssal_heart`).
+- `drowned_grotto` (N, wild) — drowned grotto. Abyssal maw (100 HP,
+  hostile; drops `abyssal_heart`).
+- `saltspray_bluff` (E, wild) — spray bluff. Dune lurker (75 HP,
+  hostile).
+
 ## Nature ring
 
 - `forest_edge` (S/N/E) — treeline. Wolf (18 HP, hostile).

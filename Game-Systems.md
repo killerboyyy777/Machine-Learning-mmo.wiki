@@ -121,6 +121,17 @@ the dungeon automatically: its observation/action space already includes
 the dungeon rooms, guards, relic/blade items, and the `enter`/`up`/`down`
 moves.
 
+## Wild rooms
+
+Rooms flagged `wild` in `world.json` are high-risk, high-reward ground:
+death there costs more (broader drops, larger score penalty), but only
+wild rooms drop `glacier_core` (north mobs) and `abyssal_heart` (south
+mobs) — the keys to the tier-6 recipes `stormforged_aegis` (armor) and
+`abyssal_warden_draught` (heal). `shelter` rooms (the guild hall and
+the four chain rooms) are indoor: wild rules never apply inside them.
+The ML observation carries `wild` + `shelter` flags per room. See
+[[World-Map]] for the frontier room list.
+
 ## Leveling & XP
 
 Characters earn XP from kills, room discovery, dungeon floor clears,
@@ -168,6 +179,26 @@ GM stream (`ws://127.0.0.1:8767`, loopback-only) that the dashboard's GM
 tab connects to. The game port rejects all `gm_*` commands. There is
 deliberately **no auth/token on GM actions** — the only gate is the
 loopback-only stream. See [[Protocol]] for the GM command list.
+
+Treasury sink: the treasury banks only up to `TREASURY_RESERVE`
+(500 gold); everything above the reserve is sunk (destroyed, still
+counted in lifetime takings), so long-run tax cannot inflate GM
+spending power without bound. Crossed orders also sweep: whenever a
+new bid meets or crosses the best ask (or vice versa), the engine
+clears every crossed pair at the resting side's price, so the book
+never holds a free arbitrage.
+
+## Standing bounties (Adventurers Guild)
+
+The Guildmaster in `guild_hall` posts standing bounties that renew on
+their own: **overpopulation culls** (a species overruns — kill N),
+**spike hunts** (a specific dangerous NPC), and **undelved contracts**
+(sponsor clears of fresh dungeon instances). Posting debits the
+treasury (escrow); expiry refunds it. Guild fills skip the collab
+diminish rule and the poster cut (the guild is not a person), and the
+name `Adventurers Guild` is reserved — no player can take it to steal
+a cancel refund. Like player bounties, each carries a `progress`
+summary and fills still verify from kill timestamps.
 
 ## Quests
 

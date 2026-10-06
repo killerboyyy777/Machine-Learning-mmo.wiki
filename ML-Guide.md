@@ -63,6 +63,15 @@ Constructor flag `reward_mode` (same obs/actions, reward only):
 Tuned via `ml_config.json`. See `info["reward_mode"]`,
 `info["xp_gained"]`, `info["inv_delta"]` per step.
 
+Custom formulas (`--reward-formula`, all trainers): a small DSL over
+the same per-step signals (`score`, `gold_delta`, `kills`, `deaths`,
+`formation`, …) with arithmetic, `min`/`max`/`floor`/`ceil`, and
+comparisons — e.g. `--reward-formula "score + 2*kills - 5*deaths"`.
+Formulas compile at construction (bad syntax fails fast, never
+mid-run); unknown names get did-you-mean hints; division by zero and
+`inf`/`nan` fall back to the mode reward instead of poisoning the
+update. Plugin authors can also supply a `reward` hook per agent.
+
 ## Curriculum
 
 Flags `curriculum_stage` (0–3) + `curriculum_auto`: progressive
@@ -145,6 +154,16 @@ epsilon-greedy with linear decay.
 - **Curiosity (RND)**: frozen random target vs trained predictor;
   normalized prediction error rides the TD target with weight
   `rnd_lambda` (`--rnd-lambda 0` disables it fully). Tune `--rnd-lr`.
+  The bonus follows a decay schedule (mirroring epsilon) so early
+  exploration gives way to exploitation; the schedule state persists
+  across checkpoint resume.
+- **Residual normalization**: per-batch advantage centering + scaling
+  (clipped) keeps TD targets scale-invariant across fast and slow
+  reward phases; degenerate batches keep the raw residual instead of
+  dividing by nothing. Disable with `--no-td-norm`.
+- **Training damage dampening**: `TRAINING_DAMAGE_FRACTION` scales
+  NPC damage to trainees so farms survive long enough to learn;
+  prod servers leave it at 1.0.
 - **Checkpoints** (`torch.save` format, separate from the linear JSON
   weights): embed git SHA, config hash, obs/action dims, timestamp via
   the shared `ml/versioning.py` (linear checkpoints carry the same
@@ -267,3 +286,16 @@ usage: soak.py [-h] [--agents AGENTS] [--duration DURATION] [--url URL]
 - `--resume` / `--no-resume` — resume the previous run's population
   (default on; `--no-resume` starts empty; `--reset all` implies
   fresh).
+
+## Training runs
+
+Every trainer writes a run record under `runs/<run_id>/`
+(gitignored): `run.json` for identity, seed, hyper-parameters and git
+provenance, plus an append-only `metrics.jsonl` series — so two runs
+are comparable after the fact instead of by scrolling stdout.
+`--seed`, `--runs-dir` and `--no-run-record` work on all five
+trainers; `--seed` is independent of recording. The dashboard Runs tab
+lists every run (tick up to 24 to overlay), and `GET /api/runs`
+serves the same data. One-click launch from the dashboard Agents tab
+records runs the same way, so CLI and browser fleets resume each
+other.
