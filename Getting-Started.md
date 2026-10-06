@@ -12,7 +12,7 @@ python3 server.py
 
 Starts the world on `ws://0.0.0.0:8765`. Edit `world.json` to define your
 own rooms, NPCs, and items before starting the server (loaded once at
-startup). On Windows you can also just run `start.bat` — it starts the
+startup). On Windows you can also just run `python start.py` — it starts the
 engine, shows where to find the game and the dashboard, and turns on live
 console logging.
 

@@ -45,7 +45,7 @@ tick, so hidden tabs cost no DOM churn.
 Canvas 2D replacing the old SVG: same BFS-layered layout, drag to pan,
 wheel to zoom, click a room for a slide-in detail drawer (players, NPCs,
 items, gold, exits; live-refreshed while open). No quadtree, dirty
-rects, or rAF loop — 32 nodes redrawn per 1s tick is trivial; revisit if
+ rects, or rAF loop — 43 nodes redrawn per 1s tick is trivial; revisit if
 the map ever grows 10x. Rooms grid stays unvirtualized for the same
 reason.
 
@@ -53,5 +53,5 @@ reason.
 
 Telemetry knobs live in the "Telemetry + live dashboard" block of
 `server.py` (`HTTP_PORT`, `ACTIVITY_LOG_SIZE`, `TRACK_LOG_SIZE`,
-`SCORE_HISTORY_SIZE`). `TEXTMMO_VERBOSE=1` (as `start.bat` does) also
+`SCORE_HISTORY_SIZE`). `TEXTMMO_VERBOSE=1` (as `python start.py` does) also
 prints every command, HTTP request, and connect/disconnect to console.

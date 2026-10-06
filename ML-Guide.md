@@ -9,7 +9,7 @@ Run everything from the repo root.
 `TextMMOEnv` is a thin Gym-style wrapper around the WebSocket protocol —
 an ML client is just another connection speaking the same JSON as any bot.
 It turns the protocol into fixed-size numeric observations and a small
- discrete action space (currently 182 observation dims, 53 actions).
+ discrete action space (currently 210 observation dims, 54 actions).
  The last observation dim is `adaptive_score`, a descent-readiness hint
  (own level/gear/heals + dungeon floor vs personal death history) —
  observation only, nothing gates on it.
@@ -132,7 +132,7 @@ summaries break down alive/episodes/reward per agent type.
 
 Torch is an opt-in dependency: `requirements.txt` ships only
 `websockets` + `numpy`, while `requirements-train.txt` adds the CPU
-torch build (`torch==2.14.0+cpu`). The offline CI job runs without
+torch build (`torch==2.14.1+cpu`). The offline CI job runs without
 torch; torch-only suites skip cleanly.
 
 3-layer MLP (128→128) with 5 heads: Q-values + gold/loot/market/quest

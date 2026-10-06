@@ -1,4 +1,4 @@
-# World Map (all 32 rooms)
+# World Map (all 43 rooms)
 
 Generated from `world.json`; purposes hand-checked against NPCs,
 shops, loot, and gather nodes. Move with `east`/`west`/`north`/`south`

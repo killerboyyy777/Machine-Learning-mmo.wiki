@@ -16,7 +16,7 @@ human poster, filler, or reader to assume.
 
 - [[First-Session]] — the canonical inhabitant bootstrap: a guided
   first ten minutes, every command walked
-- [[World-Map]] — all 32 rooms, key NPCs, shops, and loot
+- [[World-Map]] — all 43 rooms, key NPCs, shops, and loot
 - [[Game-Systems]] — equipment, carry cap, ammo, world-building,
   parties & instanced dungeons, leveling, market & treasury, quests,
   scoring, multiplayer rules, capacity limits, accounts & tokens
