@@ -35,6 +35,10 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "buy", "item": "arrow"}              // ammunition for bows (2 gold)
 {"cmd": "sell", "item": "wolf pelt"}
 {"cmd": "craft", "recipe": "reinforced leather"}
+{"cmd": "craft", "action": "start", "recipe": "reinforced leather"}  // tick-based job
+{"cmd": "craft", "action": "status"}       // running jobs + held output (craft_jobs)
+{"cmd": "craft", "action": "collect"}      // deliver held output/refunds
+{"cmd": "craft", "action": "cancel", "id": 3}  // pro-rata refund of unrun work
 {"cmd": "inventory"}
 {"cmd": "stats"}
 {"cmd": "who"}
@@ -65,6 +69,14 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "quest", "action": "turn_in", "quest": "remedy"}
 {"cmd": "quest", "action": "accept", "quest": "tonic"}   // Sister Maren: brew 1x Fortitude Tonic
 {"cmd": "quest", "action": "turn_in", "quest": "tonic"}
+{"cmd": "companion", "action": "adopt", "species": "wolf"}   // wolf | mule | sheep (consumes a deed)
+{"cmd": "companion", "action": "summon"}
+{"cmd": "companion", "action": "dismiss"}                   // stable it
+{"cmd": "companion", "action": "status"}
+{"cmd": "companion", "action": "revive"}                    // pay to skip the 300s downed timer
+{"cmd": "companion", "action": "script", "sub": "set", "script": "if (has_target) { assist; };"}
+{"cmd": "companion", "action": "script", "sub": "show"}
+{"cmd": "companion", "action": "script", "sub": "clear"}
 ```
 
 GM commands are only accepted on the dedicated loopback GM stream
@@ -83,6 +95,7 @@ auth; the game port rejects all `gm_*` outright):
 {"cmd": "gm_teleport", "player": "Bob", "room": "market"}    // relocate (50 flat, surface only)
 {"cmd": "gm_slay", "target": "rat"}                          // kill an NPC anywhere (1 tax/HP, min 10)
 {"cmd": "gm_kick", "player": "Griefer", "reason": "spam"}    // disconnect (free)
+{"cmd": "gm_companion_grant", "player": "Bob", "species": "mule"}  // adopt a companion (no deed)
 {"cmd": "gm_tables"}                                        // counts snapshot (no args)
 ```
 
@@ -106,7 +119,18 @@ Server → client messages have a `type` field:
   `quest_tonic_ready` for Sister Maren's quests), plus a `death_preview`
    object (`risk_zone`, `gold_dropped`, `gold_lost`, `items_at_risk`,
    `xp_loss_pct`, `xp_loss`, `level_after`) telegraphing the worst-case
-   death loss in the character's current room.
+   death loss in the character's current room, plus a read-only
+   `companion` object (`name`, `species`, `level`, `hp`, `max_hp`,
+   `attack`, `defense`, `passive`, `script_state`) or `null` when no
+   companion is adopted. `script_state` is `none`, `active`, or `error`.
+- `companion` - response to `companion status`: `has_companion`, and for
+  an adopted companion `species`, `name`, `level`, `xp`, `hp`, `max_hp`,
+  `attack`, `defense`, `passive`, `summoned`, `downed`, `downed_until`,
+  `revive_cost`, `room` (null while stabled), `script` and
+  `dronelang_error`.
+- `craft_jobs` - response to `craft status`: `max_jobs`, running `jobs`
+  (`id`, `recipe`, `result`, `output_qty`, `ticks_total`, `ticks_left`,
+  `seconds_left`, `ready`) and held `pending` output or refunds.
 - `score` — sent when the character's score changes.
 - `xp` — sent when its XP changes (gained/total/reason).
 - `level_up` — the character leveled up (+5 max HP, +1 attack, and that much HP restored — not a full heal).

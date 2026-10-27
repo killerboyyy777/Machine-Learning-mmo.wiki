@@ -62,6 +62,33 @@ and replaces the active effect in that category. Buffs are action-based,
 exposed in `stats`, and currently support attack bonuses and
 incoming-damage reduction.
 
+## Craft jobs
+
+`{"cmd": "craft", "recipe": "..."}` still crafts instantly for existing
+clients and the ML env. A tick-based queue sits alongside it (#501) for
+players who want to start a craft and come back later:
+
+```json
+{"cmd": "craft", "action": "start", "recipe": "reinforced leather"}
+{"cmd": "craft", "action": "status"}
+{"cmd": "craft", "action": "collect"}
+{"cmd": "craft", "action": "cancel", "id": 3}
+```
+
+- Jobs cap at **3 per player** and persist in `scores.json` across
+  restarts. Inputs are escrowed when the job starts.
+- A job advances on the existing 3-second tick; `recipe.ticks` sets its
+  length (default 5 ticks, so 15 seconds). `status` answers with a
+  `craft_jobs` message (`max_jobs`, running `jobs`, held `pending`).
+- Finished output is delivered automatically. If the pack is full, the
+  output (or a refund that does not fit) waits in `craft_pending` and is
+  delivered on login, `look`, `stats`, or `craft collect`.
+- `cancel` refunds only the unrun portion of the inputs, pro-rata by
+  ticks left; completed work is not refunded. Refunds that exceed the
+  carry cap are held like output.
+- One completion notice per job. The instant path and the job path share
+  the same pack-cap rule: nothing pushes the pack past 24 units.
+
 ## Parties & the dungeon
 
 Dungeons are **instanced and per-party**, not one shared map. The
@@ -149,6 +176,110 @@ gains are post-curve). Tuning constants (`LEVEL_HP_PER_LEVEL`,
 `XP_LOSS_PCT`% (5%) of their *total* XP, which de-levels them naturally
 when it crosses a threshold (no cap on levels lost, no separate
 de-level system).
+
+## Companions
+
+Every player can keep **one companion**: a wolf, a pack mule, or a sheep.
+Companions are persistent entities in `companions.json` (version 1,
+atomic save, bounded at 5000 players), not temporary buffs. A companion
+is adopted, summoned, and dismissed with
+`{"cmd": "companion", "action": ...}`.
+
+### Acquisition
+
+| Species | Deed / item | Where it comes from | Base HP / attack / defense | Passive |
+| --- | --- | --- | --- | --- |
+| Wolf | Wolf Pup | Drops from the Ancient Treant in `deep_forest`. | 26 / 4 / 1 | `pack_fervor` |
+| Pack Mule | Pack Mule Deed | Crafted: 1x Reinforced Leather Armor + 2x Field Ration + 1x Iron Ore (tier 2). | 30 / 2 / 2 | `carry_beast` |
+| Sheep | Sheep Deed | Bought for 200 gold from the Wandering Merchant in `market`. | 24 / 2 / 1 | `gentle_blessing` |
+
+Adoption consumes the deed and fails while you already own a companion:
+
+```json
+{"cmd": "companion", "action": "adopt", "species": "wolf"}
+```
+
+### Lifecycle
+
+- `summon` brings the companion to your side; `dismiss` stables it.
+  Companions are stabled while you are offline - there is no world
+  presence without an owner.
+- A summoned companion follows its owner and assists only fights the
+  owner started. The owner's `attack`, or a hit on the owner or the
+  companion, arms it against that NPC for 5 seconds; it never pulls an
+  idle mob. Its damage is credited to the owner and stops at 1 HP so the
+  player keeps the killing blow.
+- Hostile attacks can land on the companion instead of the owner (25%
+  aggro share). At 0 HP it is **downed** for 300 seconds. When the timer
+  expires it returns automatically at 25% of max HP.
+- `revive` skips the wait for `ceil(remaining seconds / 60) * 10` gold,
+  paid into the GM treasury (the treasury reserve cap may sink part of
+  it). One minute is the minimum charge. Owner death returns the
+  companion for free.
+- There is no out-of-combat regen in v1. `rest` is a DroneLang action
+  that works only in rest areas.
+- `status` returns the full sheet (`type: "companion"`), including
+  `summoned`, `downed`, `downed_until`, `revive_cost`, `xp`, `script`
+  and the last `dronelang_error`.
+
+### Progression
+
+Companions level on their own share of the owner's progress (#533):
+
+- Every owner XP award also grants the companion **25% of the awarded
+  XP**. The share runs through the same closed-form curve as the player,
+  `xp_to_next(level) = round(100 * 1.5^(level-1))`, and stops at
+  **level 10**.
+- Level-ups add **+6 max HP, +1 attack and +1 defense** (the
+  `hp_per_level` / `attack_per_level` / `defense_per_level` fields in
+  `world.json`).
+- Companion XP share is not a new grind economy: it is a fraction of an
+  award that already happened, so it inherits the server's variety and
+  difficulty decay.
+
+### Species passives
+
+| Species | Passive | Effect |
+| --- | --- | --- |
+| Wolf | `pack_fervor` | +10% attack damage and a 10% larger companion XP share. |
+| Pack Mule | `carry_beast` | +2 inventory capacity and +1 gather yield. |
+| Sheep | `gentle_blessing` | +20% heal amount and buff duration. |
+
+Passives apply while the companion is adopted (not only while summoned).
+`pack_fervor`'s attack bonus only matters when the wolf is actually
+fighting; its XP bonus applies to every companion XP award. The mule's
+carry bonus rides in the usual pack cap, and its gather bonus is added
+to node yields before the pack is checked.
+
+**Target restriction**: Companion DroneLang scripts may only target NPCs;
+they will never target players. Attempts to target a player default to the
+assist fallback behaviour.
+
+### Read-only surfaces
+
+`stats` carries a `companion` object, or `null` when no companion is
+adopted:
+
+```json
+{
+  "name": "Wolf",
+  "species": "wolf",
+  "level": 3,
+  "hp": 20,
+  "max_hp": 38,
+  "attack": 6,
+  "defense": 3,
+  "passive": "pack_fervor",
+  "script_state": "active"
+}
+```
+
+`script_state` is derived from the saved DroneLang script and its last
+tick: `none` (no script), `active` (script attached), or `error` (the
+last tick failed; the error clears on the next clean tick). The
+dashboard's Agents live roster and the TUI Agents panel render the same
+sheet read-only - no new commands or actions, and no ML action-space
+change. See [Companion Scripts](Companion-Scripts) for DroneLang.
 
 ## Player market & GM treasury
 

@@ -72,6 +72,33 @@ items, gold, exits; live-refreshed while open). No quadtree, dirty
 the map ever grows 10x. Rooms grid stays unvirtualized for the same
 reason.
 
+## Companion sheet
+
+`/api/state` now carries a read-only `companion` object per player (or
+`null` when none is adopted):
+
+```json
+{
+  "name": "Wolf",
+  "species": "wolf",
+  "level": 3,
+  "hp": 20,
+  "max_hp": 38,
+  "attack": 6,
+  "defense": 3,
+  "passive": "pack_fervor",
+  "script_state": "active"
+}
+```
+
+`script_state` is `none` (no DroneLang script), `active` (script
+attached), or `error` (the last script tick failed). The dashboard
+Agents tab shows it in the **companion** column of the live roster
+(`name (species lvN)`, HP, attack/defense, passive, script state); the
+TUI Agents panel renders the same cell. It is display-only: there are
+no controls and no new commands or actions. See
+[Companion Scripts](Companion-Scripts) for the script language.
+
 ## Notes
 
 Telemetry knobs live in the "Telemetry + live dashboard" block of

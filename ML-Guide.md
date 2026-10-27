@@ -46,6 +46,12 @@ Key properties:
 - **Connection resilience**: `step()` catches disconnects and ends the
   episode instead of crashing; `reset()` uses bounded close/connect
   timeouts with retries so a dead socket can never wedge an agent task.
+- **Companion telemetry**: every `stats` event carries a read-only
+  `companion` object (`name`, `species`, `level`, `hp`, `max_hp`,
+  `attack`, `defense`, `passive`, `script_state`) or `null`. It mirrors
+  the dashboard Agents column and the TUI Agents panel; companions are
+  server-side entities, so the env's observation dims and 54 actions are
+  unchanged. Bestiary: [Companion Scripts](Companion-Scripts).
 
 ## Reward modes
 
@@ -234,6 +240,15 @@ Exits nonzero when fewer than `--min-agents` are alive at the end.
 Writes `soak.log` (all output + crash tracebacks), `soak_status.jsonl`
 (periodic snapshots), `metrics.jsonl`, and the final registry. Nightly
 CI runs the 50-agent/1-hour config (`.github/workflows/soak.yml`).
+
+### Balance gate
+
+The soak answers "are agents alive?", not "is the game balanced?". The
+release gate (`ml/balance.py`, #537) runs a mixed-agent profile against a
+live server, scores economy/combat/craft/market/liveness against explicit
+provisional thresholds, and exits nonzero on FAIL. It shares the soak's
+slot and conductor plumbing but writes `balance/balance_report.json`.
+See [Balance](Balance) for profiles, thresholds and how to read a report.
 
 ### Full operator flags (from `soak.py --help`)
 

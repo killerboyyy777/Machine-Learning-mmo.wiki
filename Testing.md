@@ -6,7 +6,7 @@ persistence/RND/runner suites). Run from the repo root.
 ## Offline (no server)
 
 ```bash
-python tests/test_server_unit.py   # XP, dungeon gen/seal, market tax, GM
+python tests/test_server_unit.py   # XP, dungeon gen/seal, market tax, GM, companion sheets
 python tests/test_quest_grind.py   # quest loops decay (variety + curve)
 python tests/test_conductor.py     # registry/churn/supervisor/mixer/PBT
 python tests/test_reward_modes.py  # xp/econ/score reward math
@@ -29,6 +29,8 @@ python tests/test_gm_unit.py       # gm_reward/gm_tables/gm_kick treasury flows 
 python tests/test_snapshot_contract.py # /api/state shape pins (no server)
 python tests/test_snapshot_additions.py # snapshot additive-field pins (no server)
 python tests/test_training_health.py    # training-loop health gates (torch parts skip without it)
+python tests/test_balance_harness.py    # balance gate math, thresholds, PASS/FAIL exit codes
+python tests/test_exploit_regressions.py # v0.11.0 audit pins: adoption deed, pack cap on craft/market returns
 ```
 
 ## Live (needs a server)
@@ -45,6 +47,25 @@ tests, seed 700, kill zombie `python.exe` on 8765/8766/8767 first.
 Live tests use full direction names and retry stalled broadcasts via
 `look`; the dungeon section is death-resilient by design (characters die
 while idling — the test re-syncs and retries).
+
+## Balance gate (release)
+
+`ml/balance.py` is separate from the soak: it drives a mixed-agent
+profile against a live server and scores economy, combat, craft, market
+and liveness against explicit provisional thresholds. Fresh world, seed
+700, same port rules as the live tests:
+
+```bash
+python ml/balance.py matrix                 # offline: scenarios, profiles, skips
+python ml/balance.py run --profile smoke    # 10 min, 10 agents
+python ml/balance.py run --profile gate     # 4h, 20 agents, seeds 700/701/702
+```
+
+Exit 0 is PASS, 1 is FAIL, 2 is a harness or usage error. The report is
+`balance/balance_report.json`; `tests/test_balance_harness.py` proves the
+evaluation half offline. Thresholds are provisional until the owner
+confirms them - see [Balance](Balance) for profiles, thresholds and how
+to read a report.
 
 ## CI (`.github/workflows/`)
 
