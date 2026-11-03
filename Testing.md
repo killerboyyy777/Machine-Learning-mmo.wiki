@@ -88,6 +88,12 @@ to read a report.
 - `security-weekly.yml`: schedule-only weekly `pip-audit` (push/PR
   coverage already comes from the `tests.yml` audit job; #138).
 - `release.yml`: tag `vX.Y` → smoke test → GitHub release.
+- `docker.yml`: builds the committed Dockerfile and proves the container
+  comes up healthy (no game traffic).
+- `docker-publish.yml`: pushes
+  `ghcr.io/killerboyyy777/machine-learning-mmo` - `edge` and
+  `edge-<shortsha>` on every master push, `X.Y.Z` / `X.Y` / `latest` on
+  `v*` tags.
 - `automerge.yml`: auto-merges Dependabot patch/minor on
   green CI (its approve step is a no-op under current settings —
   GitHub Actions may not approve PRs — so the merge itself does the
@@ -95,3 +101,7 @@ to read a report.
   auto-merge apply.)
 - `release-drafter.yml`: rolling draft notes grouped by `area:*` labels.
 - Pre-commit (`.pre-commit-config.yaml`): black, ruff, mypy, fast tests.
+
+Updated 2026-11-03: added the `docker.yml` and `docker-publish.yml`
+bullets (image publishing landed in #580); this list previously omitted
+both.
