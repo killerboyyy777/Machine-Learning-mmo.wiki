@@ -122,6 +122,28 @@ The soak harness reads it for end-of-run gates.
 only at the Adventurers Guild hall; `intel log` refuses a claim the room
 does not support. See [[Game-Systems]] for the rules.
 
+### Freight
+
+```json
+{"cmd": "freight", "action": "post", "destination": "salt_docks",
+ "fee": 40, "items": ["iron ore"], "bonus": 0, "bonus_seconds": 0}
+{"cmd": "freight", "action": "quote", "destination": "salt_docks"}
+{"cmd": "freight", "action": "list"}
+{"cmd": "freight", "action": "accept", "id": "12"}
+{"cmd": "freight", "action": "deliver", "id": "12"}
+{"cmd": "freight", "action": "claim", "id": "12"}
+{"cmd": "freight", "action": "cancel", "id": "12"}
+{"cmd": "freight", "action": "status", "id": "12"}
+```
+
+`freight` takes `post`, `quote`, `accept`, `deliver`, `claim`, `cancel`,
+`list` and `status`, and `list` is the default. `post` reads `destination`,
+`fee`, `items` (a list of names), and optional `bonus` and `bonus_seconds`;
+every action that names a contract reads it from `id` (or `contract_id`).
+Contract states are `open`, `carried`, `delivered`, `expired` and `lost`.
+See [[Game-Systems]] for the deposit, the loss rules and station
+consignments.
+
 ## Server messages
 
 Server → client messages have a `type` field:
@@ -141,6 +163,10 @@ Server → client messages have a `type` field:
    `companion` object (`name`, `species`, `level`, `hp`, `max_hp`,
    `attack`, `defense`, `passive`, `script_state`) or `null` when no
    companion is adopted. `script_state` is `none`, `active`, or `error`.
+- `freight` - present on `/api/state`: `open` and `carried` counts, plus
+  lifetime `posted`, `delivered`, `lost`, `deposits_forfeited` and
+  `station_posted`. A death rate says how often agents die; this says whether
+  carrying other people's goods is how they die.
 - `death_log` - present on `/api/state` (not on the WebSocket stream):
   the most recent player deaths as `{t, player, level, room, killer,
   killer_room, dmg, hp_before}`, capped at 400. Every record names the

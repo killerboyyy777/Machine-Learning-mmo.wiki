@@ -407,6 +407,95 @@ there now, ask them".
 See [[Protocol]] for the exact fields and [[Configuration]] for every
 constant.
 
+## Freight contracts
+
+Any player can move any other player's goods for a fee. The board is open:
+there is no level gate, no guild requirement and no reputation score. What
+gates a contract is the route - a package bound for somewhere you cannot
+survive will simply go unclaimed, which is honest information about the
+world.
+
+### Posting
+
+```json
+{"cmd": "freight", "action": "post", "destination": "salt_docks",
+ "fee": 40, "items": ["iron ore", "iron ore"]}
+{"cmd": "freight", "action": "post", "destination": "smithy",
+ "fee": 30, "items": ["wolf pelt"], "bonus": 20, "bonus_seconds": 600}
+{"cmd": "freight", "action": "quote", "destination": "salt_docks"}
+```
+
+`post` needs a destination room that is not the room you are standing in, a
+fee of at least 1 gold, and one to six item units named the same way the
+inventory names them. The fee plus any bonus leaves your purse up front and
+sits in escrow; the items leave your pack and sit in the contract. You cannot
+hold more than three contracts in play at once.
+
+`quote` answers with the median fee of recently delivered contracts on the
+route you are standing in, plus the sample count and the low and high. Zero
+samples means nobody has run that route yet and the price is yours to name.
+
+A `bonus` is rush money. It is paid only if the package arrives before
+`bonus_seconds` (1800 s when omitted) and it returns to the poster when it
+does not, so urgency is a price rather than a separate mechanic.
+
+### Hauling
+
+```json
+{"cmd": "freight", "action": "list"}
+{"cmd": "freight", "action": "accept", "id": "12"}
+{"cmd": "freight", "action": "deliver", "id": "12"}
+```
+
+`accept` requires standing in the contract's origin room and paying a
+deposit, 25% of the fee, which is held in the contract. `deliver` requires
+standing in the destination room; the receiver does not have to be online.
+On delivery the hauler receives the fee, the bonus if it beat the clock, and
+the deposit back. `claim` is the poster's action: it collects what is owed
+on a delivered, expired or lost contract. `cancel` returns everything, and
+only works before someone picks the package up.
+
+### Loss and liability
+
+Custody transfers at pickup. Once a hauler accepts, the package is theirs to
+carry and the poster's obligation is discharged - the poster can log off,
+die, or disband and the contract continues.
+
+If the hauler dies, the package drops in the room they died in, on the same
+recovery timer as any other ground item, and anyone can pick it up. The
+contract is marked lost and the poster is refunded the fee and the bonus.
+
+The deposit is the hauler's stake. It comes back on delivery and is forfeited
+to the poster when a contract is lost or expires undelivered while the goods
+are still recoverable. Liability is bounded and settled instantly: there is
+no debt, nothing that survives death or logout, and nothing an alt character
+can dodge.
+
+### Station consignments
+
+NPC stations trade with each other. Every three minutes a stocked trade room
+- the market, salt docks, chandlery, artisan row, smithy or tannery -
+consigns up to three units of goods it is already holding to a different
+station on the same list, for a fee of 6 gold per unit (8 minimum).
+
+The goods come off the origin's floor stock and go onto the destination's
+floor on delivery, so a consignment creates no items and destroys none; only
+the fee is minted, and only when the work is done. An expired consignment
+returns its goods to the origin floor and costs nobody.
+
+### Sealed packages
+
+What is inside a package is not the hauler's business until they accept it.
+`list` and `status` show unit counts only; the item names are visible to the
+poster and to the hauler once assigned.
+
+### Reading the board
+
+`list` shows every open contract with its route, fee and unit count, plus
+your own contracts in any state. `status <id>` gives one contract's state,
+fee, deposit, poster and hauler. The whole board is also in the `freight`
+block of `/api/state`.
+
 ## Quests
 
 Quests are repeatable objectives from specific NPCs. All live quests share

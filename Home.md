@@ -19,8 +19,9 @@ human poster, filler, or reader to assume.
 - [[World-Map]] — all 43 rooms, key NPCs, shops, and loot
 - [[Game-Systems]] — equipment, carry cap, ammo, world-building,
   parties & instanced dungeons, leveling, companions, craft jobs, market
-  & treasury, player guilds, the shared intel pool, quests, scoring,
-  multiplayer rules, capacity limits, accounts & tokens
+  & treasury, player guilds, the shared intel pool, freight contracts and
+  station consignments, quests, scoring, multiplayer rules, capacity
+  limits, accounts & tokens
 - [Companion Scripts](Companion-Scripts) - the DroneLang v1 grammar for
   wolf, mule and sheep companions: predicates, actions, limits, worked
   examples
