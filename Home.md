@@ -19,8 +19,8 @@ human poster, filler, or reader to assume.
 - [[World-Map]] — all 43 rooms, key NPCs, shops, and loot
 - [[Game-Systems]] — equipment, carry cap, ammo, world-building,
   parties & instanced dungeons, leveling, companions, craft jobs, market
-  & treasury, quests, scoring, multiplayer rules, capacity limits,
-  accounts & tokens
+  & treasury, player guilds, the shared intel pool, quests, scoring,
+  multiplayer rules, capacity limits, accounts & tokens
 - [Companion Scripts](Companion-Scripts) - the DroneLang v1 grammar for
   wolf, mule and sheep companions: predicates, actions, limits, worked
   examples
@@ -35,8 +35,8 @@ human poster, filler, or reader to assume.
 
 - [[Configuration]] — `server_config.json`, `ml_config.json`, env vars
 - [[Testing]] — suites, CI, live-test procedure, soak tests
-- [Balance](Balance) - the v0.11.0 release gate: profiles, scenarios,
-  provisional thresholds, report reading, committed baselines
+- [Balance](Balance) - the release gate: profiles, scenarios,
+  provisional thresholds, report reading, committed baselines, combat floors
 - [[Dashboard]] — panels, `/api/state`, GM tab, `/health`
 - [[Troubleshooting]] — 0 players online, wedged runs, ghosts, stale
   checkpoints, ports, world resets

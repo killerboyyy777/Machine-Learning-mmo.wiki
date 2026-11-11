@@ -150,6 +150,21 @@ moves.
 
 ## Wild rooms
 
+Hostile NPCs are not furniture. Every archetype runs a five-state machine
+(`IDLE`, `AGGRO`, `CHASING`, `LEASHING`, `FLEEING`) with an aggro radius
+and a leash radius. A mob that has been pulled too far from its spawn
+walks home under `LEASHING` instead of teleporting, and heals on arrival;
+guards and bosses stay put. Hunters carry a one-room leash so the
+`hunter` preset cannot farm a dungeon role from the graveyard forever.
+Hostiles also rate the whole room when they pick a target, not one mob at
+a time, which is why a second hostile in the same room is a real problem.
+
+Servers that expose NPC telemetry publish `aggro_acquired`,
+`target_switched`, `target_cleared`, `leash_broken`, `flee_started` and
+`flee_succeeded` counts, so a bot's death can be traced to the transition
+that caused it rather than guessed at.
+
+
 Rooms flagged `wild` in `world.json` are high-risk, high-reward ground:
 death there costs more (broader drops, larger score penalty), but only
 wild rooms drop `glacier_core` (north mobs) and `abyssal_heart` (south
@@ -330,6 +345,67 @@ diminish rule and the poster cut (the guild is not a person), and the
 name `Adventurers Guild` is reserved — no player can take it to steal
 a cancel refund. Like player bounties, each carries a `progress`
 summary and fills still verify from kill timestamps.
+
+## Player guilds
+
+A guild is a persistent player organisation, not a chat channel: it owns a
+vault, has ranks, and keeps an audit trail. Founding and vault access both
+happen face to face at the Adventurers Guild hall (south of Artisan Row) -
+the server refuses vault work anywhere else, because a guild vault with no
+place and no witness is just a second inventory.
+
+```json
+{"cmd": "guild", "action": "create", "name": "Iron Pact"}
+{"cmd": "guild", "action": "invite", "target": "Bob"}
+{"cmd": "guild", "action": "join", "name": "Iron Pact"}
+{"cmd": "guild", "action": "promote", "target": "Bob"}
+{"cmd": "guild", "action": "vault", "op": "deposit", "amount": 50}
+{"cmd": "guild", "action": "audit"}
+{"cmd": "guild", "action": "disband"}
+```
+
+Actions: `create`, `info`, `invite`, `join`, `leave`, `kick`, `promote`,
+`demote`, `disband`, `vault`, `audit`. Anything else is refused with the
+list of valid actions.
+
+Limits come from `server_config.json`: 20 members per guild, 200 guilds
+per world, 64 item stacks and any amount of gold in the vault, names 3-24
+characters. An invite expires after 300 s and is swept, so a stale
+invitation cannot be redeemed later. The audit log keeps the newest 500
+entries. `disband` is leader-only and returns the vault contents to the
+leader; the name `Adventurers Guild` is reserved so nobody can take it.
+
+## Shared intel pool
+
+`guild` and `intel` are separate commands and separate systems. Intel is
+what one guild knows about the world and shares with its own members: the
+scout writes down what is in a room, and every guild mate can ask.
+
+```json
+{"cmd": "intel", "action": "log", "room": "deep_forest", "subject": "treant"}
+{"cmd": "intel", "action": "query"}
+{"cmd": "intel", "action": "query", "room": "deep_forest"}
+```
+
+Actions: `log` and `query` (`query` is the default).
+
+A claim is verified when it is written: `log` refuses with
+"Nothing in <room> matches that" unless the thing really is in the room
+the scout is standing in, and server-owned kinds are refused with
+"<kind> notes are recorded by the server when they happen". So intel
+cannot be a lie today - what an agent writes down is what the room view
+already published: alive hostiles, ready gather nodes, and a traffic
+bucket (`0`, `1-3`, `4-8`, `9-12`). No HP, loot, gold or player names.
+
+Entries age out after 6 h. A guild holds at most 200 entries and an
+observer at most 24, with a 300 s coalesce window so a scout walking a
+route does not flood the pool. A note from a room where a guild mate is
+standing is labelled `live` instead of `fresh` / `recent` / `old`, which
+is the difference between "a wolf was there an hour ago" and "a wolf is
+there now, ask them".
+
+See [[Protocol]] for the exact fields and [[Configuration]] for every
+constant.
 
 ## Quests
 

@@ -104,6 +104,24 @@ auth; the game port rejects all `gm_*` outright):
 `dungeon_gold_keys`, `treasury`, `treasury_lifetime`, `players_online`.
 The soak harness reads it for end-of-run gates.
 
+### Guild and intel
+
+```json
+{"cmd": "guild", "action": "create", "name": "Iron Pact"}
+{"cmd": "guild", "action": "invite", "target": "Bob"}
+{"cmd": "guild", "action": "join", "name": "Iron Pact"}
+{"cmd": "guild", "action": "vault", "op": "deposit", "amount": 50}
+{"cmd": "guild", "action": "audit"}
+{"cmd": "intel", "action": "log", "room": "deep_forest", "subject": "treant"}
+{"cmd": "intel", "action": "query", "room": "deep_forest"}
+```
+
+`guild` takes `create`, `info`, `invite`, `join`, `leave`, `kick`,
+`promote`, `demote`, `disband`, `vault`, `audit`. `intel` takes `log` and
+`query`, and `query` is the default. Guild founding and vault access work
+only at the Adventurers Guild hall; `intel log` refuses a claim the room
+does not support. See [[Game-Systems]] for the rules.
+
 ## Server messages
 
 Server → client messages have a `type` field:
@@ -123,6 +141,13 @@ Server → client messages have a `type` field:
    `companion` object (`name`, `species`, `level`, `hp`, `max_hp`,
    `attack`, `defense`, `passive`, `script_state`) or `null` when no
    companion is adopted. `script_state` is `none`, `active`, or `error`.
+- `death_log` - present on `/api/state` (not on the WebSocket stream):
+  the most recent player deaths as `{t, player, level, room, killer,
+  killer_room, dmg, hp_before}`, capped at 400. Every record names the
+  NPC that landed the final blow, the room it happened in, the damage of
+  that blow and the victim's HP immediately before it. This is the
+  attribution channel: a death rate without it says how often agents die,
+  never to what.
 - `companion` - response to `companion status`: `has_companion`, and for
   an adopted companion `species`, `name`, `level`, `xp`, `hp`, `max_hp`,
   `attack`, `defense`, `passive`, `summoned`, `downed`, `downed_until`,

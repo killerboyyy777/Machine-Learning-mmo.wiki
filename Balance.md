@@ -102,3 +102,32 @@ checks, not skips.
 
 Updated 2026-11-03: only #532 and #536 are skipped; conservation and
 companion share are blocking checks.
+## Combat floors
+
+Two numbers decide whether the world is dangerous enough, and both are
+minimums with no ceiling:
+
+- civilian deaths >= 0.5/h and wild deaths >= 0.5/h, with a worst-seed
+  guard of 0.25/h
+- deaths per kill <= 1.5
+
+The v0.12.0 gate passed at medians of 0.839 civilian and 2.317 wild
+deaths per agent-hour, 0.273 deaths per kill, and a companion damage
+share of 33.7%. The interesting part is how it got there: gear was
+absorbing the entire damage roll of starter mobs (2-3 attack against 3-4
+defense), so an equipped level-1 agent took exactly zero damage and the
+floors were unreachable without an agent bug. A landed hostile hit now
+costs at least 1 HP. If a future gate shows low deaths, check that rule
+before touching respawn rates - respawn only moves deaths between the two
+zones, it does not create them.
+
+The companion cap is structural rather than a per-mob ceiling: the pet
+rides the owner's own attack swing and never attacks on its own clock.
+The share is `S*k/(1+S*k)` where `k` is the pet owners' slice of all
+player damage, because the metric divides by server-wide damage while
+only some agents own a pet. On a seed where five of twenty agents have a
+pet, `k` is around 0.15 and a fraction near 2.4 lands the share in the
+high twenties to mid thirties.
+
+Single seeds vary by three to four times on byte-identical code, which is
+why the gate is three seeds and a median rather than one run.
