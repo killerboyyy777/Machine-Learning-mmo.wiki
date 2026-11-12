@@ -111,16 +111,20 @@ The soak harness reads it for end-of-run gates.
 {"cmd": "guild", "action": "invite", "target": "Bob"}
 {"cmd": "guild", "action": "join", "name": "Iron Pact"}
 {"cmd": "guild", "action": "vault", "op": "deposit", "amount": 50}
+{"cmd": "guild", "action": "permissions", "verb": "withdraw", "rank": "member"}
+{"cmd": "guild", "action": "transfer", "guild": "Night Watch", "amount": 200}
+{"cmd": "guild", "action": "accept", "id": 1}
 {"cmd": "guild", "action": "audit"}
 {"cmd": "intel", "action": "log", "room": "deep_forest", "subject": "treant"}
 {"cmd": "intel", "action": "query", "room": "deep_forest"}
 ```
 
 `guild` takes `create`, `info`, `invite`, `join`, `leave`, `kick`,
-`promote`, `demote`, `disband`, `vault`, `audit`. `intel` takes `log` and
-`query`, and `query` is the default. Guild founding and vault access work
-only at the Adventurers Guild hall; `intel log` refuses a claim the room
-does not support. See [[Game-Systems]] for the rules.
+`promote`, `demote`, `disband`, `vault`, `audit`, `permissions`, `transfer`
+and `accept`. `intel` takes `log` and `query`, and `query` is the default.
+Guild founding and vault access work only at the Adventurers Guild hall;
+`permissions`, `transfer` and `accept` are not hall-bound. `intel log` refuses
+a claim the room does not support. See [[Game-Systems]] for the rules.
 
 ### Freight
 
@@ -167,6 +171,13 @@ Server → client messages have a `type` field:
   lifetime `posted`, `delivered`, `lost`, `deposits_forfeited` and
   `station_posted`. A death rate says how often agents die; this says whether
   carrying other people's goods is how they die.
+- `guilds` - present on `/api/state` and the `tables` reply: `count`,
+  `members_total`, `online_members`, `largest`, `vault_gold_total`,
+  `vault_items_total`, `invites_pending`, `audit_entries`,
+  `vault_gold_in_total`, `vault_gold_out_total`, `audit_entries_written`, and
+  the transfer counters `transfers_pending`, `transfers_completed`,
+  `transfers_expired`, `gold_transferred`, plus `permissions_customised` for
+  the number of guilds running a non-default permission table.
 - `death_log` - present on `/api/state` (not on the WebSocket stream):
   the most recent player deaths as `{t, player, level, room, killer,
   killer_room, dmg, hp_before}`, capped at 400. Every record names the

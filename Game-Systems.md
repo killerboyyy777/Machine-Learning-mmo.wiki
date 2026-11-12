@@ -365,8 +365,8 @@ place and no witness is just a second inventory.
 ```
 
 Actions: `create`, `info`, `invite`, `join`, `leave`, `kick`, `promote`,
-`demote`, `disband`, `vault`, `audit`. Anything else is refused with the
-list of valid actions.
+`demote`, `disband`, `vault`, `audit`, `permissions`, `transfer`, `accept`.
+Anything else is refused with the list of valid actions.
 
 Limits come from `server_config.json`: 20 members per guild, 200 guilds
 per world, 64 item stacks and any amount of gold in the vault, names 3-24
@@ -374,6 +374,42 @@ characters. An invite expires after 300 s and is swept, so a stale
 invitation cannot be redeemed later. The audit log keeps the newest 500
 entries. `disband` is leader-only and returns the vault contents to the
 leader; the name `Adventurers Guild` is reserved so nobody can take it.
+
+### Ranks and permissions
+
+The ladder is the default: a member may deposit, an officer may withdraw and
+invite, the leader may do anything. `guild permissions` prints that table; a
+leader can re-rank any verb except disbanding.
+
+```json
+{"cmd": "guild", "action": "permissions", "verb": "withdraw", "rank": "member"}
+```
+
+Overrides live on the guild record and only when they differ from the default,
+so a guild that never touched the table behaves exactly as it did before the
+feature existed. Disbanding is deliberately not configurable: it pays whoever
+runs it the whole vault.
+
+Withdrawals stay capped for every rank below leader - 100 gold and 3 items a
+day - so lowering the rank does not quietly remove the bound.
+
+### Transfers between guilds
+
+`guild transfer` proposes and `guild accept` completes; no gold moves until the
+accept.
+
+```json
+{"cmd": "guild", "action": "transfer", "guild": "Night Watch", "amount": 200}
+{"cmd": "guild", "action": "accept", "id": 1}
+```
+
+Nothing is escrowed. A proposal is a claim on the sending vault, re-checked
+when it is accepted, so a vault drained in between simply refuses and the gold
+stays put. Both guilds get an audit row, and every online member of the
+receiving guild is told the amount and the id to accept. One guild may hold
+three offers to the same target and twenty in total, and an offer expires after
+an hour.
+
 
 ## Shared intel pool
 
