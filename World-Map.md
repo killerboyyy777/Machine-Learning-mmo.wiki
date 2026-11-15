@@ -18,7 +18,7 @@ Rooms marked (R) are rest areas (`rest` works there).
 - `tannery` (E) — curing hides. Wolf pelt on the floor.
 - `smithy` (E/S) — forge trough. Iron ore on the floor, scrap-iron
   gather node.
-- `forge` (W) — inner forge. Soot imp (30 HP, hostile).
+- `forge` (W) — inner forge. Soot imp (38 HP, hostile).
 
 ## Guild hall
 
@@ -60,12 +60,12 @@ the walks to the frontiers:
 - `deep_forest` (S/E/N) — dark floor. Treant (60 HP). Charm
   ingredient territory (Treant Bark).
 - `pinewood_thicket` (E/N/S) — axe-marked pines. Timber wolf
-  (30 HP), resin gather node.
+  (38 HP), resin gather node.
 - `frozen_pass` (N/S) — snowy transit, no residents.
-- `lumber_camp` (W) — abandoned camp. Bandit (35 HP), Oak Longbow
+- `lumber_camp` (W) — abandoned camp. Bandit (42 HP), Oak Longbow
   + 3 arrows on the ground, pine-timber node.
 - `storm_summit` (S) — highest peak. Ice wraith (70 HP).
-- `highland_trail` (W/E/N) — meadows. Mountain lion (40 HP),
+- `highland_trail` (W/E/N) — meadows. Mountain lion (48 HP),
   mountain berries on the ground, mountain-herb node.
 - `eagle_roost` (W/up) — cliffs; `up` leads to the sky nest.
 - `stone_circle` (S) — humming stones. Stone golem (75 HP),
@@ -82,11 +82,11 @@ the walks to the frontiers:
   the shelves.
 - `tide_pools` (N) — tidal pools. Mud crab (14 HP), healing herb
   on the ground, salt-crystal node.
-- `stillwater_lake` (W/E/N) — glassy lake. Lake serpent (50 HP).
+- `stillwater_lake` (W/E/N) — glassy lake. Lake serpent (58 HP).
 - `reed_beds` (W/N) — muddy channels. Healing herb on the ground,
   reed-fiber node.
 - `lake_shrine` (S, R) — quiet shrine. Rest area, no residents.
-- `heron_nest` (S) — driftwood nest. Giant heron (40 HP),
+- `heron_nest` (S) — driftwood nest. Giant heron (47 HP),
   heron-feather node.
 
 ## Healing & death
@@ -94,12 +94,12 @@ the walks to the frontiers:
 - `healing_spring` (W/E, R) — restorative spring. Sister Maren
   (40 HP: full heal 5g, remedy + tonic quests). Springwater node.
 - `graveyard` (N/up/enter/down) — headstones and cold air. Ghost
-  (25 HP). The `enter` doorway opens your party's private 50-floor
+  (30 HP). The `enter` doorway opens your party's private 50-floor
   dungeon (see [[Game-Systems]] Parties & the dungeon).
 - `crypt_hall` (up/E/S) — hall beneath the graveyard. Cave bat
   (10 HP).
 - `burial_chamber` (N) — sealed kings' chamber. Crypt wight
-  (45 HP), healing herb among the grave goods.
-- `bone_pit` (W/down) — shifting bones. Bone construct (55 HP).
+  (51 HP), healing herb among the grave goods.
+- `bone_pit` (W/down) — shifting bones. Bone construct (61 HP).
 - `deep_catacombs` (up) — the lowest dark. No residents; a lost
   Rusty Sword gleams ahead.

@@ -73,7 +73,7 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "companion", "action": "summon"}
 {"cmd": "companion", "action": "dismiss"}                   // stable it
 {"cmd": "companion", "action": "status"}
-{"cmd": "companion", "action": "revive"}                    // pay to skip the 300s downed timer
+{"cmd": "companion", "action": "revive"}                    // pay to skip the 60s downed timer
 {"cmd": "companion", "action": "script", "sub": "set", "script": "if (has_target) { assist; };"}
 {"cmd": "companion", "action": "script", "sub": "show"}
 {"cmd": "companion", "action": "script", "sub": "clear"}

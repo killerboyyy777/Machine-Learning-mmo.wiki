@@ -225,12 +225,14 @@ Adoption consumes the deed and fails while you already own a companion:
   idle mob. Its damage is credited to the owner and stops at 1 HP so the
   player keeps the killing blow.
 - Hostile attacks can land on the companion instead of the owner (25%
-  aggro share). At 0 HP it is **downed** for 300 seconds. When the timer
-  expires it returns automatically at 25% of max HP.
+  aggro share). At 0 HP it is **downed** for 60 seconds, then returns at
+  full HP. It comes back whole on all four return paths: the timer
+  expiring, a `summon` after the window, its owner respawning, and a
+  paid `revive`.
 - `revive` skips the wait for `ceil(remaining seconds / 60) * 10` gold,
   paid into the GM treasury (the treasury reserve cap may sink part of
   it). One minute is the minimum charge. Owner death returns the
-  companion for free.
+  companion for free, also at full HP.
 - There is no out-of-combat regen in v1. `rest` is a DroneLang action
   that works only in rest areas.
 - `status` returns the full sheet (`type: "companion"`), including
