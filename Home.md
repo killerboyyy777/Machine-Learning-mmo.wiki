@@ -25,6 +25,8 @@ human poster, filler, or reader to assume.
 - [Companion Scripts](Companion-Scripts) - the DroneLang v1 grammar for
   wolf, mule and sheep companions: predicates, actions, limits, worked
   examples
+- [[Arena]] - the second game mode: queueing and pairing, rounds, the Elo
+  ladder, watching a match, and why a match moves no gold, items or deaths
 
 ## Train agents
 

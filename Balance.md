@@ -102,6 +102,16 @@ checks, not skips.
 
 Updated 2026-11-03: only #532 and #536 are skipped; conservation and
 companion share are blocking checks.
+
+The `arena` scenario is a deterministic probe rather than bot play:
+`ml/arena_probe.py` drives two scripted 2v2 matches per seed with fresh
+fighters and asserts pairing, completion (a draw does not count), a zero-sum
+rating change, no gold or item movement, no civilian or wild death-counter
+movement, and the same result fingerprint for two identical matches. It is a
+coverage scenario, so a probe that cannot run fails the gate with its stated
+reason instead of passing on absence of evidence. A skipped `arena` row is a
+blocking failure, never a quiet pass.
+
 ## Combat floors
 
 Two numbers decide whether the world is dangerous enough, and both are

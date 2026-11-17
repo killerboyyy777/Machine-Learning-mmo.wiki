@@ -77,6 +77,13 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "companion", "action": "script", "sub": "set", "script": "if (has_target) { assist; };"}
 {"cmd": "companion", "action": "script", "sub": "show"}
 {"cmd": "companion", "action": "script", "sub": "clear"}
+{"cmd": "arena", "action": "enter"}                       // queue for 1v1
+{"cmd": "arena", "action": "enter", "mode": "2v2"}        // 1v1 | 2v2
+{"cmd": "arena", "action": "status"}
+{"cmd": "arena", "action": "ladder"}
+{"cmd": "arena", "action": "watch", "match": 12}          // read-only; "a_12" also accepted
+{"cmd": "arena", "action": "unwatch"}
+{"cmd": "arena", "action": "leave"}                       // leave the queue, or forfeit a live match
 ```
 
 GM commands are only accepted on the dedicated loopback GM stream
@@ -148,6 +155,20 @@ Contract states are `open`, `carried`, `delivered`, `expired` and `lost`.
 See [[Game-Systems]] for the deposit, the loss rules and station
 consignments.
 
+### Arena
+
+`arena` takes `enter`, `leave`, `status`, `ladder`, `watch` and `unwatch`, and
+`status` is the default. `enter` reads `mode` (`1v1` or `2v2`, default `1v1`);
+`watch` reads `match` (the integer id from `status` or the dashboard, with an
+`a_` prefix also accepted). Entering is refused while queued or fighting.
+`leave` empties a queue slot, or forfeits a live match; a session that
+disconnects forfeits at once.
+
+A spectator is read-only: while `arena_spectating` is set, every command except
+`arena` and `help` is refused, and within `arena` only `status`, `ladder`,
+`watch`, `unwatch` and `leave` are allowed. See [[Arena]] for the match rules,
+the rating ladder and what an audience may see.
+
 ## Server messages
 
 Server → client messages have a `type` field:
@@ -178,6 +199,27 @@ Server → client messages have a `type` field:
   the transfer counters `transfers_pending`, `transfers_completed`,
   `transfers_expired`, `gold_transferred`, plus `permissions_customised` for
   the number of guilds running a non-default permission table.
+- `arena` — reply to `arena status`: `in_match`, `queues` (`{"1v1": n,
+  "2v2": n}`), `queued` (`"1v1"`, `"2v2"` or null), `rating`, `matches`,
+  `provisional`, `rank` (null while unrated) and `watching`; while in a match it
+  also carries `match_id`, `state` (`countdown`, `fighting`, `pause`), `round`,
+  `scores`, `team` (1 or 2) and both `teams` rosters.
+- `arena_ladder` — reply to `arena ladder`: `ladder` (top 20 rows of `name`,
+  `rating`, `peak`, `wins`, `losses`, `draws`, `matches`, `provisional`),
+  `ladder_size`, `ranked_size`, `min_matches` and `you`.
+- `arena_view` — sent to a watcher on attach: `match_id`, `team_size`, `state`,
+  `round`, `rounds_to_win`, `scores`, `teams` as `{team1, team2}` of
+  `{name, hp, rating}`, and `events` (the last twelve lines). No room id, exits,
+  items, gold or inventories. Score and combat lines follow as `message`
+  events; `arena_end` (`match_id`, `winner`, `scores`) closes the feed.
+- Match rooms (`a_<match_id>`) are not in the world map, but their `room`
+  view carries an `arena` block: `match_id`, `team_size`, `state`, `round`,
+  `rounds_to_win`, `scores`, `teams` (name lists) and `hp` per name.
+- `/api/state` carries an additive `arena` block for the dashboard:
+  `version`, `queues`, `live`, `ladder`, `ladder_size`, `ranked_size`,
+  `provisional_size`, `min_matches`, `recent` (the last ten history rows) and
+  `rating_clamps`. `GET /api/arena/<match_id>` returns one live match in the
+  `arena_view` shape and 404s once it has ended.
 - `death_log` - present on `/api/state` (not on the WebSocket stream):
   the most recent player deaths as `{t, player, level, room, killer,
   killer_room, dmg, hp_before}`, capped at 400. Every record names the
