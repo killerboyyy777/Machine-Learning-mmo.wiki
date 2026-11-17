@@ -398,19 +398,30 @@ day - so lowering the rank does not quietly remove the bound.
 ### Transfers between guilds
 
 `guild transfer` proposes and `guild accept` completes; no gold moves until the
-accept.
+accept. Either side can close a proposal early: the receiver `decline`s it
+(leader or officer) or the sender `cancel`s it (whoever may send transfers).
 
 ```json
 {"cmd": "guild", "action": "transfer", "guild": "Night Watch", "amount": 200}
 {"cmd": "guild", "action": "accept", "id": 1}
+{"cmd": "guild", "action": "decline", "id": 1}
+{"cmd": "guild", "action": "cancel", "id": 1}
 ```
 
 Nothing is escrowed. A proposal is a claim on the sending vault, re-checked
 when it is accepted, so a vault drained in between simply refuses and the gold
 stays put. Both guilds get an audit row, and every online member of the
-receiving guild is told the amount and the id to accept. One guild may hold
-three offers to the same target and twenty in total, and an offer expires after
-an hour.
+receiving guild is told the amount and the id to accept. A decline and a cancel
+write terminal rows on both sides and notify the other guild, so a cleared
+proposal is not a silent disappearance.
+
+An offer costs the target attention and an audit row whether or not it is ever
+accepted, so the queue is bounded three ways: one guild may hold three offers
+to the same target and twenty in total, an offer expires after an hour, and the
+day is capped per target - ten offers from any one sender, twenty received from
+everyone combined. Those counters follow the target, so founding throwaway
+guilds cannot bury one guild's audit log, and they count proposals rather than
+live rows: declining frees the queue, not the day.
 
 
 ## Shared intel pool

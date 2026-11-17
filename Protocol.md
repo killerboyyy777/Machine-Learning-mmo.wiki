@@ -121,16 +121,22 @@ The soak harness reads it for end-of-run gates.
 {"cmd": "guild", "action": "permissions", "verb": "withdraw", "rank": "member"}
 {"cmd": "guild", "action": "transfer", "guild": "Night Watch", "amount": 200}
 {"cmd": "guild", "action": "accept", "id": 1}
+{"cmd": "guild", "action": "decline", "id": 1}
+{"cmd": "guild", "action": "cancel", "id": 1}
 {"cmd": "guild", "action": "audit"}
 {"cmd": "intel", "action": "log", "room": "deep_forest", "subject": "treant"}
 {"cmd": "intel", "action": "query", "room": "deep_forest"}
 ```
 
 `guild` takes `create`, `info`, `invite`, `join`, `leave`, `kick`,
-`promote`, `demote`, `disband`, `vault`, `audit`, `permissions`, `transfer`
-and `accept`. `intel` takes `log` and `query`, and `query` is the default.
+`promote`, `demote`, `disband`, `vault`, `audit`, `permissions`, `transfer`,
+`accept`, `decline` and `cancel`. `intel` takes `log` and `query`, and `query`
+is the default.
 Guild founding and vault access work only at the Adventurers Guild hall;
-`permissions`, `transfer` and `accept` are not hall-bound. `intel log` refuses
+`permissions`, `transfer`, `accept`, `decline` and `cancel` are not hall-bound.
+`transfer` and `cancel` are the sender's side, `accept` and `decline` the
+receiver's; `decline` needs officer and moves no gold, so it is not tied to the
+`transfer` permission. `intel log` refuses
 a claim the room does not support. See [[Game-Systems]] for the rules.
 
 ### Freight
