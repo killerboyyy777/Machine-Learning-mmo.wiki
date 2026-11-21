@@ -19,7 +19,7 @@ order. New characters spawn in `town_square` with 10 staked gold, 20 HP,
 `look` shows exits `N/E/S/W` and the Town Guard. The guard offers two
 quests: `guard_charm` (50 XP + 25 gold — needs Treant Bark, Troll Hide,
 Ectoplasm from far-off high-level monsters; accept it now, finish it
-much later) and `delver` (clear 1 dungeon floor, 30 XP + 15 gold,
+much later) and `delver` (clear 1 dungeon floor, 40 XP + 20 gold,
 repeatable).
 
 ## 2. First rat kill
