@@ -204,7 +204,7 @@ is adopted, summoned, and dismissed with
 
 | Species | Deed / item | Where it comes from | Base HP / attack / defense | Passive |
 | --- | --- | --- | --- | --- |
-| Wolf | Wolf Pup | Drops from the Ancient Treant in `deep_forest`. | 26 / 4 / 1 | `pack_fervor` |
+| Wolf | Wolf Pup | Drops from the Ancient Treant in `deep_forest`. | 26 / 7 / 1 | `pack_fervor` |
 | Pack Mule | Pack Mule Deed | Crafted: 1x Reinforced Leather Armor + 2x Field Ration + 1x Iron Ore (tier 2). | 30 / 2 / 2 | `carry_beast` |
 | Sheep | Sheep Deed | Bought for 200 gold from the Wandering Merchant in `market`. | 24 / 2 / 1 | `gentle_blessing` |
 
@@ -568,7 +568,7 @@ hold.
 
 **2. Depth Delver quest** (`delver`): accept (records cleared-floor
 baseline) → clear `QUEST_DELVER_FLOORS` (default 1) new floors → turn in
-for **30 XP, 15 gold, 10 score**. Baseline resets, repeats forever.
+for **40 XP, 20 gold, 15 score**. Baseline resets, repeats forever.
 
 **3. Sister Maren's remedy quest** (`remedy`, Healing Spring): bring 3×
 Healing Herb → **20 XP, 10 gold, 8 score**. Repeatable.

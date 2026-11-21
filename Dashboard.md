@@ -4,81 +4,107 @@
 second. Machine-readable snapshot: `/api/state`. Liveness probe:
 `/health` → `{status, uptime, players_online, memory_mb}`.
 
+Source of truth: `dashboard.html` (tabs, views and fetch calls),
+`server.py` (route table and `arena_snapshot()`), `tui/tabs.py` (TUI tab
+registry), `/api/state` for snapshot shape.
+
 One page serves the port: `/` serves `dashboard.html`, and `/v2` is a
-swap alias that returns the same file (see the `/v2` branch in
-`server.py`). The **Panels** section below and the **Tabs** / **World
-map v2** layout are both in that single page, so the view does not
-depend on which path you open. Everything reads the same snapshot; the
-GM tab only works on the server machine (loopback-only GM stream).
-
-Updated 2026-11-03: `dashboard2.html` does not exist; `/v2` is an alias
-of `dashboard.html`.
-
-## Panels
-
-- **World** — connected surface map (rooms + labeled exits); per-room
-  players (HP bars), NPCs (alive/dead/hp), ground loot. Dungeon instances
-  are NOT merged into the map (private per party).
-- **Market** — treasury, lifetime tax, open orders, buy/sell history.
-- **Dungeons** — world buffs, live bosses, per-instance floor progress.
-- **GM** — console on the loopback GM stream: reward gold/item, timed 2×
-  buffs, elite boss spawns, announcements, heals, teleports, slays, kicks;
-  autocomplete, presets, per-action tax previews. **Loopback-only caveat:**
-  the GM stream binds `127.0.0.1`, so this tab works on the server machine
-  only — opening the dashboard from another LAN machine shows everything
-  except GM actions.
-- **Performance** — one row per online client (score, kills, deaths,
-  gold, HP, room); all-time leaderboard; live command feed.
-- **History** — player-count + top-score line charts (30s sampling,
-  ~1hr buffer).
-- **Track character** — follow one character's recent actions (survives
-  busy servers, unlike the world feed).
+swap alias that returns the same file. Everything reads the same snapshot;
+the GM tab only works on the server machine (loopback-only GM stream).
 
 ## Tabs
 
-**Overview** (default landing): health cards derived client-side from
-the snapshot (players, connections, treasury, orders, lifetime trades,
-dungeons, uptime) plus a Healthy/Idle status pill, players/top-score/
-market-orders trend charts, and the last 10 activity entries.
+The browser and the TUI share the same 14 tab ids in the same order
+(`dashboard.html` tab bar, `tui/tabs.py`): `overview`, `world`, `players`,
+`market`, `dungeon`, `arena`, `agents`, `plugins`, `quests`, `crafting`,
+`guilds`, `config`, `runs`, `gm`. Arena is the sixth tab, not the twelfth;
+older README text that calls it the twelfth tab is stale. Only the active
+tab renders each tick, so hidden tabs cost no DOM churn.
 
-**Runs** — lists every recorded training run; tick up to 24 to overlay
-them on one chart and diff them in a wide table. The column set follows
-the run kinds present, and each
-metric is ranked in the direction that is actually better. The comparison
-chart plots wall-clock time (or steps, when the runs log them) on the x
-axis — never the sample index, so runs sampled at different cadences are
-not miscompared; slots a run never recorded stay gaps, never invented
-values. `GET /api/runs` serves the same data (runs directory by name
-only, never an absolute path).
+- **Overview** (default landing): health cards derived client-side from
+  the snapshot (players, connections, treasury, orders, lifetime trades,
+  dungeons, uptime) plus a Healthy/Idle status pill, players/top-score/
+  market-orders trend charts, and the last 10 activity entries.
+- **World** — connected surface map (rooms + labeled exits); per-room
+  players (HP bars), NPCs (alive/dead/hp), ground loot. Dungeon instances
+  are NOT merged into the map (private per party).
+- **Players** — one row per online client (score, kills, deaths, gold, HP,
+  room); all-time leaderboard; live command feed.
+- **Market** — treasury, lifetime tax, open orders, buy/sell history.
+- **Dungeon** — world buffs, live bosses, per-instance floor progress.
+- **Arena** — live matches, the rating ladder, recent results and a
+  per-match follow view; see the Arena section below.
+- **Agents** — a Start training panel that launches
+  `torch_agents/torch_farm.py` without a terminal (agent count, step
+  budget, seed, checkpoints, presets), showing pid, elapsed time and exit
+  code; Stop signals exactly the started process. Also shows the live
+  roster with the companion column described below.
+- **Plugins** — the drop-in inventory from `GET /api/plugins`: each
+  admitted plugin, its source (built-in or drop-in), its `config_schema`
+  rendered as a form, and every refused file with its reason. Start/stop
+  a plugin agent run through `POST /api/agents/start` and
+  `POST /api/agents/stop`, with status from `GET /api/agents/status`.
+  Writes are loopback-only like training launches; reads stay LAN-visible
+  with an `editable` flag.
+- **Quests / Crafting / Guilds** — scenario activity views fed by the same
+  snapshot and activity stream.
+- **Config** — edits `server_config.json` and `ml/ml_config.json` in the
+  browser: every tunable with type, range and help, override-vs-default
+  flags, three presets (Balanced, Fast Training, Economy Focus) staged
+  for review before Save. Writes need a loopback browser with a local
+  `Origin`; from anywhere else the tab is read-only. Saves write to disk
+  but apply on restart.
+- **Runs** — lists every recorded training run; tick up to 24 to overlay
+  them on one chart and diff them in a wide table. The comparison chart
+  plots wall-clock time (or steps) on the x axis, never the sample index;
+  slots a run never recorded stay gaps. `GET /api/runs` serves the same
+  data (runs directory by name only, never an absolute path).
+- **GM** — console on the loopback GM stream: reward gold/item, timed 2x
+  buffs, elite boss spawns, announcements, heals, teleports, slays, kicks;
+  autocomplete, presets, per-action tax previews. **Loopback-only caveat:**
+  the GM stream binds `127.0.0.1`, so this tab works on the server machine
+  only.
 
-**Config** — edits `server_config.json` and `ml/ml_config.json` in the
-browser: every tunable with type, range and help, override-vs-default
-flags, three presets (Balanced, Fast Training, Economy Focus) staged
-for review before Save. Writes need a loopback browser with a local
-`Origin`; from anywhere else the tab is read-only. Saves write to disk
-but apply on restart.
+Updated 2026-11-21: reconciled the tab inventory with `dashboard.html` and
+`tui/tabs.py`; added Arena and Plugins, and corrected the Arena position.
 
-**Agents** — a Start training panel that launches
-`torch_agents/torch_farm.py` without a terminal (agent count, step
-budget, seed, checkpoints, presets), showing pid, elapsed time and exit
-code; Stop signals exactly the started process. Same loopback rule as
-config writes; the reads stay LAN-visible.
+## Arena
 
-Only the active tab renders each
-tick, so hidden tabs cost no DOM churn.
+The `arena` block of `/api/state` comes from `arena_snapshot()`: version,
+queues, live matches, the top-20 ladder, ladder/ranked/provisional sizes,
+`min_matches`, recent results and rating clamps. Ratings are zero-sum Elo
+with a floor of 100.
+
+The Arena view shows:
+
+- **Live matches** — active bouts with a watch control.
+- **Ladder** — rank, character, rating, peak, W/L/D and matches, with the
+  zero-sum/floor legend.
+- **Recent results** — the last completed bouts.
+- **Follow a match** — enter a match id to poll `GET /api/arena/<match_id>`
+  every two seconds; the leading `a_` is stripped from copied ids and a
+  404 ends the follow with a "match has ended" message.
+
+`GET /api/arena/<match_id>` returns a spectator view:
+`{type: 'arena_view', match_id, team_size, state, round, rounds_to_win,
+scores, teams: {team1, team2} of {name, hp, rating}, events}`. It is an
+allowlist: no room id, exits, items, gold or inventories. Bad ids are 400,
+unknown matches 404, and a race is 503.
+
+The TUI renders the same Arena view in the same sixth-tab position.
 
 ## World map v2
 
 Canvas 2D replacing the old SVG: same BFS-layered layout, drag to pan,
 wheel to zoom, click a room for a slide-in detail drawer (players, NPCs,
 items, gold, exits; live-refreshed while open). No quadtree, dirty
- rects, or rAF loop — 43 nodes redrawn per 1s tick is trivial; revisit if
+rects, or rAF loop - 43 nodes redrawn per 1s tick is trivial; revisit if
 the map ever grows 10x. Rooms grid stays unvirtualized for the same
 reason.
 
 ## Companion sheet
 
-`/api/state` now carries a read-only `companion` object per player (or
+`/api/state` carries a read-only `companion` object per player (or
 `null` when none is adopted):
 
 ```json
@@ -96,12 +122,23 @@ reason.
 ```
 
 `script_state` is `none` (no DroneLang script), `active` (script
-attached), or `error` (the last script tick failed). The dashboard
-Agents tab shows it in the **companion** column of the live roster
+attached), or `error` (the last script tick failed). The dashboard Agents
+tab shows it in the **companion** column of the live roster
 (`name (species lvN)`, HP, attack/defense, passive, script state); the
 TUI Agents panel renders the same cell. It is display-only: there are
 no controls and no new commands or actions. See
 [Companion Scripts](Companion-Scripts) for the script language.
+
+## Endpoints
+
+GET: `/`, `/dashboard.html`, `/v2`, `/uplot.min.js`, `/health`,
+`/api/state`, `/api/arena/<match_id>`, `/api/config`, `/api/runs`,
+`/api/trainers`, `/api/train/status`, `/api/agents/status`, `/api/plugins`,
+`/api/activity/stream`.
+
+POST (all loopback-only, checked peer plus local `Origin`):
+`/api/config`, `/api/train/start`, `/api/train/stop`, `/api/agents/start`,
+`/api/agents/stop`.
 
 ## Notes
 

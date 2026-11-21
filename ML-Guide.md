@@ -9,7 +9,7 @@ Run everything from the repo root.
 `TextMMOEnv` is a thin Gym-style wrapper around the WebSocket protocol —
 an ML client is just another connection speaking the same JSON as any bot.
 It turns the protocol into fixed-size numeric observations and a small
- discrete action space (currently 210 observation dims, 54 actions).
+ discrete action space (currently 220 observation dims, 67 actions).
  The last observation dim is `adaptive_score`, a descent-readiness hint
  (own level/gear/heals + dungeon floor vs personal death history) —
  observation only, nothing gates on it.
@@ -28,6 +28,22 @@ async def main():
             obs = await env.reset()
     await env.close()
 ```
+
+The dimensions drift as features are added, so print them from the code
+instead of trusting a wiki number (this needs no server):
+
+```python
+from ml.ml_env import TextMMOEnv, flatten_obs, N_ACTIONS, OBS_SIZE
+
+env = TextMMOEnv("DimCheck")
+obs = env._build_obs()
+print("OBS_SIZE         :", OBS_SIZE)
+print("len(flatten_obs) :", len(flatten_obs(obs)))
+print("N_ACTIONS        :", N_ACTIONS)
+```
+
+`OBS_SIZE` is 220 and `N_ACTIONS` is 67 at the v0.17 release; the current
+README carries the same pair. `flatten_obs()` lives in `ml/ml_env.py`.
 
 Key properties:
 
@@ -50,8 +66,8 @@ Key properties:
   `companion` object (`name`, `species`, `level`, `hp`, `max_hp`,
   `attack`, `defense`, `passive`, `script_state`) or `null`. It mirrors
   the dashboard Agents column and the TUI Agents panel; companions are
-  server-side entities, so the env's observation dims and 54 actions are
-  unchanged. Bestiary: [Companion Scripts](Companion-Scripts).
+  server-side entities, so the env's observation dims and action count are
+  unchanged by them. Bestiary: [Companion Scripts](Companion-Scripts).
 
 ## Reward modes
 
@@ -94,16 +110,17 @@ today's behavior, byte-identical.
 starts, best-policy promotion to `ml_best.json`).
 
 **Scripted baselines** (`--scripted
-gather|dungeon|market|maker|commissioner|quester|crafter|party_leader|mixed`):
+gather|dungeon|hunter|market|maker|commissioner|guild|quester|crafter|party_leader|arena|mixed`):
 fixed behavior-tree policies over the valid-action mask — no learning,
-just a comparison point for RL runs. Roles: gather→sell loop, dungeon
-clearer (delver turn-ins are ready-gated, so active-but-unready falls
-through to descending), market flipper (margin arbitrage), market maker
-(two-sided liquidity flow), commissioner (deterministic bounty post →
-kill → fill → cancel cycle, the regression driver for commission
-paths), quester (guard/remedy/tonic accept-work-turn-in loop), crafter
-(gather-or-buy mats, craft by recipe, sell-or-use), party_leader (form
-party, invite, lead descents as a group).
+just a comparison point for RL runs. Roles: gather (gather/sell loop), dungeon (delver turn-ins are
+ready-gated, so active-but-unready falls through to descending), hunter
+(hostile hunting), market (margin-arbitrage flipper), maker (two-sided
+liquidity flow), commissioner (deterministic bounty post/kill/fill/cancel
+cycle, the regression driver for commission paths), guild (guild
+charter/member/vault flow), quester (guard/remedy/tonic accept-work-turn-in
+loop), crafter (gather-or-buy mats, craft by recipe, sell-or-use),
+party_leader (form party, invite, lead descents as a group), arena (drives
+2v2 bouts through the arena seam).
 
 Explicit per-role counts via `--roles` (overrides `--scripted`):
 
@@ -129,10 +146,14 @@ random-move death loops, but still fight hostiles.
 Every agent ships as an `AgentPlugin`: subclass, set `name`/`agent_type`,
 declare `config_schema()`, implement `act(obs, agent_id, mask)` (learned)
  or `select(env)` (scripted). Built-ins (`linear`, `torch`, `gather`,
- `dungeon`, `market`, `maker`, `commissioner`, `quester`, `crafter`,
- `party_leader`) are examples; drop any
-`*.py` with a `@register`ed subclass into `--plugin-dir` for custom
-kinds. The conductor runs weighted multi-kind slots:
+ `dungeon`, `hunter`, `market`, `maker`, `commissioner`, `guild`,
+ `quester`, `crafter`, `party_leader`, `arena`) are examples. Drop any
+`*.py` with a `@register`ed subclass into the top-level `plugins/` folder
+(default) or a `--plugin-dir` for custom kinds. Admission runs in a
+child process before import (a broken or hanging plugin is refused by
+name); the dashboard's Plugins tab lists admitted plugins with their
+`config_schema` and refusal reasons and starts/stops a slot on loopback.
+The conductor runs weighted multi-kind slots:
 
 ```bash
 python ml/conductor/soak.py --agents 50 --slot gather --slot dungeon \
@@ -199,6 +220,21 @@ verdict (needs ≥5 seeds; exact Student-t math, no scipy needed).
 `--out run.json` writes the full record (checkpoints, seeds, per-seed
 scores, comparison) for the experiment UI.
 
+Reward fidelity (#702): `--reward-mode` changed the training signal but
+the reported number used to stay `score_raw`. Evaluation now reports the
+environment reward separately from the legacy score: the record carries
+`challenger_rewards` / `baseline_rewards` alongside the score series, and
+`--reward-formula` forwards a custom DSL formula to both challenger and
+baseline (context-free formulas, no hand-written reward code). Compare
+reward and score before trusting a mode change.
+
+League sampling (`ml/league.py`, #625): a per-agent PFSP opponent book
+weights opponents toward the ones an entrant loses to (with a prior floor
+so unseen opponents still get sampled) and a `paired_seed_summary()`
+reports champion-vs-baseline win rate and mean score diff on paired fixed
+seeds. The server owns the authoritative Elo ladder and bout core; this
+is the ML-side sampling/measurement layer, not a second ladder.
+
 ## Population-based training (conductor)
 
 `ml/conductor/pbt.py`: members carry hyperparameters + fitness; periodic
@@ -245,10 +281,27 @@ CI runs the 50-agent/1-hour config (`.github/workflows/soak.yml`).
 
 The soak answers "are agents alive?", not "is the game balanced?". The
 release gate (`ml/balance.py`, #537) runs a mixed-agent profile against a
-live server, scores economy/combat/craft/market/liveness against explicit
-provisional thresholds, and exits nonzero on FAIL. It shares the soak's
-slot and conductor plumbing but writes `balance/balance_report.json`.
-See [Balance](Balance) for profiles, thresholds and how to read a report.
+live server and scores economy, combat, craft, acquisition, guilds, arena,
+market, NPC AI v2 and liveness against `DEFAULT_THRESHOLDS`. Those
+thresholds are the release contract, not provisional values (none moved
+through v0.17). The gate decides on the median seed with a blocking
+worst-seed guard on the two death floors, and exits nonzero on FAIL. It
+shares the soak's slot and conductor plumbing but writes
+`balance/diag_<label>.json` plus `balance/measurements-gate-<seed>.json`.
+`progression` and `party` are observed-only: they record quest/level and
+solo/group-dungeon data but have no threshold, so a missing metric there
+is not a gate failure. See [Balance](Balance) for profiles, thresholds and
+how to read a report.
+
+Action-level transcripts (`ml/transcript.py`, opt-in via
+`--transcript-dir <dir>`) append one JSON line per env step (observation,
+action, reward, done, info, elapsed time, incarnation). They are off by
+default so a gate or normal soak writes no extra files. A per-agent file
+carries an incarnation stamp and a continuous episode clock so a PBT
+restart keeps one timeline instead of restarting at episode 1. The
+`redteam` drop-in plugin (`plugins/redteam.py`, #624) consumes those
+transcripts to emit a minimal repro for a finding; with an `out_dir` slot
+config it persists each repro under a unique, non-overwriting filename.
 
 ### Full operator flags (from `soak.py --help`)
 
@@ -261,8 +314,12 @@ usage: soak.py [-h] [--agents AGENTS] [--duration DURATION] [--url URL]
                [--lifetime LIFETIME] [--wave-size WAVE_SIZE]
                [--wave-delay WAVE_DELAY] [--checkpoint CHECKPOINT]
                [--slot SPEC] [--plugin-dir PLUGIN_DIR]
+               [--policy-timeout POLICY_TIMEOUT]
                [--status-every STATUS_EVERY] [--status-file STATUS_FILE]
+               [--seed SEED] [--runs-dir RUNS_DIR]
+               [--transcript-dir TRANSCRIPT_DIR]
                [--reset {none,lineage,cell,all}] [--resume | --no-resume]
+               [--no-run-record]
 ```
 
 - `--agents` (50) — population size.
@@ -301,6 +358,14 @@ usage: soak.py [-h] [--agents AGENTS] [--duration DURATION] [--url URL]
 - `--resume` / `--no-resume` — resume the previous run's population
   (default on; `--no-resume` starts empty; `--reset all` implies
   fresh).
+- `--policy-timeout` (5.0) — wall-clock ceiling on a synchronous policy
+  call; a wedged plugin is isolated and named instead of stalling every
+  agent on the loop thread.
+- `--seed` — RNG seed for reproducible runs; independent of run recording.
+- `--runs-dir` — directory for run records (`runs/` by default).
+- `--transcript-dir` — opt-in directory for per-agent action-level
+  transcripts (off by default; see above).
+- `--no-run-record` — disable writing the `runs/<id>/` record.
 
 ## Training runs
 
