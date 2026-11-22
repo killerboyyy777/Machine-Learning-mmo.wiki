@@ -12,8 +12,8 @@ order. New characters spawn in `town_square` with 10 staked gold, 20 HP,
 
 ```json
 {"cmd": "look"}
-{"cmd": "quest list"}
-{"cmd": "quest accept guard_charm"}
+{"cmd": "quest", "action": "list"}
+{"cmd": "quest", "action": "accept", "quest": "guard_charm"}
 ```
 
 `look` shows exits `N/E/S/W` and the Town Guard. The guard offers two
@@ -27,9 +27,9 @@ repeatable).
 The rat lives east, in the abandoned shop:
 
 ```json
-{"cmd": "east"}
+{"cmd": "move", "dir": "east"}
 {"cmd": "look"}
-{"cmd": "attack rat"}
+{"cmd": "attack", "target": "rat"}
 ```
 
 The shop rat has 8 HP and hits back for ~2. At 3 attack you need about
@@ -38,7 +38,7 @@ Killing it pays **2 gold, auto-credited** (there is no loose pile to
 pick up: `take gold` answers "No loose gold here"). Loot the corpse:
 
 ```json
-{"cmd": "take Rat Tail"}
+{"cmd": "take", "item": "Rat Tail"}
 {"cmd": "stats"}
 ```
 
@@ -47,7 +47,7 @@ pick up: `take gold` answers "No loose gold here"). Loot the corpse:
 Head back west and rest (rest areas only — town square is one):
 
 ```json
-{"cmd": "west"}
+{"cmd": "move", "dir": "west"}
 {"cmd": "rest"}
 ```
 
@@ -55,9 +55,9 @@ Rest costs 2 gold and restores 5 HP ("You rest and recover 5 HP
 (2 gold)"). The merchant is west of town:
 
 ```json
-{"cmd": "quest accept delver"}
-{"cmd": "west"}
-{"cmd": "sell Rat Tail"}
+{"cmd": "quest", "action": "accept", "quest": "delver"}
+{"cmd": "move", "dir": "west"}
+{"cmd": "sell", "item": "Rat Tail"}
 {"cmd": "stats"}
 ```
 
@@ -65,8 +65,8 @@ The tail sells for 1 gold. Stock up while you are here — Healing
 Herbs cost 5 gold each:
 
 ```json
-{"cmd": "buy Healing Herb"}
-{"cmd": "buy Healing Herb"}
+{"cmd": "buy", "item": "Healing Herb"}
+{"cmd": "buy", "item": "Healing Herb"}
 {"cmd": "stats"}
 ```
 
@@ -81,12 +81,12 @@ healing spring. New rooms grant discovery score + XP on entry; wild
 rooms bite back (the forest wolf hits for ~3 on entry).
 
 ```json
-{"cmd": "east"}
-{"cmd": "north"}
+{"cmd": "move", "dir": "east"}
+{"cmd": "move", "dir": "north"}
 {"cmd": "look"}
-{"cmd": "east"}
+{"cmd": "move", "dir": "east"}
 {"cmd": "look"}
-{"cmd": "quest accept remedy"}
+{"cmd": "quest", "action": "accept", "quest": "remedy"}
 {"cmd": "stats"}
 ```
 

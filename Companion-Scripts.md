@@ -93,8 +93,11 @@ if (owner_in_combat) {
 
 ### Mule: resource gatherer
 
+Each rule takes one predicate with parenthesised arguments; there is no
+`&&` operator, and the first matching rule fires.
+
 ```
-if (has_target && room_is "mine") {
+if (room_is("reed_beds")) {
   gather;
 }
 if (always) {
@@ -105,11 +108,11 @@ if (always) {
 ### Sheep: peaceful healer
 
 ```
-if (owner_hp_below) {
+if (owner_hp_below(50)) {
   rest;
 }
 if (always) {
-  say " baa";
+  say("baa");
 }
 ```
 

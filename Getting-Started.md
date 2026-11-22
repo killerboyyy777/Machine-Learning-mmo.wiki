@@ -34,11 +34,13 @@ import asyncio, json, websockets
 async def main():
     async with websockets.connect("ws://localhost:8765") as ws:
         await ws.send(json.dumps({"cmd": "login", "name": "YourName"}))
-        print(await ws.recv())  # stake message + welcome
+        print(await ws.recv())  # starting-purse message (first login only)
+        print(await ws.recv())  # welcome
+        print(await ws.recv())  # initial room snapshot
         await ws.send(json.dumps({"cmd": "look"}))
         print(await ws.recv())  # room snapshot
         # from here, send any command and print each reply:
-        # await ws.send(json.dumps({"cmd": "attack rat"}))
+        # await ws.send(json.dumps({"cmd": "attack", "target": "rat"}))
 
 asyncio.run(main())
 ```
@@ -74,8 +76,9 @@ import asyncio, json, websockets
 async def main():
     async with websockets.connect("ws://localhost:8765") as ws:
         await ws.send(json.dumps({"cmd": "login", "name": "MyBot"}))
-        event = json.loads(await ws.recv())  # first message is always a room snapshot
-        print(event)
+        # login replies in order: starting-purse message (first login), welcome, room
+        for _ in range(3):
+            print(json.loads(await ws.recv()))
 ```
 
 **2. Send commands, receive responses.**
