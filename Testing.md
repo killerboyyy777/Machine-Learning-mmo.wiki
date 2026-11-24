@@ -1,6 +1,6 @@
 # Testing
 
-Suites live in `tests/`: 67 `test_*.py` scripts plus
+Suites live in `tests/`: 71 `test_*.py` scripts plus
 `dash_browser_smoke.py`, `dash2_smoke.cjs` and the `npc_tick_fixture.py`
 helper. They are stdlib + `websockets`; only the persistence, RND, runner and
 eval suites import torch. Run from the repo root.
@@ -33,25 +33,34 @@ Updated 2026-11-21: the list was reconciled with the 53 scripts named in
 `tests.yml`; the old page omitted most of the arena, guild, intel and NPC
 suites.
 
+Updated 2026-11-24: recounted the `test_*.py` scripts (71) and the standalone
+suites not invoked by CI (12); the earlier totals of 67 and 8 were low.
+
 ### Existing but NOT invoked by CI
 
-These eight scripts exist and pass locally but are not called by any workflow
+These twelve scripts exist and pass locally but are not called by any workflow
 (including `release.yml`, which reruns only the first 27 offline tests and
 adds no unique coverage):
 
 - `test_arena_probe.py`
+- `test_diversity.py`
+- `test_dungeon_generator.py`
 - `test_eval_rewards.py`
+- `test_generalist.py`
 - `test_league.py`
 - `test_market_equilibrium.py`
+- `test_open_mode.py`
 - `test_plugin_inventory.py`
 - `test_policy_budget.py`
 - `test_repro.py`
 - `test_transcript.py`
 
-Run them by hand when changing the code they cover; the green CI badge does
-not cover them. This is a recorded limitation, not a claim that CI checks
-them. The other 59 of 67 test scripts are invoked by some workflow (the
-torch-only ones in the persistence job, the live ones in the live job).
+`npc_tick_fixture.py` is a helper used by other suites, not a standalone suite,
+so it is not counted here. Run these twelve by hand when changing the code they
+cover; the green CI badge does not cover them. This is a recorded limitation,
+not a claim that CI checks them. The other 59 of 71 test scripts are invoked by
+some workflow (the torch-only ones in the persistence job, the live ones in the
+live job).
 
 ## Dashboard (node + headless Firefox)
 
