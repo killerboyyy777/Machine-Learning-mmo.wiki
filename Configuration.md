@@ -17,7 +17,7 @@ Sections and keys (see file for current values):
   `COMMISSION_MAX_OPEN_PER_POSTER` (5), `COMMISSION_COLLAB_CAP`,
   `COMMISSION_TTL_SECONDS`, `MARKET_ORDER_TTL_SECONDS`,
   `PARTY_INVITE_TTL_SECONDS`. Boolean values accept `"true"/"1"/"yes"/
-  "on"` (anything else is false) — a string `"false"` never enables a
+  "on"` (anything else is false). A string `"false"` never enables a
   gate.
 
 ### `--config` overlays
@@ -25,9 +25,9 @@ Sections and keys (see file for current values):
 `python server.py --config <path>` re-applies configuration from another
 file, leaving the prod `server_config.json` untouched. The soak overlay
 (`ml/conductor/soak_server_config.json`, never auto-loaded) compresses
-only time — market/invite/terminal-commission TTLs in minutes, caps at
-prod values — so expiry and prune paths fire inside a run. Never point a
-prod or training server at the overlay.
+only time, with market/invite/terminal-commission TTLs in minutes and
+caps at prod values, so expiry and prune paths fire inside a run. Never
+point a prod or training server at the overlay.
 
 ## `ml/ml_config.json` (agent reward shaping)
 
@@ -39,8 +39,8 @@ prod or training server at the overlay.
 
 Every save rotates `scores.json` → `scores.json.1` → `scores.json.2`
 (`SCORES_BACKUP_GENERATIONS`). Load prefers the primary file and falls
-back with a warning when it is missing or corrupt — one torn write can
-never lose the world.
+back with a warning when it is missing or corrupt. One torn write can never
+lose the world.
 
 ## Environment variables
 
@@ -65,15 +65,15 @@ never lose the world.
 
 ## Docker Compose (`compose.yaml`)
 
-- `server` — the engine; publishes host ports 8765 + 8766. The GM
+- `server` is the engine. It publishes host ports 8765 + 8766. The GM
   port 8767 stays **inside** the compose network (`ws://server:8767`
   for the soak service); publish it on the host only on trusted
   machines (the stanza is commented in the file).
-- `botfarm` — 4 mixed-policy training bots (`BOTFARM_BOTS: -4`)
+- `botfarm` runs 4 mixed-policy training bots (`BOTFARM_BOTS: -4`)
   against the composed server.
-- `soak` profile (`docker compose --profile soak up soak`) — 6
+- The `soak` profile (`docker compose --profile soak up soak`) runs 6
   agents / 120s / min 4, writing to `/tmp/soak_run`.
-- `torch-farm` profile — 2-agent PyTorch farm (builds with the
+- The `torch-farm` profile is a 2-agent PyTorch farm (builds with the
   `INSTALL_TORCH` arg).
 - `scores.json` is ephemeral in compose (the volume line is
   commented out); healthcheck hits `/health`. `TEXTMMO_GM_HOST`

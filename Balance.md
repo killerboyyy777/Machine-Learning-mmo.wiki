@@ -202,13 +202,12 @@ minimums with no ceiling:
 
 The v0.12.0 gate passed at medians of 0.839 civilian and 2.317 wild
 deaths per agent-hour, 0.273 deaths per kill, and a companion damage
-share of 33.7%. The interesting part is how it got there: gear was
-absorbing the entire damage roll of starter mobs (2-3 attack against 3-4
-defense), so an equipped level-1 agent took exactly zero damage and the
-floors were unreachable without an agent bug. A landed hostile hit now
-costs at least 1 HP. If a future gate shows low deaths, check that rule
-before touching respawn rates - respawn only moves deaths between the two
-zones, it does not create them.
+share of 33.7%. Gear was absorbing the entire damage roll of starter mobs
+(2-3 attack against 3-4 defense), so an equipped level-1 agent took exactly
+zero damage and the floors were unreachable without an agent bug. A landed
+hostile hit now costs at least 1 HP. If a future gate shows low deaths, check
+that rule before touching respawn rates. Respawn only moves deaths between the
+two zones; it does not create them.
 
 The companion cap is structural rather than a per-mob ceiling: the pet
 rides the owner's own attack swing and never attacks on its own clock.

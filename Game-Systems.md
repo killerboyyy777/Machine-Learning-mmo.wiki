@@ -1,9 +1,9 @@
-# Game Systems
+# Game systems
 
 ## Equipment slots
 
-Three slots coexist: **weapon** (attack), **armor** (damage reduction), and
-**offhand** (shields; small damage reduction). `equip` routes each piece by
+Three slots coexist: weapon (attack), armor (damage reduction) and
+offhand (shields; small damage reduction). `equip` routes each piece by
 its `type` (`weapon` / `armor` / `offhand`); selling, dropping, or posting a
 worn piece unequips it. Incoming damage is reduced by worn defense plus any
 active damage-reduction buff. Example armor: Reinforced Leather (DR 2),
@@ -11,12 +11,12 @@ Iron Plate (DR 3), Old Shield (offhand, DR 1).
 
 ## Carry cap
 
-Packs hold **24 units**: worn gear and up to 5 arrows ride free. At the cap,
+Packs hold **24 units**. Worn gear and up to 5 arrows do not count. At the cap,
 `take` / `gather` / `buy` / `market_buy` refuse with a "pack full" error
 (gold is never charged on rejection); crafting, quest/commission rewards,
 and GM grants always go through. `drop` (single unit, optional `"amount"`)
 exists solely to shed load, so it only works with a full pack. Pack load
-rides in `stats` as `pack` / `pack_max`.
+appears in `stats` as `pack` / `pack_max`.
 
 ## Ammunition
 
@@ -36,12 +36,12 @@ loaded bonus) scalars.
 
 Everything lives in `world.json`:
 
-- **Rooms** need `name`, `description`, and `exits` (direction → room id).
-- **NPCs** need `room`, `hp`/`max_hp`, `attack`, `hostile`, `behavior`
+- Rooms need `name`, `description`, and `exits` (direction → room id).
+- NPCs need `room`, `hp`/`max_hp`, `attack`, `hostile`, `behavior`
   (`"idle"` or `"wander"`), `loot`, `gold`, and `respawn_seconds`.
-- **Items** need `name`, `type` (`"weapon"` grants attack bonus via
+- Items need `name`, `type` (`"weapon"` grants attack bonus via
   `damage`), and any custom fields you want.
-- **Recipes** for crafting go in the `recipes` section. Each recipe has
+- Recipes for crafting go in the `recipes` section. Each recipe has
   `inputs` and a `result`; optional `output_qty` creates a bundle
   (default 1), while optional `tier` and `category` fields classify
   recipes for the expanding crafting economy. Gather materials are sunk
@@ -95,51 +95,51 @@ Dungeons are **instanced and per-party**, not one shared map. The
 graveyard has an `enter` doorway. Entering auto-creates a solo party
 for the entering character (or reuses its existing party) and
 instantiates a **private,
-50-floor staircase** owned by that party: every member walks the
+50-floor staircase** owned by that party. Every member walks the
 exact same floors, and other players/bots get their own instance. Floors
 are built lazily the first time anyone steps onto them.
 
 Rules:
 
-- **Auto-party**: solo players enter alone; parties enter together and
+- In an auto-party, solo players enter alone; parties enter together and
   share one instance. `party_invite`/`party_accept`/`party_leave`/
   `party_info` manage membership (max `PARTY_MAX_MEMBERS` = 4). Leaving a
   solo party destroys its dungeon instance. Leaving (or switching away
   from) a party whose dungeon still has live guards stamps a re-entry
-  delay — quit-and-re-enter no longer mints a fresh Floor 1 on demand,
+  delay. Quit-and-re-enter no longer mints a fresh Floor 1 on demand,
   which closes Floor-1 reset farming. Clean leaves and disconnects from
   cleared instances stamp nothing. **Death in a dungeon also stamps
   abandon** (`respawn_player` calls `_stamp_dungeon_death`), so dying
   no longer bypasses the delay (death-teleport closed).
-   - **Escalating cooldown**: base 60s (`DUNGEON_REENTER_DELAY_SECONDS`)
-   + 60s per consecutive death at depth
+   - The cooldown starts at 60s (`DUNGEON_REENTER_DELAY_SECONDS`) and grows
+   by 60s per consecutive death at depth
    (`DUNGEON_REENTER_DELAY_GROWTH_SECONDS` = 60; delay = base +
    (streak-1) x growth), resetting to base on a clear. Fresh characters
    are expected to fail Floor 1; prepared (geared, leveled) characters
-   clear it — the dungeon is late-game content.
-- **Enemies scale without bound — until floor 50.** HP grows `×1.35` per
+   clear it. The dungeon is late-game content.
+- Enemies scale without bound until floor 50. HP grows `×1.35` per
   floor, attack `×1.5`, and guard count rises 1→4. Kills drop a `Dungeon
   Relic` worth more each floor. There is no level cap; nobody can farm it
   forever.
-- **The Warden of the Deep** holds the last floor (50): a single fixed
+- The Warden of the Deep holds the last floor (50), a single fixed
   boss (350 HP / 28 attack, 10-minute respawn) dropping a `Warden's
   Trophy` plus 150 gold. The trophy crafts into the **`Warden's Blade`**
-  (fixed 13 damage, best weapon in the game — 1× Warden's Trophy + 2× Iron
-  Ore + 1× Serpent Scale, tier 4; the Serpentbrand is the separate
+  (fixed 13 damage, the best weapon in the game, made from 1× Warden's Trophy
+  + 2× Iron Ore + 1× Serpent Scale, tier 4; the Serpentbrand is the separate
   mid-tier blade). No scaling blades exist; the stairs crumble below
   floor 50.
-- **Exit rules**: floor 1 **always** has an `up` exit back to the
+- For exits, floor 1 **always** has an `up` exit back to the
   graveyard (the retreat path). Deeper floors show *no exits* until the
-  floor is cleared — once you descend, you're committed to that floor. A
+  floor is cleared. Once you descend, you're committed to that floor. A
   cleared floor shows `up` (and `down` to the next one). Moving `up` from
   a deep uncleared floor is rejected with `The exit is sealed...`.
 - **Floors are visible only once entered.** Room snapshots describe just
   the room you're standing in; the next floor's layout, enemies, and loot
   are revealed only when you enter.
-- **Cleared floors stay open — until the guards respawn.** Guards always
+- Cleared floors stay open until the guards respawn. Guards always
   come back, on a per-floor timer that scales with depth
   (`20 + 10 × floor` seconds: 30 s on floor 1, 120 s on floor 10). When a
-  guard returns to a cleared floor, the floor **re-seals**: the exits lock
+  guard returns to a cleared floor, the floor **re-seals**. The exits lock
   again, the blade reward is withdrawn, and you must fight the guard again
   to escape.
 
@@ -150,7 +150,7 @@ moves.
 
 ## Wild rooms
 
-Hostile NPCs are not furniture. Every archetype runs a five-state machine
+Hostile NPCs move and react. Every archetype runs a five-state machine
 (`IDLE`, `AGGRO`, `CHASING`, `LEASHING`, `FLEEING`) with an aggro radius
 and a leash radius. A mob that has been pulled too far from its spawn
 walks home under `LEASHING` instead of teleporting, and heals on arrival;
@@ -168,7 +168,7 @@ that caused it rather than guessed at.
 Rooms flagged `wild` in `world.json` are high-risk, high-reward ground:
 death there costs more (broader drops, larger score penalty), but only
 wild rooms drop `glacier_core` (north mobs) and `abyssal_heart` (south
-mobs) — the keys to the tier-6 recipes `stormforged_aegis` (armor) and
+mobs), the keys to the tier-6 recipes `stormforged_aegis` (armor) and
 `abyssal_warden_draught` (heal). `shelter` rooms (the guild hall and
 the four chain rooms) are indoor: wild rules never apply inside them.
 The ML observation carries `wild` + `shelter` flags per room. See
@@ -183,7 +183,7 @@ crafting, market trades, and quest turn-ins. The curve is closed-form:
 login still fully restores). Levels persist in `score_entries`
 (restored on login). Brand-new characters are staked **10 gold** on first
 login (`STARTING_GOLD` in `server_config.json`, once per score entry).
-TTL-evicted entries re-grant on return -- a ~10g/week welcome-back stipend at most. XP scales by the same variety × difficulty curve as
+TTL-evicted entries re-grant on return, a ~10g/week welcome-back stipend at most. XP scales by the same variety × difficulty curve as
 score, so repeat-loop XP farms decay exactly like score farms (reported
 gains are post-curve). Tuning constants (`LEVEL_HP_PER_LEVEL`,
 `LEVEL_ATK_PER_LEVEL`, `XP_BASE`, `XP_GROWTH`) live in
@@ -217,7 +217,7 @@ Adoption consumes the deed and fails while you already own a companion:
 ### Lifecycle
 
 - `summon` brings the companion to your side; `dismiss` stables it.
-  Companions are stabled while you are offline - there is no world
+  Companions are stabled while you are offline. There is no world
   presence without an owner.
 - A summoned companion follows its owner and assists only fights the
   owner started. The owner's `attack`, or a hit on the owner or the
@@ -265,10 +265,10 @@ Companions level on their own share of the owner's progress (#533):
 Passives apply while the companion is adopted (not only while summoned).
 `pack_fervor`'s attack bonus only matters when the wolf is actually
 fighting; its XP bonus applies to every companion XP award. The mule's
-carry bonus rides in the usual pack cap, and its gather bonus is added
+carry bonus applies within the usual pack cap, and its gather bonus is added
 to node yields before the pack is checked.
 
-**Target restriction**: Companion DroneLang scripts may only target NPCs;
+Companion DroneLang scripts may only target NPCs;
 they will never target players. Attempts to target a player default to the
 assist fallback behaviour.
 
@@ -295,13 +295,13 @@ adopted:
 tick: `none` (no script), `active` (script attached), or `error` (the
 last tick failed; the error clears on the next clean tick). The
 dashboard's Agents live roster and the TUI Agents panel render the same
-sheet read-only - no new commands or actions, and no ML action-space
+sheet read-only. There are no new commands or actions and no ML action-space
 change. See [Companion Scripts](Companion-Scripts) for DroneLang.
 
 ## Player market & GM treasury
 
-Any logged-in player can post, buy, and cancel sell orders **from anywhere
-in the world**:
+Any logged-in player can post, buy, and cancel sell orders from anywhere
+in the world:
 
 - `market_post` removes the item from your inventory and lists it at your
   price (or the server's suggested price if you omit it).
@@ -309,12 +309,12 @@ in the world**:
   (offline sellers are credited a `gold_bank` paid out on their next
   login), and puts the item in your inventory. With no `id` it auto-buys
   the cheapest affordable order. There is no bank UI or balance
-  readout — the payout simply arrives as gold on your next login.
+  readout. The payout simply arrives as gold on your next login.
 - Every completed sale pays `TAX_RATE` into the **GM treasury**
   (`tax_treasury`), tracked separately from the lifetime stat
   (`tax_collected_lifetime`). Rounding is commercial half-up (not
   banker's half-even), minimum `TAX_MINIMUM` = 1 gold, and the tax never
-  takes the whole price — 1g trades pay the seller in full at 0 tax. An
+  takes the whole price. A 1g trade pays the seller in full at 0 tax. An
   operator can seed initial liquidity with `TEXTMMO_GM_SEED=<gold>`.
 - Each seller holds at most `MARKET_ORDER_SLOTS_BASE` (3) open orders.
   Extra stall slots are bought with `market_expand`: the fee doubles per
@@ -322,13 +322,13 @@ in the world**:
   fund the world events. Your slot count rides in `stats` as
   `market_slots`.
 
-The GM treasury is spent on **GM actions**, only accepted on the dedicated
+The GM treasury is spent on GM actions, only accepted on the dedicated
 GM stream (`ws://127.0.0.1:8767`, loopback-only) that the dashboard's GM
 tab connects to. The game port rejects all `gm_*` commands. There is
-deliberately **no auth/token on GM actions** — the only gate is the
+deliberately **no auth or token on GM actions**. The only gate is the
 loopback-only stream. See [[Protocol]] for the GM command list.
 
-Treasury sink: the treasury banks only up to `TREASURY_RESERVE`
+The treasury banks only up to `TREASURY_RESERVE`
 (500 gold); everything above the reserve is sunk (destroyed, still
 counted in lifetime takings), so long-run tax cannot inflate GM
 spending power without bound. Crossed orders also sweep: whenever a
@@ -339,22 +339,22 @@ never holds a free arbitrage.
 ## Standing bounties (Adventurers Guild)
 
 The Guildmaster in `guild_hall` posts standing bounties that renew on
-their own: **overpopulation culls** (a species overruns — kill N),
-**spike hunts** (a specific dangerous NPC), and **undelved contracts**
+their own: overpopulation culls (a species overruns and you kill N of them),
+spike hunts (a specific dangerous NPC) and undelved contracts
 (sponsor clears of fresh dungeon instances). Posting debits the
 treasury (escrow); expiry refunds it. Guild fills skip the collab
 diminish rule and the poster cut (the guild is not a person), and the
-name `Adventurers Guild` is reserved — no player can take it to steal
+name `Adventurers Guild` is reserved. No player can take it to steal
 a cancel refund. Like player bounties, each carries a `progress`
 summary and fills still verify from kill timestamps.
 
 ## Player guilds
 
-A guild is a persistent player organisation, not a chat channel: it owns a
-vault, has ranks, and keeps an audit trail. Founding and vault access both
-happen face to face at the Adventurers Guild hall (south of Artisan Row) -
-the server refuses vault work anywhere else, because a guild vault with no
-place and no witness is just a second inventory.
+A guild is a persistent player organisation, not a chat channel. It owns a
+vault, has ranks and keeps an audit trail. Founding and vault access both
+happen face to face at the Adventurers Guild hall (south of Artisan Row).
+The server refuses vault work anywhere else, because a guild vault with no
+fixed place and no witnesses would be a second inventory.
 
 ```json
 {"cmd": "guild", "action": "create", "name": "Iron Pact"}
@@ -392,8 +392,8 @@ so a guild that never touched the table behaves exactly as it did before the
 feature existed. Disbanding is deliberately not configurable: it pays whoever
 runs it the whole vault.
 
-Withdrawals stay capped for every rank below leader - 100 gold and 3 items a
-day - so lowering the rank does not quietly remove the bound.
+Withdrawals stay capped for every rank below leader at 100 gold and 3 items
+a day, so lowering the rank does not quietly remove the bound.
 
 ### Transfers between guilds
 
@@ -418,8 +418,8 @@ proposal is not a silent disappearance.
 An offer costs the target attention and an audit row whether or not it is ever
 accepted, so the queue is bounded three ways: one guild may hold three offers
 to the same target and twenty in total, an offer expires after an hour, and the
-day is capped per target - ten offers from any one sender, twenty received from
-everyone combined. Those counters follow the target, so founding throwaway
+day is capped per target at ten offers from any one sender and twenty
+received from everyone combined. Those counters follow the target, so founding throwaway
 guilds cannot bury one guild's audit log, and they count proposals rather than
 live rows: declining frees the queue, not the day.
 
@@ -427,7 +427,7 @@ live rows: declining frees the queue, not the day.
 ## Shared intel pool
 
 `guild` and `intel` are separate commands and separate systems. Intel is
-what one guild knows about the world and shares with its own members: the
+what one guild knows about the world and shares with its own members. The
 scout writes down what is in a room, and every guild mate can ask.
 
 ```json
@@ -442,7 +442,7 @@ A claim is verified when it is written: `log` refuses with
 "Nothing in <room> matches that" unless the thing really is in the room
 the scout is standing in, and server-owned kinds are refused with
 "<kind> notes are recorded by the server when they happen". So intel
-cannot be a lie today - what an agent writes down is what the room view
+cannot be a lie today. What an agent writes down is what the room view
 already published: alive hostiles, ready gather nodes, and a traffic
 bucket (`0`, `1-3`, `4-8`, `9-12`). No HP, loot, gold or player names.
 
@@ -460,9 +460,8 @@ constant.
 
 Any player can move any other player's goods for a fee. The board is open:
 there is no level gate, no guild requirement and no reputation score. What
-gates a contract is the route - a package bound for somewhere you cannot
-survive will simply go unclaimed, which is honest information about the
-world.
+gates a contract is the route. A package bound for somewhere you cannot
+survive will simply go unclaimed, which tells you the route is unsafe.
 
 ### Posting
 
@@ -507,7 +506,7 @@ only works before someone picks the package up.
 ### Loss and liability
 
 Custody transfers at pickup. Once a hauler accepts, the package is theirs to
-carry and the poster's obligation is discharged - the poster can log off,
+carry and the poster's obligation is discharged. The poster can log off,
 die, or disband and the contract continues.
 
 If the hauler dies, the package drops in the room they died in, on the same
@@ -522,10 +521,10 @@ can dodge.
 
 ### Station consignments
 
-NPC stations trade with each other. Every three minutes a stocked trade room
-- the market, salt docks, chandlery, artisan row, smithy or tannery -
-consigns up to three units of goods it is already holding to a different
-station on the same list, for a fee of 6 gold per unit (8 minimum).
+NPC stations trade with each other. Every three minutes a stocked trade room,
+the market, salt docks, chandlery, artisan row, smithy or tannery, consigns up
+to three units of goods it is already holding to a different station on the
+same list, for a fee of 6 gold per unit (8 minimum).
 
 The goods come off the origin's floor stock and go onto the destination's
 floor on delivery, so a consignment creates no items and destroys none; only
@@ -548,9 +547,9 @@ block of `/api/state`.
 ## Quests
 
 Quests are repeatable objectives from specific NPCs. All live quests share
-the same pattern — accept by the NPC, complete the objective, turn in by
-the NPC — and take a `quest` field (`guard_charm` default) to select which
-one. Send `{"cmd": "quest", "action": "list"}` any time to see every
+the same pattern. Accept by the NPC, complete the objective, turn in by the
+NPC, and take a `quest` field (`guard_charm` default) to select which one.
+Send `{"cmd": "quest", "action": "list"}` any time to see every
 quest, its giver and room, and whether you hold it or it is ready to turn
 in. New quest givers only need a `QUEST_GIVERS` entry. Quest givers
 cannot be attacked by players at all (town protection rejects the attack
@@ -558,28 +557,27 @@ pre-damage); GM slay still works for stuck NPCs. (The old −0.5 score
 penalty branch still exists in the kill path but is unreachable via
 player attacks.)
 
-**1. Town Guard's charm quest** (`guard_charm`): accept in Town Square →
-craft the Ancient Guardian Charm (1× Treant Bark + 1× Troll Hide + 1×
-Ectoplasm) → turn in for **50 XP, 25 gold, 15 score**. Repeatable.
-Turn-in (and the ready flag) requires the crafted flag *and* the charm
-in your inventory — like remedy/tonic gate on their inputs — so dropping
-or selling the charm blocks turn-in instead of consuming what you don't
-hold.
+1. Town Guard's charm quest (`guard_charm`). Accept in Town Square → craft
+   the Ancient Guardian Charm (1× Treant Bark + 1× Troll Hide + 1× Ectoplasm)
+   → turn in for **50 XP, 25 gold, 15 score**. Repeatable. Turn-in (and the
+   ready flag) requires the crafted flag *and* the charm in your inventory, the
+   same way remedy and tonic gate on their inputs. Dropping or selling the charm
+   blocks turn-in instead of consuming what you don't hold.
 
-**2. Depth Delver quest** (`delver`): accept (records cleared-floor
-baseline) → clear `QUEST_DELVER_FLOORS` (default 1) new floors → turn in
-for **40 XP, 20 gold, 15 score**. Baseline resets, repeats forever.
+2. Depth Delver quest (`delver`). Accept (records cleared-floor baseline) →
+   clear `QUEST_DELVER_FLOORS` (default 1) new floors → turn in for
+   **40 XP, 20 gold, 15 score**. Baseline resets, repeats forever.
 
-**3. Sister Maren's remedy quest** (`remedy`, Healing Spring): bring 3×
-Healing Herb → **20 XP, 10 gold, 8 score**. Repeatable.
+3. Sister Maren's remedy quest (`remedy`, Healing Spring). Bring 3× Healing
+   Herb → **20 XP, 10 gold, 8 score**. Repeatable.
 
-**4. Sister Maren's tonic quest** (`tonic`): brew 1× Fortitude Tonic (Iron
-Ore + Mountain Berry + Mountain Herb) → **40 XP, 20 gold, 12 score**. Repeatable.
+4. Sister Maren's tonic quest (`tonic`). Brew 1× Fortitude Tonic (Iron Ore +
+   Mountain Berry + Mountain Herb) → **40 XP, 20 gold, 12 score**. Repeatable.
 
 Sister Maren also heals: `{"cmd": "heal"}` restores the character fully, but only
 on her tile. `rest` (+5 HP in rest areas) still works as field dressing.
 
-Quest state rides along in `stats` events and persists in `scores.json`.
+Quest state also appears in `stats` events and persists in `scores.json`.
 Tuning constants live in the `quests` block of `server_config.json`
 (see [[Configuration]]) and are mirrored symbolically in `ml_env.py`
 (`QUESTS`). The `/api/state`
@@ -592,7 +590,7 @@ Scores persist across restarts in `scores.json`. Points come from killing
 NPCs (weighted by difficulty) and discovering rooms, with a wealth-scaled
 penalty for death. Income-side tuning (#334): room discovery pays
 `DISCOVERY_POINTS` = 2 score + `DISCOVERY_XP` = 2 XP, and every
-`world.json` gather node pays score 1 — gather volume no longer dwarfs
+`world.json` gather node pays score 1. Gather volume no longer dwarfs
 death cost the way the old 5/2 rates did.
 
 Death also splits your carried gold: **40% drops as a loose pile where
@@ -600,31 +598,31 @@ you fell** (pick it up with `{"cmd": "take", "item": "gold"}`), **10%
 vanishes permanently**, you keep the rest. The score penalty scales with
 what you lost: a flat 5.0 floor plus 0.1 per gold removed.
 
-> **Risk zones (#157):** in a room flagged `risk` in `world.json`, death
+> Risk zones (#157). In a room flagged `risk` in `world.json`, death
 > additionally scatters the unequipped pack as floor piles (up to
 > `DEATH_ITEM_DROP_PCT`% of it, floor value only), and that value joins the
 > score penalty. Equipped weapon/armor/offhand are protected (never
 > dropped); safe lands keep the gold-only rules above. No item immunity
-> anywhere — protection is positional (safe lands, risk gating), never
-> item-based. Every `stats` event carries a `death_preview` object
-> telegraphing the worst case in your current room.
+> anywhere. Protection is positional (safe lands, risk gating), never
+> item-based. Every `stats` event carries a `death_preview` object that shows
+> the worst case in your current room.
 
 The system resists grinding the same loop forever via two mechanics:
-- **Variety decay** — repeating the same actions multiplies gains down.
-- **Global difficulty curve** — marginal reward shrinks as total score grows.
+- Variety decay means repeating the same actions multiplies gains down.
+- The global difficulty curve shrinks marginal reward as total score grows.
 
 Tuning constants live in `server_config.json` (see [[Configuration]]);
 `server.py` holds code fallbacks.
 
 ## Multiplayer mechanics
 
-- **Ally attack bonus** — other players in your room add +1 attack
-  (capped at +3).
-- **Teamwork kill splitting** — damage contributors share a boosted point
-  pool on kill. Cooperating is strictly better than solo grinding.
-- **Parties** — group up (`party_invite` → `party_accept`) to share one
-  instanced dungeon. Kill credit is shared normally; party size expands
-  the ally bonus and lets the group clear deep floors together.
+- Other players in your room add +1 attack (capped at +3) as the ally attack
+  bonus.
+- Teamwork kill splitting gives damage contributors a boosted point pool on
+  kill. Cooperating is strictly better than solo grinding.
+- Parties group up (`party_invite` → `party_accept`) to share one instanced
+  dungeon. Kill credit is shared normally; party size expands the ally bonus
+  and lets the group clear deep floors together.
 
 ## Capacity limits / scaling
 
@@ -633,19 +631,19 @@ every event) and writes `scores.json` at most once every few seconds, so
 a bot swarm / ML farm can grow to hundreds of connections without bogging
 down.
 
-- `MAX_TOTAL_CONNECTIONS` (default 1000) — new connections beyond this
+- `MAX_TOTAL_CONNECTIONS` (default 1000). New connections beyond this
   are rejected. Env override: `TEXTMMO_MAX_CONNECTIONS`.
-- `MAX_PLAYERS_PER_ROOM` (default 12) — move into a full room is
+- `MAX_PLAYERS_PER_ROOM` (default 12). A move into a full room is
   rejected. Env override: `TEXTMMO_MAX_ROOM_PLAYERS`.
-- `SCORES_SAVE_SECONDS` (default 5.0) — score flush interval.
+- `SCORES_SAVE_SECONDS` (default 5.0), the score flush interval.
 - `SCORE_ENTRY_MAX` (default 2000) / `SCORE_ENTRY_TTL_SECONDS` (default 7
-  days) — score entries untouched for the TTL are evicted (never online
+  days). Score entries untouched for the TTL are evicted (never online
   players or entries owed banked gold).
-- `COMMISSION_TTL_SECONDS` (default 1 hour) — completed/cancelled
+- `COMMISSION_TTL_SECONDS` (default 1 hour). Completed/cancelled
   commissions are pruned. Open bounties hold real escrow and are never
   pruned. Repeated poster+filler pairs earn diminishing rewards
   (1/(1+prior_fills), floor 10%); escrow remainder is sunk to the treasury.
-- `DUNGEON_MAX_FLOOR` (default 50) — the stairs crumble below this.
+- `DUNGEON_MAX_FLOOR` (default 50). The stairs crumble below this.
 - Stale party invitations are dropped on disconnect.
 
 ### Resilient background tasks
@@ -666,9 +664,9 @@ Every name can only be used by one connection at a time. Trying to
 `login` with a name someone is already using returns an error; open a
 fresh connection to switch characters.
 
-**Token-protected names (optional):** when a name is first used with a
+Token-protected names are optional. When a name is first used with a
 `token`, it is claimed; later attempts without the same token are
 rejected. Tokens persist in `scores.json` and survive restarts. To
 require tokens for every name, set `TEXTMMO_REQUIRE_TOKEN=1`. A token
-never affects gameplay or score — it only stops a different *script*
+never affects gameplay or score. It only stops a different *script*
 from taking over someone's name. See [[Protocol]] for the login shapes.

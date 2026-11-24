@@ -1,6 +1,6 @@
 # Arena
 
-The arena is a second game mode: instead of the shared open world, two sides
+The arena is a second game mode. Instead of the shared open world, two sides
 fight in an instanced pit until one of them takes two rounds. It runs on the
 engine's mode seam and no value moves through it: a match cannot become a gold
 source, an item source or a death counter.
@@ -53,12 +53,12 @@ healthy and in a safe room; the release gate proves the surface with
 A match pays no gold and no XP, has no entry fee, no loot, no gear loss and no
 potion use. A downed fighter is placed at 0 HP, not killed: arena deaths do not
 enter `death_log` and do not increment the civilian or wild death counters. That
-is deliberate, not incidental: those counters are the release gate's death
+is deliberate. Those counters are the release gate's death
 floors, and a PvP kill counted as a civilian death would distort a floor the
 project spent a release getting right.
 
-The world verbs that would move value or state are refused at dispatch for the
-duration of a match, rather than by every handler remembering to check:
+The engine refuses at dispatch, for the duration of a match, the world verbs
+that would move value or state, rather than making every handler check:
 `take`, `drop`, `gather`, `buy`, `sell`, `craft`, `quest`, `freight`, `rest`,
 `heal`, `use`, the market verbs, `commission_*`, `guild`, `intel` and
 `companion`. Inside a pit a fighter may `attack`, `arena` and heal nothing.
@@ -117,17 +117,17 @@ so the dashboard and a connected client cannot disagree.
 
 ## Where to look
 
-- `arena status` — your queue, your standing (rating, matches, provisional,
+- `arena status` shows your queue, your standing (rating, matches, provisional,
   rank) and, in a match, the id, state, round, scores, your team and both
   rosters.
-- `arena ladder` — the top 20, `ladder_size`, `ranked_size`, `min_matches` and
-  your own row.
-- Dashboard Arena tab — live matches, the ladder, recent results, and a follow
-  box that polls the per-match endpoint every two seconds. The TUI mirrors it
-  from the same snapshot block.
-- `/api/state` `arena` block — `queues`, `live`, `ladder`, `ladder_size`,
-  `ranked_size`, `provisional_size`, `min_matches`, `recent`, `rating_clamps`,
-  plus `version`.
+- `arena ladder` shows the top 20, `ladder_size`, `ranked_size`, `min_matches`
+  and your own row.
+- The dashboard Arena tab shows live matches, the ladder, recent results, and a
+  follow box that polls the per-match endpoint every two seconds. The TUI
+  mirrors it from the same snapshot block.
+- The `/api/state` `arena` block carries `queues`, `live`, `ladder`,
+  `ladder_size`, `ranked_size`, `provisional_size`, `min_matches`, `recent`,
+  `rating_clamps` and `version`.
 
 ## Known limits
 

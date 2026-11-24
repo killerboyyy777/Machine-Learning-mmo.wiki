@@ -1,4 +1,4 @@
-# ML Guide
+# ML guide
 
 All ML components live in `ml/` (env, linear agents, bot farm, scripted
 baselines, conductor) and `torch_agents/` (DQN agent, eval harness).
@@ -6,13 +6,13 @@ Run everything from the repo root.
 
 ## Environment (`ml/ml_env.py`)
 
-`TextMMOEnv` is a thin Gym-style wrapper around the WebSocket protocol —
-an ML client is just another connection speaking the same JSON as any bot.
-It turns the protocol into fixed-size numeric observations and a small
+`TextMMOEnv` is a thin Gym-style wrapper around the WebSocket protocol. An
+ML client is just another connection speaking the same JSON as any bot. It
+turns the protocol into fixed-size numeric observations and a small
  discrete action space (currently 220 observation dims, 67 actions).
  The last observation dim is `adaptive_score`, a descent-readiness hint
- (own level/gear/heals + dungeon floor vs personal death history) —
- observation only, nothing gates on it.
+ (own level/gear/heals + dungeon floor vs personal death history), observation
+  only. Nothing gates on it.
 
 ```python
 import asyncio
@@ -88,7 +88,7 @@ Tuned via `ml_config.json`. See `info["reward_mode"]`,
 Custom formulas (`--reward-formula`, all trainers): a small DSL over
 the same per-step signals (`score`, `gold_delta`, `kills`, `deaths`,
 `formation`, …) with arithmetic, `min`/`max`/`floor`/`ceil`, and
-comparisons — e.g. `--reward-formula "score + 2*kills - 5*deaths"`.
+comparisons, for example `--reward-formula "score + 2*kills - 5*deaths"`.
 Formulas compile at construction (bad syntax fails fast, never
 mid-run); unknown names get did-you-mean hints; division by zero and
 `inf`/`nan` fall back to the mode reward instead of poisoning the
@@ -96,9 +96,9 @@ update. Plugin authors can also supply a `reward` hook per agent.
 
 ## Curriculum
 
-Flags `curriculum_stage` (0–3) + `curriculum_auto`: progressive
-action-space unlock — rats (0), +dungeons (1), +crafting (2), full
-economy (3). Locked actions map to `None` like any invalid action, so
+Flags `curriculum_stage` (0–3) and `curriculum_auto` unlock actions
+progressively: rats (0), +dungeons (1), +crafting (2), full economy (3).
+Locked actions map to `None` like any invalid action, so
 masks shrink/expand with the stage. Auto-advance promotes on score
 thresholds (`CURRICULUM_THRESHOLDS`). Default is stage 3 / manual:
 today's behavior, byte-identical.
@@ -111,8 +111,8 @@ starts, best-policy promotion to `ml_best.json`).
 
 **Scripted baselines** (`--scripted
 gather|dungeon|hunter|market|maker|commissioner|guild|quester|crafter|party_leader|arena|mixed`):
-fixed behavior-tree policies over the valid-action mask — no learning,
-just a comparison point for RL runs. Roles: gather (gather/sell loop), dungeon (delver turn-ins are
+fixed behavior-tree policies over the valid-action mask. No learning is
+involved; they are a comparison point for RL runs. Roles: gather (gather/sell loop), dungeon (delver turn-ins are
 ready-gated, so active-but-unready falls through to descending), hunter
 (hostile hunting), market (margin-arbitrage flipper), maker (two-sided
 liquidity flow), commissioner (deterministic bounty post/kill/fill/cancel
@@ -135,8 +135,8 @@ argparse. Without `--roles`, assignment is the legacy `--scripted`
 round-robin.
 
 Deadlock hardening: every scripted policy carries a stuck
-circuit-breaker — 15 consecutive same-action/same-state picks bans the
-action for 60 steps and escalates (heal → move away → look); `look`/`rest`
+circuit-breaker. 15 consecutive same-action/same-state picks ban the
+action for 60 steps and escalate (heal → move away → look); `look`/`rest`
 are exempt safe idles. Broke makers (gold below the cheapest merchant
 price with nothing to sell/post/cancel) hold in place instead of
 random-move death loops, but still fight hostiles.
@@ -252,8 +252,8 @@ episodes via the supervisor hook, differential wave startup),
 `Mixer` (adaptive floor reallocation), `MetricsLogger` (JSONL with
 size rotation caps),
 `PBTManager`, and `runners.py` (`make_env_factory`,
-`make_linear_policy`, `make_torch_policy` — the seams that let the
-conductor actually run agents).
+`make_linear_policy` and `make_torch_policy`, the seams that let the
+conductor run agents).
 
 ```python
 from ml.conductor.conductor import Conductor
@@ -322,56 +322,57 @@ usage: soak.py [-h] [--agents AGENTS] [--duration DURATION] [--url URL]
                [--no-run-record]
 ```
 
-- `--agents` (50) — population size.
-- `--duration` (3600.0) — run length, seconds.
-- `--url` — game server WebSocket.
-- `--gm-url` — loopback GM stream for the end-of-run tables snapshot.
-- `--server-log` — server stdout path; the report counts handler-error
+- `--agents` (50) sets the population size.
+- `--duration` (3600.0) sets the run length in seconds.
+- `--url` sets the game server WebSocket.
+- `--gm-url` sets the loopback GM stream for the end-of-run tables snapshot.
+- `--server-log` sets the server stdout path; the report counts handler-error
   lines and tracebacks in it when given.
-- `--base-dir` (`soak_run`) — registry, metrics, and status output dir.
-- `--min-agents` (40) — FAIL when fewer agents are alive at the end.
-- `--reward-mode` (score|xp|econ) — env reward shaping.
-- `--max-steps` (500) — env steps per episode (episodes drive
+- `--base-dir` (`soak_run`) sets the registry, metrics and status output dir.
+- `--min-agents` (40) fails the run when fewer agents are alive at the end.
+- `--reward-mode` (score|xp|econ) selects env reward shaping.
+- `--max-steps` (500) sets env steps per episode (episodes drive
   mixer/PBT/status).
-- `--step-timeout` (30.0) — hung `env.step` ends the episode instead
+- `--step-timeout` (30.0) ends the episode when `env.step` hangs instead
   of wedging.
-- `--arrivals` (5) — arrivals per minute (episode-driven deaths run
-  ~2.2/min at 50 agents, so 2/min bleeds — 5 holds the cap with
+- `--arrivals` (5) sets arrivals per minute (episode-driven deaths run
+  ~2.2/min at 50 agents, so 2/min bleeds, while 5 holds the cap with
   headroom for churn dips; see #214).
-- `--lifetime` (15) — mean lifetime in completed episodes (~15
+- `--lifetime` (15) sets the mean lifetime in completed episodes (~15
   episodes sustains turnover in an hour).
-- `--wave-size` (10) / `--wave-delay` (2.0) — agents per startup wave,
-  seconds between waves.
-- `--checkpoint` — linear weights (default: `ml/ml_best.json` when
+- `--wave-size` (10) and `--wave-delay` (2.0) set agents per startup wave
+  and seconds between waves.
+- `--checkpoint` sets linear weights (default: `ml/ml_best.json` when
   present).
-- `--slot` (repeatable) — agent slot `NAME[:key=val,...]` with `env_*`
+- `--slot` (repeatable) defines an agent slot `NAME[:key=val,...]` with `env_*`
   keys routed to the env; repeat a slot to raise its weight. Example:
   `--slot gather --slot torch:checkpoint=X,epsilon=0.1`.
-- `--plugin-dir` — extra directory of `AgentPlugin` *.py files.
-- `--status-every` (300.0) — seconds between status snapshots
-  (0 disables); `--status-file` — JSONL status log (default
+- `--plugin-dir` adds a directory of `AgentPlugin` *.py files.
+- `--status-every` (300.0) sets seconds between status snapshots
+  (0 disables); `--status-file` sets the JSONL status log (default
   `<base-dir>/soak_status.jsonl`).
-- `--reset` (none|lineage|cell|all) — pre-run wipe ladder over the
+- `--reset` (none|lineage|cell|all) selects the pre-run wipe ladder over the
   registry tree (#290): none resumes as-is (default); lineage forgets
   ancestry; cell additionally forgets learned weights; all starts
   fresh.
-- `--resume` / `--no-resume` — resume the previous run's population
+- `--resume` / `--no-resume` controls resuming the previous run's population
   (default on; `--no-resume` starts empty; `--reset all` implies
   fresh).
-- `--policy-timeout` (5.0) — wall-clock ceiling on a synchronous policy
+- `--policy-timeout` (5.0) sets a wall-clock ceiling on a synchronous policy
   call; a wedged plugin is isolated and named instead of stalling every
   agent on the loop thread.
-- `--seed` — RNG seed for reproducible runs; independent of run recording.
-- `--runs-dir` — directory for run records (`runs/` by default).
-- `--transcript-dir` — opt-in directory for per-agent action-level
+- `--seed` sets the RNG seed for reproducible runs, independent of run
+  recording.
+- `--runs-dir` sets the directory for run records (`runs/` by default).
+- `--transcript-dir` sets an opt-in directory for per-agent action-level
   transcripts (off by default; see above).
-- `--no-run-record` — disable writing the `runs/<id>/` record.
+- `--no-run-record` disables writing the `runs/<id>/` record.
 
 ## Training runs
 
 Every trainer writes a run record under `runs/<run_id>/`
 (gitignored): `run.json` for identity, seed, hyper-parameters and git
-provenance, plus an append-only `metrics.jsonl` series — so two runs
+provenance, plus an append-only `metrics.jsonl` series, so two runs
 are comparable after the fact instead of by scrolling stdout.
 `--seed`, `--runs-dir` and `--no-run-record` work on all five
 trainers; `--seed` is independent of recording. The dashboard Runs tab

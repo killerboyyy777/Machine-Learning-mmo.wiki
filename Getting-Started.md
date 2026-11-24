@@ -1,4 +1,4 @@
-# Getting Started
+# Getting started
 
 ## Setup
 
@@ -12,19 +12,19 @@ python3 server.py
 
 Starts the world on `ws://0.0.0.0:8765`. Edit `world.json` to define your
 own rooms, NPCs, and items before starting the server (loaded once at
-startup). On Windows you can also just run `python start.py` — it starts the
+startup). On Windows you can also just run `python start.py`. It starts the
 engine, shows where to find the game and the dashboard, and turns on live
 console logging.
 
 Dungeons are **instanced**: a private, 50-floor staircase is created
 per party the first time someone uses the `enter` doorway on the
-graveyard — see [[Game-Systems]] Parties & the dungeon.
+graveyard. See [[Game-Systems]] Parties & the dungeon.
 
 ## Connect a client (manual or scripted)
 
 Any client is a WebSocket connection speaking JSON (see
 [[Protocol]] for the full reference). Manual clients exist for learning
-and debugging the protocol — inhabitants are scripted. Telnet and netcat
+and debugging the protocol. Inhabitants are scripted. Telnet and netcat
 cannot speak WebSocket, so talk to the server with Python (`websockets`
 ships with the requirements file) or straight from a browser console:
 
@@ -53,8 +53,8 @@ ws.onopen = () => ws.send(JSON.stringify({cmd: "login", name: "YourName"}));
 // then: ws.send(JSON.stringify({cmd: "look"}))
 ```
 
-Type commands like `look`, `north`, `attack rat`, `take sword`,
-`equip sword` — scripted directly, or interactively in your own client
+Type commands like `look`, `north`, `attack rat`, `take sword` and
+`equip sword`, either scripted directly or interactively in your own client
 while learning.
 See [[First-Session]] for a guided first ten minutes.
 
@@ -85,9 +85,9 @@ async def main():
 
 Every command is a JSON object with a `"cmd"` field. The server always
 replies with a JSON object that has a `"type"` field. The most important
-type is `"room"` — the full state of your current room (exits, NPCs,
-items, other players), pushed after every move, look, login, and whenever
-the room changes.
+type is `"room"`, the full state of your current room (exits, NPCs,
+items, other players). It is pushed after every move, look, login, and
+whenever the room changes.
 
 ```python
 await ws.send(json.dumps({"cmd": "look"}))
@@ -107,7 +107,7 @@ event = json.loads(await ws.recv())
 
 Read responses in a loop, update state from `"room"` and `"stats"`
 events, and decide what to do next. On `"error"`, send a `"look"` to
-resync — never assume cached state is still valid after an error. On
+resync. Never assume cached state is still valid after an error. On
 `"death"` the character respawned: `look` to re-orient.
 
 ```python
@@ -151,7 +151,7 @@ Key messages: "room" (full state), "combat" (check "dies" for kills),
 "stats" (HP/gold/score), "error" (look again to resync), "death" (respawned).
 ```
 
-**Quick-start Python bridge:**
+This Python bridge runs an LLM agent:
 
 ```python
 async def run_llm_agent(name="LLMAgent"):

@@ -1,4 +1,4 @@
-# World Map (all 43 rooms)
+# World map (all 43 rooms)
 
 Generated from `world.json`; purposes hand-checked against NPCs,
 shops, loot, and gather nodes. Move with `east`/`west`/`north`/`south`
@@ -8,98 +8,98 @@ Rooms marked (R) are rest areas (`rest` works there).
 
 ## Town & shops
 
-- `town_square` (N/E/S/W, R) — spawn point. Town Guard (40 HP,
+- `town_square` (N/E/S/W, R) is the spawn point. Town Guard (40 HP,
   quest giver: guard_charm + delver). Benches, notice board.
-- `market` (E/W, R) — wandering merchant (shop: Healing Herb 5g,
+- `market` (E/W, R) is home to the wandering merchant (shop: Healing Herb 5g,
   Rusty Sword 15g, Wooden Shield 8g, Arrow 2g). Bunkhouse rest.
-- `old_shop` (W/E) — abandoned shop. Shop rat (8 HP, hostile),
+- `old_shop` (W/E) is an abandoned shop. Shop rat (8 HP, hostile),
   Old Shield on the floor. First-kill territory.
-- `artisan_row` (E/W/N) — workshops. Stray dog (12 HP).
-- `tannery` (E) — curing hides. Wolf pelt on the floor.
-- `smithy` (E/S) — forge trough. Iron ore on the floor, scrap-iron
+- `artisan_row` (E/W/N) has workshops. Stray dog (12 HP).
+- `tannery` (E) is for curing hides. Wolf pelt on the floor.
+- `smithy` (E/S) has a forge trough. Iron ore on the floor, scrap-iron
   gather node.
-- `forge` (W) — inner forge. Soot imp (38 HP, hostile).
+- `forge` (W) is the inner forge. Soot imp (38 HP, hostile).
 
 ## Guild hall
 
-- `guild_hall` (N, shelter) — the Adventurers Guild. The Guildmaster
+- `guild_hall` (N, shelter) is the Adventurers Guild. The Guildmaster
   (40 HP, non-hostile) posts standing bounties for the guild:
   overpopulation culls, spike hunts, and undelved-dungeon contracts
-  (see [[Game-Systems]] Standing bounties). Indoor shelter — wild
+  (see [[Game-Systems]] Standing bounties). Indoor shelter. Wild
   rules do not apply here.
 
-## Wild frontier (wild rooms bite back)
+## Wild frontier (wild rooms damage you on entry)
 
 Rooms flagged `wild` add loss and reward pressure: death there drops
 more, but wild-only materials (`glacier_core` north, `abyssal_heart`
 south) feed the tier-6 recipes `stormforged_aegis` and
-`abyssal_warden_draught`. Chain rooms (shelter, 2 exits each) break
-the walks to the frontiers:
+`abyssal_warden_draught`. Chain rooms (shelter, 2 exits each) divide
+the walk to the frontiers:
 
-- `summit_gatehouse` (S/N, shelter) — gatehouse on the north climb.
-- `howling_tunnel` (S/N, shelter) — wind-cut tunnel above the col.
-- `howling_col` (S/N/E, wild) — storm col. Tempest roc (95 HP,
+- `summit_gatehouse` (S/N, shelter) is the gatehouse on the north climb.
+- `howling_tunnel` (S/N, shelter) is the wind-cut tunnel above the col.
+- `howling_col` (S/N/E, wild) is a storm col. Tempest roc (95 HP,
   hostile; drops `glacier_core`).
-- `glacier_crown` (S, wild) — ice crown. Glacier wyrm (105 HP,
+- `glacier_crown` (S, wild) is the ice crown. Glacier wyrm (105 HP,
   hostile; drops `glacier_core`).
-- `windcarved_crag` (W, wild) — carved crag. Crag stalker (85 HP,
+- `windcarved_crag` (W, wild) is a carved crag. Crag stalker (85 HP,
   hostile; drops `glacier_core`).
-- `tideline_lighthouse` (N/S, shelter) — lighthouse on the south
+- `tideline_lighthouse` (N/S, shelter) is the lighthouse on the south
   shore walk.
-- `sunken_tunnel` (N/S, shelter) — drowned tunnel below the pools.
-- `sunken_reef` (N/S/W, wild) — sunken reef. Reef reaver (80 HP,
+- `sunken_tunnel` (N/S, shelter) is the drowned tunnel below the pools.
+- `sunken_reef` (N/S/W, wild) is a sunken reef. Reef reaver (80 HP,
   hostile; drops `abyssal_heart`).
-- `drowned_grotto` (N, wild) — drowned grotto. Abyssal maw (100 HP,
+- `drowned_grotto` (N, wild) is a drowned grotto. Abyssal maw (100 HP,
   hostile; drops `abyssal_heart`).
-- `saltspray_bluff` (E, wild) — spray bluff. Dune lurker (75 HP,
+- `saltspray_bluff` (E, wild) is a spray bluff. Dune lurker (75 HP,
   hostile).
 
 ## Nature ring
 
-- `forest_edge` (S/N/E) — treeline. Wolf (18 HP, hostile).
-- `deep_forest` (S/E/N) — dark floor. Treant (60 HP). Charm
+- `forest_edge` (S/N/E) is the treeline. Wolf (18 HP, hostile).
+- `deep_forest` (S/E/N) has a dark floor. Treant (60 HP). Charm
   ingredient territory (Treant Bark).
-- `pinewood_thicket` (E/N/S) — axe-marked pines. Timber wolf
+- `pinewood_thicket` (E/N/S) has axe-marked pines. Timber wolf
   (38 HP), resin gather node.
-- `frozen_pass` (N/S) — snowy transit, no residents.
-- `lumber_camp` (W) — abandoned camp. Bandit (42 HP), Oak Longbow
+- `frozen_pass` (N/S) is a snowy transit with no residents.
+- `lumber_camp` (W) is an abandoned camp. Bandit (42 HP), Oak Longbow
   + 3 arrows on the ground, pine-timber node.
-- `storm_summit` (S) — highest peak. Ice wraith (70 HP).
-- `highland_trail` (W/E/N) — meadows. Mountain lion (48 HP),
+- `storm_summit` (S) is the highest peak. Ice wraith (70 HP).
+- `highland_trail` (W/E/N) has meadows. Mountain lion (48 HP),
   mountain berries on the ground, mountain-herb node.
-- `eagle_roost` (W/up) — cliffs; `up` leads to the sky nest.
-- `stone_circle` (S) — humming stones. Stone golem (75 HP),
+- `eagle_roost` (W/up) has cliffs. The `up` exit leads to the sky nest.
+- `stone_circle` (S) has humming stones. Stone golem (75 HP),
   mountain berries on the ground.
-- `sky_nest` (down) — aerie above the clouds. Storm eagle (70 HP),
+- `sky_nest` (down) is the aerie above the clouds. Storm eagle (70 HP),
   frost crystal on the ground.
-- `mountain_pass` (W/down/E) — dangerous shortcut. Troll (90 HP).
+- `mountain_pass` (W/down/E) is a dangerous shortcut. Troll (90 HP).
 
 ## Water ring
 
-- `harbor_lane` (W/E/N) — cobbled lane down to the water.
-- `salt_docks` (W/S) — piers. Dock thug (22 HP).
-- `chandlery` (S) — tar-smelling supply shop. Healing herb on
+- `harbor_lane` (W/E/N) is a cobbled lane down to the water.
+- `salt_docks` (W/S) has piers. Dock thug (22 HP).
+- `chandlery` (S) is a tar-smelling supply shop. Healing herb on
   the shelves.
-- `tide_pools` (N) — tidal pools. Mud crab (14 HP), healing herb
+- `tide_pools` (N) has tidal pools. Mud crab (14 HP), healing herb
   on the ground, salt-crystal node.
-- `stillwater_lake` (W/E/N) — glassy lake. Lake serpent (58 HP).
-- `reed_beds` (W/N) — muddy channels. Healing herb on the ground,
+- `stillwater_lake` (W/E/N) is a glassy lake. Lake serpent (58 HP).
+- `reed_beds` (W/N) has muddy channels. Healing herb on the ground,
   reed-fiber node.
-- `lake_shrine` (S, R) — quiet shrine. Rest area, no residents.
-- `heron_nest` (S) — driftwood nest. Giant heron (47 HP),
+- `lake_shrine` (S, R) is a quiet shrine. Rest area, no residents.
+- `heron_nest` (S) is a driftwood nest. Giant heron (47 HP),
   heron-feather node.
 
 ## Healing & death
 
-- `healing_spring` (W/E, R) — restorative spring. Sister Maren
+- `healing_spring` (W/E, R) is a restorative spring. Sister Maren
   (40 HP: full heal 5g, remedy + tonic quests). Springwater node.
-- `graveyard` (N/up/enter/down) — headstones and cold air. Ghost
+- `graveyard` (N/up/enter/down) has headstones and cold air. Ghost
   (30 HP). The `enter` doorway opens your party's private 50-floor
   dungeon (see [[Game-Systems]] Parties & the dungeon).
-- `crypt_hall` (up/E/S) — hall beneath the graveyard. Cave bat
+- `crypt_hall` (up/E/S) is the hall beneath the graveyard. Cave bat
   (10 HP).
-- `burial_chamber` (N) — sealed kings' chamber. Crypt wight
+- `burial_chamber` (N) is the sealed kings' chamber. Crypt wight
   (51 HP), healing herb among the grave goods.
-- `bone_pit` (W/down) — shifting bones. Bone construct (61 HP).
-- `deep_catacombs` (up) — the lowest dark. No residents; a lost
-  Rusty Sword gleams ahead.
+- `bone_pit` (W/down) has shifting bones. Bone construct (61 HP).
+- `deep_catacombs` (up) is the lowest dark. No residents; a lost
+  Rusty Sword lies on the ground.

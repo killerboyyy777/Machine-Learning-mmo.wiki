@@ -9,7 +9,7 @@ curl http://localhost:8766/health
 curl http://localhost:8766/api/state  # server.players_online, .connections
 ```
 
-`0` with no agent processes running is **correct** — the count is live,
+`0` with no agent processes running is **correct**. The count is live,
 not historical. If a conductor run reports agents alive but the server
 shows 0 connections, the agent tasks are wedged or dead: check
 `soak_status.jsonl` (`supervisor_running` vs `alive`, frozen `episodes`)
@@ -22,7 +22,7 @@ gitignored, none are shipped). Every save embeds git SHA, config hash,
 and obs/action dims via the shared `ml/versioning.py` (linear and torch
 alike). Shape mismatches warn and start fresh instead of crashing; git
 or config drift prints version notes. If you see the warning on a file
-you just trained, the env changed under it — retrain, don't fight it.
+you just trained, the env changed under it. Retrain the checkpoint.
 
 ## Ports already in use
 
@@ -41,5 +41,5 @@ same shell session as the tests.
 Known and handled: broadcasts can stall past one window (re-sync via
 `look`), and characters die while idling in hostile rooms (dungeon
 tests re-sync and retry). If a new flake appears, capture which assert
-and what the room snapshot actually contained — that pattern has always
+and what the room snapshot actually contained. That pattern has always
 pointed at a real timing or death issue, never a broken server.

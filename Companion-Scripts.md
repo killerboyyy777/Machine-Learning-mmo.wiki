@@ -38,7 +38,7 @@ Exceeding any limit causes the tick to abort with an error.
 
 | Predicate | Description |
 |-----------|-------------|
-| `always` | Always true — always fires the attached action. |
+| `always` | Always true, so it always fires the attached action. |
 | `companion_hp_below` | Companion's HP is below a threshold. |
 | `owner_hp_below` | Owner's HP is below a threshold. |
 | `owner_in_combat` | Owner is currently in combat. |
@@ -56,7 +56,7 @@ Exceeding any limit causes the tick to abort with an error.
 |--------|-------------|
 | `follow` | Follow the owner. |
 | `assist` | Assist the owner's current fight. |
-| `attack` | Attack hostile NPCs only — never targets players. |
+| `attack` | Attacks hostile NPCs only and never targets players. |
 | `gather` | Gather from a node in the room. |
 | `guard` | Guard the owner's room. |
 | `rest` | Rest in a rest area (heals HP). |

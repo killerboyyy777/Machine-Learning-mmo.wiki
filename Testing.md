@@ -136,11 +136,11 @@ There are nine workflow files:
   Firefox, dashboard smoke).
 - Lint gate ("no-new-violations black + ruff", vs the merge-base with
   master): black must not go clean-to-dirty, ruff must not gain violations,
-  new files must be clean; mypy stays advisory. Legacy files are exempt -
-  only touched lines count.
+  new files must be clean; mypy stays advisory. Legacy files are exempt. Only
+  touched lines count.
 - `soak.yml`: nightly 50-agent/1-hour conductor soak on the short-TTL
   overlay with `--slot` agent specs (default: one `linear` slot; repeat a
-  slot to weight it - see ML-Guide), seed 700, `min-agents 40`, 90-minute
+  slot to weight it; see ML-Guide), seed 700, `min-agents 40`, 90-minute
   job timeout; uploads metrics, status, `soak_report.json`, and the server
   log. The verdict stays liveness-based.
 - `security.yml`: CodeQL (Python), dependency review and trufflehog on
@@ -152,7 +152,7 @@ There are nine workflow files:
 - `docker.yml`: builds the committed Dockerfile and proves the container
   comes up healthy (no game traffic).
 - `docker-publish.yml`: pushes
-  `ghcr.io/killerboyyy777/machine-learning-mmo` - `edge` and
+  `ghcr.io/killerboyyy777/machine-learning-mmo` with `edge` and
   `edge-<shortsha>` on master pushes, `X.Y.Z` / `X.Y` / `latest` on `v*`
   tags.
 - `automerge.yml`: auto-merges Dependabot patch/minor on green CI (its

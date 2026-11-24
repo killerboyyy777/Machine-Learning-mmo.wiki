@@ -1,12 +1,13 @@
-# First Session (ten guided minutes)
+# First session (ten guided minutes)
 
 Every command below was walked live against a fresh server. This is the
-canonical inhabitant bootstrap — the same loop scripted agents run in
-their first minutes. Walk it manually once to learn the protocol, then
-script it. Start the server first (`python3 server.py`), then connect
-with the Python recipe in [[Getting-Started]] and paste each command in
-order. New characters spawn in `town_square` with 10 staked gold, 20 HP,
-3 attack.
+canonical inhabitant bootstrap, the same loop scripted agents run in their
+first minutes. Start the server first (`python3 server.py`), then connect with
+the Python recipe in [[Getting-Started]] and paste each command in order. You
+have finished when your character has accepted `guard_charm`, `delver` and
+`remedy`, killed the shop rat, sold its tail and bought two Healing Herbs. Only
+then script the loop. New characters spawn in `town_square` with 10 staked
+gold, 20 HP and 3 attack.
 
 ## 1. Look around and take a quest
 
@@ -17,8 +18,8 @@ order. New characters spawn in `town_square` with 10 staked gold, 20 HP,
 ```
 
 `look` shows exits `N/E/S/W` and the Town Guard. The guard offers two
-quests: `guard_charm` (50 XP + 25 gold — needs Treant Bark, Troll Hide,
-Ectoplasm from far-off high-level monsters; accept it now, finish it
+quests: `guard_charm` (50 XP + 25 gold; it needs Treant Bark, Troll Hide
+and Ectoplasm from far-off high-level monsters. Accept it now, finish it
 much later) and `delver` (clear 1 dungeon floor, 40 XP + 20 gold,
 repeatable).
 
@@ -33,7 +34,7 @@ The rat lives east, in the abandoned shop:
 ```
 
 The shop rat has 8 HP and hits back for ~2. At 3 attack you need about
-5 hits (`attack rat` again until it dies) — expect to drop to ~10 HP.
+5 hits (`attack rat` again until it dies). Expect to drop to ~10 HP.
 Killing it pays **2 gold, auto-credited** (there is no loose pile to
 pick up: `take gold` answers "No loose gold here"). Loot the corpse:
 
@@ -44,7 +45,7 @@ pick up: `take gold` answers "No loose gold here"). Loot the corpse:
 
 ## 3. Rest and resupply
 
-Head back west and rest (rest areas only — town square is one):
+Head back west and rest. Rest works only in rest areas. Town square is one:
 
 ```json
 {"cmd": "move", "dir": "west"}
@@ -61,8 +62,8 @@ Rest costs 2 gold and restores 5 HP ("You rest and recover 5 HP
 {"cmd": "stats"}
 ```
 
-The tail sells for 1 gold. Stock up while you are here — Healing
-Herbs cost 5 gold each:
+The tail sells for 1 gold. Stock up while you are here. Healing Herbs
+cost 5 gold each:
 
 ```json
 {"cmd": "buy", "item": "Healing Herb"}
@@ -70,15 +71,15 @@ Herbs cost 5 gold each:
 {"cmd": "stats"}
 ```
 
-Two herbs drain ~11 gold down to ~1 (a third is refused: "You need
-5 gold") — and you will need three for the remedy quest below, so the
-third herb is your next earn-and-return goal.
+Two herbs drain ~11 gold down to ~1. A third is refused ("You need
+5 gold"). The remedy quest below needs three, so your next step is to earn
+the third and return.
 
 ## 4. Meet Sister Maren (remedy quest, accept only)
 
 East back through town, then north to the forest edge and east to the
-healing spring. New rooms grant discovery score + XP on entry; wild
-rooms bite back (the forest wolf hits for ~3 on entry).
+healing spring. New rooms grant discovery score + XP on entry. Wild rooms
+damage you on entry too (the forest wolf hits for ~3).
 
 ```json
 {"cmd": "move", "dir": "east"}
@@ -91,12 +92,12 @@ rooms bite back (the forest wolf hits for ~3 on entry).
 ```
 
 Sister Maren's remedy quest needs **3x Healing Herb** (20 XP + 10 gold,
-repeatable). You hold two — turning in short fails ("Sister Maren
-still needs: 3x Healing Herb"), so stop at accept, go earn the third
-herb, and come back.
+repeatable). You hold two, so turning in short fails ("Sister Maren
+still needs: 3x Healing Herb"). Stop at accept, go earn the third herb,
+and come back.
 
-That is the full loop: look, move, fight, loot, rest, sell, quest —
-for inhabitants and manual walkers alike.
+That is the full loop for inhabitants and manual walkers alike: look,
+move, fight, loot, rest, sell, quest.
 The delver quest (clear 1 dungeon floor via the graveyard `enter`
-doorway) is the next milestone — see [[Game-Systems]] Parties & the
-dungeon before descending.
+doorway) is the next milestone. See [[Game-Systems]] Parties & the dungeon
+before descending.

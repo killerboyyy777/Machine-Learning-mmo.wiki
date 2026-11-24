@@ -1,4 +1,4 @@
-# Protocol Reference
+# Protocol reference
 
 Every message is JSON. Client → server messages have a `cmd` field;
 server → client messages have a `type` field. Directions use FULL names
@@ -7,11 +7,11 @@ server → client messages have a `type` field. Directions use FULL names
 ## Versioning
 
 Wire-protocol version is currently **2** (`PROTOCOL_VERSION` in both
-`server.py` and `ml_env.py` — they must match). Clients SHOULD send
+`server.py` and `ml_env.py`, which must match). Clients SHOULD send
 their version on login (`{"cmd": "login", "name": ..., "protocol_version":
 2}`); the server echoes its own version plus the client's in the
 `welcome` event. Mismatches only warn (the ML env reports
-`version_match` in step info) — old version-less clients keep working
+`version_match` in step info). Old version-less clients keep working
 unchanged. Bump the constant on any breaking protocol change.
 
 ## Client commands
@@ -87,8 +87,8 @@ unchanged. Bump the constant on any breaking protocol change.
 ```
 
 GM commands are only accepted on the dedicated loopback GM stream
-`ws://127.0.0.1:8767` (the dashboard's GM tab — no login required, no
-auth; the game port rejects all `gm_*` outright):
+`ws://127.0.0.1:8767`, which the dashboard's GM tab uses. That stream needs no
+login and no auth; the game port rejects all `gm_*` outright:
 
 ```json
 {"cmd": "gm_reward", "gold": 50, "player": "Alice"}          // spend tax to credit gold
@@ -179,41 +179,41 @@ the rating ladder and what an audience may see.
 
 Server → client messages have a `type` field:
 
-- `room` — full room snapshot (description, exits, NPCs, items, players).
+- `room` is the full room snapshot (description, exits, NPCs, items, players).
   Pushed after login, look, move, and whenever the room changes. Includes
   `is_dungeon`, `dungeon_floor`, and `party_size`.
-- `stats` — hp/max_hp/attack/gold/equipped weapon + `score`, `variety`,
+- `stats` carries hp/max_hp/attack/gold/equipped weapon + `score`, `variety`,
   `level`, `xp`, `xp_to_next`, `party_size`, `inv`, `market_orders`, and the
   quest flags (`quest_guard_active` / `guard_charm_crafted` for the charm
   quest, `quest_delver_active` / `quest_delver_ready` for the delver quest,
   `quest_remedy_active` / `quest_remedy_ready` and `quest_tonic_active` /
   `quest_tonic_ready` for Sister Maren's quests), plus a `death_preview`
    object (`risk_zone`, `gold_dropped`, `gold_lost`, `items_at_risk`,
-   `xp_loss_pct`, `xp_loss`, `level_after`) telegraphing the worst-case
-   death loss in the character's current room, plus a read-only
+   `xp_loss_pct`, `xp_loss`, `level_after`) that shows the worst-case death
+   loss in the character's current room, plus a read-only
    `companion` object (`name`, `species`, `level`, `hp`, `max_hp`,
    `attack`, `defense`, `passive`, `script_state`) or `null` when no
    companion is adopted. `script_state` is `none`, `active`, or `error`.
-- `freight` - present on `/api/state`: `open` and `carried` counts, plus
+- `freight` appears on `/api/state`: `open` and `carried` counts, plus
   lifetime `posted`, `delivered`, `lost`, `deposits_forfeited` and
   `station_posted`. A death rate says how often agents die; this says whether
   carrying other people's goods is how they die.
-- `guilds` - present on `/api/state` and the `tables` reply: `count`,
+- `guilds` appears on `/api/state` and the `tables` reply: `count`,
   `members_total`, `online_members`, `largest`, `vault_gold_total`,
   `vault_items_total`, `invites_pending`, `audit_entries`,
   `vault_gold_in_total`, `vault_gold_out_total`, `audit_entries_written`, and
   the transfer counters `transfers_pending`, `transfers_completed`,
   `transfers_expired`, `gold_transferred`, plus `permissions_customised` for
   the number of guilds running a non-default permission table.
-- `arena` — reply to `arena status`: `in_match`, `queues` (`{"1v1": n,
+- `arena` is the reply to `arena status`: `in_match`, `queues` (`{"1v1": n,
   "2v2": n}`), `queued` (`"1v1"`, `"2v2"` or null), `rating`, `matches`,
   `provisional`, `rank` (null while unrated) and `watching`; while in a match it
   also carries `match_id`, `state` (`countdown`, `fighting`, `pause`), `round`,
   `scores`, `team` (1 or 2) and both `teams` rosters.
-- `arena_ladder` — reply to `arena ladder`: `ladder` (top 20 rows of `name`,
+- `arena_ladder` is the reply to `arena ladder`: `ladder` (top 20 rows of `name`,
   `rating`, `peak`, `wins`, `losses`, `draws`, `matches`, `provisional`),
   `ladder_size`, `ranked_size`, `min_matches` and `you`.
-- `arena_view` — sent to a watcher on attach: `match_id`, `team_size`, `state`,
+- `arena_view` is sent to a watcher on attach: `match_id`, `team_size`, `state`,
   `round`, `rounds_to_win`, `scores`, `teams` as `{team1, team2}` of
   `{name, hp, rating}`, and `events` (the last twelve lines). No room id, exits,
   items, gold or inventories. Score and combat lines follow as `message`
@@ -226,30 +226,31 @@ Server → client messages have a `type` field:
   `provisional_size`, `min_matches`, `recent` (the last ten history rows) and
   `rating_clamps`. `GET /api/arena/<match_id>` returns one live match in the
   `arena_view` shape and 404s once it has ended.
-- `death_log` - present on `/api/state` (not on the WebSocket stream):
+- `death_log` appears on `/api/state` (not on the WebSocket stream):
   the most recent player deaths as `{t, player, level, room, killer,
   killer_room, dmg, hp_before}`, capped at 400. Every record names the
   NPC that landed the final blow, the room it happened in, the damage of
   that blow and the victim's HP immediately before it. This is the
-  attribution channel: a death rate without it says how often agents die,
+  attribution channel. A death rate without it says how often agents die,
   never to what.
-- `companion` - response to `companion status`: `has_companion`, and for
+- `companion` is the response to `companion status`: `has_companion`, and for
   an adopted companion `species`, `name`, `level`, `xp`, `hp`, `max_hp`,
   `attack`, `defense`, `passive`, `summoned`, `downed`, `downed_until`,
   `revive_cost`, `room` (null while stabled), `script` and
   `dronelang_error`.
-- `craft_jobs` - response to `craft status`: `max_jobs`, running `jobs`
+- `craft_jobs` is the response to `craft status`: `max_jobs`, running `jobs`
   (`id`, `recipe`, `result`, `output_qty`, `ticks_total`, `ticks_left`,
   `seconds_left`, `ready`) and held `pending` output or refunds.
-- `score` — sent when the character's score changes.
-- `xp` — sent when its XP changes (gained/total/reason).
-- `level_up` — the character leveled up (+5 max HP, +1 attack, and that much HP restored — not a full heal).
-- `combat` — a line of combat text (pattern-match `"dies"` for kills).
-- `message` — room events (someone arrived, left, spoke).
-- `death` — the character died and respawned at start room. Carries `gold_dropped`,
+- `score` is sent when the character's score changes.
+- `xp` is sent when its XP changes (gained/total/reason).
+- `level_up` means the character leveled up (+5 max HP, +1 attack, and that much HP
+  restored, not a full heal).
+- `combat` is a line of combat text (pattern-match `"dies"` for kills).
+- `message` reports room events (someone arrived, left, spoke).
+- `death` means the character died and respawned at start room. Carries `gold_dropped`,
   `gold_lost`, `items_dropped`, `xp_lost`, and `level` for the loss
   accounting.
-- `party` — response to `party_info` (party id, leader, members, dungeon meta).
-- `market` — response to `market_list` (orders, treasury, tax rate + minimum).
-- `error` — invalid command (bad direction, missing target, etc).
-- `leaderboard`, `inventory`, `who`, `help`, `welcome` — self-explanatory.
+- `party` is the response to `party_info` (party id, leader, members, dungeon meta).
+- `market` is the response to `market_list` (orders, treasury, tax rate + minimum).
+- `error` reports an invalid command (bad direction, missing target, etc).
+- `leaderboard`, `inventory`, `who`, `help` and `welcome` are self-explanatory.
