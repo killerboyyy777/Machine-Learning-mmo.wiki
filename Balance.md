@@ -39,7 +39,8 @@ Run the smoke profile (a subcommand is required):
 python ml/balance.py run --profile smoke
 ```
 
-Run the gate profile (three seeds; the median seed decides):
+Run the gate profile. Each of the three seeds lasts four hours, so the full
+run takes twelve hours; the median seed decides.
 
 ```bash
 python ml/balance.py run --profile gate
