@@ -12,7 +12,7 @@ python3 server.py
 
 Starts the world on `ws://0.0.0.0:8765`. Edit `world.json` to define your
 own rooms, NPCs, and items before starting the server (loaded once at
-startup). On Windows you can also just run `python start.py`. It starts the
+startup). On any OS you can also just run `python start.py`. It starts the
 engine, shows where to find the game and the dashboard, and turns on live
 console logging.
 
@@ -76,9 +76,13 @@ import asyncio, json, websockets
 async def main():
     async with websockets.connect("ws://localhost:8765") as ws:
         await ws.send(json.dumps({"cmd": "login", "name": "MyBot"}))
-        # login replies in order: starting-purse message (first login), welcome, room
-        for _ in range(3):
-            print(json.loads(await ws.recv()))
+        # optional message frames (first-time purse, banked items) and the
+        # welcome event precede the initial room snapshot; read until room
+        while True:
+            event = json.loads(await ws.recv())
+            print(event)
+            if event.get("type") == "room":
+                break
 ```
 
 **2. Send commands, receive responses.**

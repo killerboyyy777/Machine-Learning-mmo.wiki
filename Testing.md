@@ -1,6 +1,6 @@
 # Testing
 
-Suites live in `tests/`: 71 `test_*.py` scripts plus
+Suites live in `tests/`: 81 `test_*.py` scripts plus
 `dash_browser_smoke.py`, `dash2_smoke.cjs` and the `npc_tick_fixture.py`
 helper. They are stdlib + `websockets`; only the persistence, RND, runner and
 eval suites import torch. Run from the repo root.
@@ -12,29 +12,27 @@ invokes it; the distinction is called out explicitly below.
 
 ## Offline (no server)
 
-These suites need no running server. CI's `offline` job invokes 63 named
-scripts (`python tests/test_<name>.py`, Python 3.12, no torch, no live
-server):
+These suites need no running server. CI's `offline` job invokes 73 named
+scripts (`python tests/test_<name>.py`, Python 3.12 and 3.14, no torch, no
+live server):
 
 | Area | Suites |
 |------|--------|
 | Server + snapshot | `test_server_unit` (XP, dungeon gen/seal, market tax, GM, companion sheets), `test_snapshot_contract`, `test_snapshot_additions` |
-| Quests + env | `test_quest_grind` (variety + grind decay), `test_env_parsing` (commission lines, pack-mask fidelity), `test_env_reset`, `test_env_attack_mask`, `test_dungeon_descent` |
-| Conductor | `test_conductor`, `test_conductor_run`, `test_pbt`, `test_curriculum`, `test_mode_seam`, `test_modes` |
-| Rewards + policies | `test_reward_modes`, `test_scripted_bots`, `test_scripted_danger`, `test_training_loops`, `test_training_health`, `test_gm_unit` |
-| Plugins + economy | `test_plugins`, `test_freight`, `test_guilds`, `test_guild_membership`, `test_guild_ranks`, `test_guild_vault`, `test_guild_audit`, `test_guild_transfers`, `test_guild_bot_role`, `test_guild_probe`, `test_companion_assist_cap` |
+| Quests + env | `test_quest_grind` (variety + grind decay), `test_env_parsing` (commission lines, pack-mask fidelity), `test_env_reset`, `test_env_attack_mask`, `test_dungeon_descent`, `test_dungeon_generator` |
+| Conductor | `test_conductor`, `test_conductor_run`, `test_pbt`, `test_curriculum`, `test_mode_seam`, `test_modes`, `test_generalist`, `test_league` |
+| Rewards + policies | `test_reward_modes`, `test_scripted_bots`, `test_scripted_danger`, `test_training_loops`, `test_training_health`, `test_gm_unit`, `test_diversity`, `test_open_mode` |
+| Plugins + economy | `test_plugins`, `test_freight`, `test_guilds`, `test_guild_membership`, `test_guild_ranks`, `test_guild_vault`, `test_guild_audit`, `test_guild_transfers`, `test_guild_bot_role`, `test_guild_probe`, `test_companion_assist_cap`, `test_market_equilibrium`, `test_plugin_inventory` |
 | Intel + NPC AI | `test_intel_store`, `test_intel_log`, `test_intel_query`, `test_npc_archetypes`, `test_npc_tick_parity`, `test_npc_ai_state`, `test_npc_ai_telemetry`, `test_npc_leash` |
-| Arena | `test_arena_match`, `test_arena_ratings`, `test_arena_spectator`, `test_arena_spectator_edges` |
+| Arena | `test_arena_match`, `test_arena_probe`, `test_arena_ratings`, `test_arena_spectator`, `test_arena_spectator_edges` |
 | Dashboard + TUI | `test_dashboard`, `test_tui` |
-| Harness + security | `test_harness` (fake game server + real stdio subprocess), `test_mcp_client`, `test_security`, `test_exploit_regressions`, `test_flee` |
+| Harness + security | `test_harness` (fake game server + real stdio subprocess), `test_mcp_client`, `test_security`, `test_exploit_regressions`, `test_flee`, `test_repro`, `test_transcript` |
 | Persistence + ops | `test_scores_backup`, `test_farm_resume`, `test_balance_harness` |
+| Ops + config | `test_checkpoint_reload`, `test_ci_config`, `test_compose_packaging`, `test_json_encoding`, `test_metrics_route`, `test_source_policy`, `test_structured_log`, `test_telemetry`, `test_torch_plugin_slots`, `test_wheel_assets` |
 
-Updated 2026-11-21: the list was reconciled with the 53 scripts named in
-`tests.yml`; the old page omitted most of the arena, guild, intel and NPC
-suites.
-
-Updated 2026-11-24: recounted the `test_*.py` scripts (71) and the standalone
-suites not invoked by CI (12); the earlier totals of 67 and 8 were low.
+Updated 2026-11-25: reconciled with the current `tests.yml`: 73 offline
+invocations, 2 live, 5 persistence, 80 in CI overall. Earlier totals (53,
+then 63 offline) were low.
 
 ### One suite intentionally manual
 
@@ -117,7 +115,7 @@ how to read a report.
 There are nine workflow files:
 
 - `tests.yml` (on push to master/`review/**`/`agent/**`/`fix/**`/`test/**` and
-  PRs to master): `offline` (63 named suites, no server, no torch), `live`
+  PRs to master): `offline` (73 named suites, no server, no torch), `live`
   (fresh server seed 700, `test_live`, `test_env`, short soak smoke),
   `persistence` (CPU torch + five torch suites), `audit` (`pip-audit` on
   `requirements.txt`), `lint` (`ruff check .` and `black --check .`, pinned
@@ -135,8 +133,8 @@ There are nine workflow files:
 - `security.yml`: CodeQL (Python), dependency review and trufflehog on
   push/PR.
 - `security-weekly.yml`: schedule-only weekly `pip-audit`.
-- `release.yml`: on a `v*` tag, runs a 27-test offline subset, publishes the
-  GitHub release with generated notes, and conditionally dispatches the
+- `release.yml`: on a `v*` tag, calls `tests.yml` for the full suite, publishes
+  the GitHub release with generated notes, and conditionally dispatches the
   metrics workflow when `PROFILE_DISPATCH_TOKEN` is set.
 - `docker.yml`: builds the committed Dockerfile and proves the container
   comes up healthy (no game traffic).
