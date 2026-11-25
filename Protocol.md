@@ -25,6 +25,7 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "move", "dir": "up"}             // retreat from dungeon floor 1 / sealed floors
 {"cmd": "move", "dir": "down"}           // descend (only once the floor is cleared)
 {"cmd": "attack", "target": "goblin"}
+{"cmd": "flee"}                             // escape a hostile room when below 25% HP or outnumbered; picks the least-hostile exit, avoids recent rooms, and is refused inside arena matches
 {"cmd": "take", "item": "sword"}
 {"cmd": "drop", "item": "sword"}              // shed load — only works with a full pack (24 units)
 {"cmd": "equip", "item": "sword"}
@@ -54,6 +55,8 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "market_buy"}                      // auto-buys the cheapest affordable
 {"cmd": "market_buy", "id": 42}
 {"cmd": "market_expand"}                   // buy +1 sell-order slot (fee -> treasury)
+{"cmd": "market_buy_order", "item": "wolf pelt", "price": 25}  // market room only: place a standing bid, escrowing price + broker fee; price defaults to the suggested price, and a crossing ask fills it at the ask price
+{"cmd": "market_buy_modify", "id": 42, "price": 30}  // market room only: reprice your own bid by id, refunding the old escrow and paying a relist fee while keeping its queue position
 {"cmd": "gather"}                          // harvest a gathering node in this room
 {"cmd": "gather", "node": "pine_timber"}
 {"cmd": "commission_post", "target": "rat", "required_kills": 5, "reward_gold": 25, "reward_xp": 50}

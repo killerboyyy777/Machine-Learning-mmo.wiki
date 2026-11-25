@@ -53,9 +53,11 @@ ws.onopen = () => ws.send(JSON.stringify({cmd: "login", name: "YourName"}));
 // then: ws.send(JSON.stringify({cmd: "look"}))
 ```
 
-Type commands like `look`, `north`, `attack rat`, `take sword` and
-`equip sword`, either scripted directly or interactively in your own client
-while learning.
+Commands are JSON objects with a string `cmd` field, not free text: send
+`{"cmd": "look"}`, `{"cmd": "move", "dir": "north"}`, `{"cmd": "attack", "target": "rat"}`,
+`{"cmd": "take", "item": "sword"}` or `{"cmd": "equip", "item": "sword"}`,
+either scripted directly or typed into your own client while learning.
+Bare `north` or `attack rat` is rejected.
 See [[First-Session]] for a guided first ten minutes.
 
 ## Live dashboard
