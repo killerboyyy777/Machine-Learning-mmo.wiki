@@ -12,7 +12,7 @@ invokes it; the distinction is called out explicitly below.
 
 ## Offline (no server)
 
-These suites need no running server. CI's `offline` job invokes 53 named
+These suites need no running server. CI's `offline` job invokes 63 named
 scripts (`python tests/test_<name>.py`, Python 3.12, no torch, no live
 server):
 
@@ -36,31 +36,20 @@ suites.
 Updated 2026-11-24: recounted the `test_*.py` scripts (71) and the standalone
 suites not invoked by CI (12); the earlier totals of 67 and 8 were low.
 
-### Existing but NOT invoked by CI
+### One suite intentionally manual
 
-These twelve scripts exist and pass locally but are not called by any workflow
-(including `release.yml`, which reruns only the first 27 offline tests and
-adds no unique coverage):
+As of #727, ten of the formerly manual offline suites are registered in the
+`offline` job (`test_arena_probe`, `test_diversity`, `test_dungeon_generator`,
+`test_generalist`, `test_league`, `test_market_equilibrium`, `test_open_mode`,
+`test_plugin_inventory`, `test_repro`, `test_transcript`), and
+`test_eval_rewards` runs in the torch-only `persistence` job.
 
-- `test_arena_probe.py`
-- `test_diversity.py`
-- `test_dungeon_generator.py`
-- `test_eval_rewards.py`
-- `test_generalist.py`
-- `test_league.py`
-- `test_market_equilibrium.py`
-- `test_open_mode.py`
-- `test_plugin_inventory.py`
-- `test_policy_budget.py`
-- `test_repro.py`
-- `test_transcript.py`
+Manual: `test_policy_budget.py` - 5 s blocking sleeps and 40 blocked threads
+make CI timing-sensitive; run locally; see #727.
 
 `npc_tick_fixture.py` is a helper used by other suites, not a standalone suite,
-so it is not counted here. Run these twelve by hand when changing the code they
-cover; the green CI badge does not cover them. This is a recorded limitation,
-not a claim that CI checks them. The other 59 of 71 test scripts are invoked by
-some workflow (the torch-only ones in the persistence job, the live ones in the
-live job).
+so it is not counted here. All other test scripts are invoked by some workflow
+(the torch-only ones in the persistence job, the live ones in the live job).
 
 ## Dashboard (node + headless Firefox)
 
@@ -98,9 +87,9 @@ section is death-resilient by design. The live job also runs a short soak
 ## Torch-only (persistence job)
 
 The `persistence` job installs the CPU torch build and runs
-`test_persistence`, `test_rnd`, `test_runners` and `test_eval_stats`. These
-are the auth-independent, env-side and learning-math checks; the rest of the
-suite deliberately stays torch-free.
+`test_persistence`, `test_rnd`, `test_runners`, `test_eval_stats` and
+`test_eval_rewards`. These are the auth-independent, env-side and learning-math
+checks; the rest of the suite deliberately stays torch-free.
 
 ## Balance gate (release)
 
@@ -127,10 +116,10 @@ how to read a report.
 
 There are nine workflow files:
 
-- `tests.yml` (on push to master/`review/**`/`agent/**`/`fix/**` and PRs to
-  master): `offline` (53 named suites, no server, no torch), `live` (fresh
-  server seed 700, `test_live`, `test_env`, short soak smoke), `persistence`
-  (CPU torch + four torch suites), `audit` (`pip-audit` on
+- `tests.yml` (on push to master/`review/**`/`agent/**`/`fix/**`/`test/**` and
+  PRs to master): `offline` (63 named suites, no server, no torch), `live`
+  (fresh server seed 700, `test_live`, `test_env`, short soak smoke),
+  `persistence` (CPU torch + five torch suites), `audit` (`pip-audit` on
   `requirements.txt`), `lint` (`ruff check .` and `black --check .`, pinned
   `black==24.8.0` / `ruff==0.6.9`), and `node-harness` (Node 22, Playwright
   Firefox, dashboard smoke).
@@ -160,8 +149,9 @@ There are nine workflow files:
   work). Majors need a human.
 - `label.yml`: `actions/labeler` driven by `.github/labeler.yml`.
 
-Updated 2026-11-21: added `label.yml` (previously omitted), corrected the
-job list, and recorded the eight standalone suites that CI does not invoke.
+Updated 2026-11-25: #748 added `test/**` push triggers and the `area:ci`
+label; #727 registered eleven standalone suites in CI. Only
+`test_policy_budget.py` remains manual.
 
 Pre-commit (`.pre-commit-config.yaml`): `pre-commit-hooks` v4.6.0
 (trailing-whitespace, end-of-file-fixer, check-yaml,
