@@ -20,7 +20,7 @@ if <predicate> {
 ```
 
 - Predicates return true or false.
-- Actions are one of the 9 DroneLang actions.
+- Actions are one of the 8 DroneLang actions.
 - Scripts use pure IF (no loops, no variables beyond state).
 - The grammar is intentionally stateless between ticks.
 
@@ -50,7 +50,7 @@ Exceeding any limit causes the tick to abort with an error.
 | `exit_exists` | An exit in a given direction exists from the room. |
 | `tick_mod` | Fires only on certain tick modulo values (e.g. every 3rd tick). |
 
-### Actions (9 total)
+### Actions (8 total)
 
 | Action | Description |
 |--------|-------------|
@@ -58,7 +58,6 @@ Exceeding any limit causes the tick to abort with an error.
 | `assist` | Assist the owner's current fight. |
 | `attack` | Attacks hostile NPCs only and never targets players. |
 | `gather` | Gather from a node in the room. |
-| `guard` | Guard the owner's room. |
 | `rest` | Rest in a rest area (heals HP). |
 | `say` | Speak a short message in the room. |
 | `emote` | Emote in the room. |
