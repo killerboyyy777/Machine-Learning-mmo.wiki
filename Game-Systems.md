@@ -117,10 +117,13 @@ Rules:
    (streak-1) x growth), resetting to base on a clear. Fresh characters
    are expected to fail Floor 1; prepared (geared, leveled) characters
    clear it. The dungeon is late-game content.
-- Enemies scale without bound until floor 50. HP grows `×1.35` per
-  floor, attack `×1.5`, and guard count rises 1→4. Kills drop a `Dungeon
-  Relic` worth more each floor. There is no level cap; nobody can farm it
-  forever.
+- Enemies scale without bound until floor 50. The shipped
+  `server_config.json` sets HP growth to 0.07 (`×1.07` per floor) and
+  attack growth to 0.055 (`×1.055`); guard count rises 1→4. The older
+  `×1.35` HP / `×1.5` attack figures are only the no-config fallbacks
+  (`DUNGEON_HP_GROWTH = 0.35`, `DUNGEON_ATK_GROWTH = 0.5` in `server.py`).
+  Kills drop a `Dungeon Relic` worth more each floor. There is no level
+  cap; nobody can farm it forever.
 - The Warden of the Deep holds the last floor (50), a single fixed
   boss (350 HP / 28 attack, 10-minute respawn) dropping a `Warden's
   Trophy` plus 150 gold. The trophy crafts into the **`Warden's Blade`**
@@ -258,7 +261,7 @@ Companions level on their own share of the owner's progress (#533):
 
 | Species | Passive | Effect |
 | --- | --- | --- |
-| Wolf | `pack_fervor` | +10% attack damage and a 10% larger companion XP share. |
+| Wolf | `pack_fervor` | +30% attack damage and a 10% larger companion XP share. |
 | Pack Mule | `carry_beast` | +2 inventory capacity and +1 gather yield. |
 | Sheep | `gentle_blessing` | +20% heal amount and buff duration. |
 

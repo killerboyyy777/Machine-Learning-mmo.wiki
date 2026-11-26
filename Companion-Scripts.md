@@ -83,7 +83,7 @@ Exceeding any limit causes the tick to abort with an error.
 
 ```
 if (sees_hostile) {
-  attack;
+  attack("rat");
 }
 if (owner_in_combat) {
   assist;

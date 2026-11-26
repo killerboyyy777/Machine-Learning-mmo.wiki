@@ -37,6 +37,7 @@ async def main():
         print(await ws.recv())  # starting-purse message (first login only)
         print(await ws.recv())  # welcome
         print(await ws.recv())  # initial room snapshot
+        print(await ws.recv())  # stats frame (login sends welcome, room, stats)
         await ws.send(json.dumps({"cmd": "look"}))
         print(await ws.recv())  # room snapshot
         # from here, send any command and print each reply:
