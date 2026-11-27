@@ -32,13 +32,8 @@ No features. This release lands the backlogged and audited fixes, the `TEXTMMO_D
 - #17 Crafting Economy Phase 2, gathering leftovers.
 - #18 Crafting Economy Phase 3, crafting mastery.
 - #153 Bank and purse with interest, an HSB-inspired gold store and sink.
-- #156 GE tax-funded item sink.
-- #348 System-wide gear and character power score, level-weighted, so progression and gear choices become comparable.
-- #20 Optional SQLite persistence for scores and world state.
 
-Balance gate: run a full multi-seed economy campaign. The interest source and tax sink must net to a stable money supply, and the gather-to-craft-to-sell margin must not reopen the buyback faucet.
-
-Two concepts fit this release if the gate needs them: a daily price-index summary in the dashboard and a per-item sink ledger for the tax.
+Balance gate: run a full multi-seed economy campaign. Interest pays out of available treasury gold, clamps at zero and cannot mint gold by default. The gather-to-craft-to-sell margin must not reopen the buyback faucet.
 
 ### v0.43.0, distribution, docs and observations (minor)
 
@@ -46,6 +41,7 @@ Two concepts fit this release if the gate needs them: a daily price-index summar
 - #141 Documentation quality checks for links, spelling and README rendering.
 - #24 ML relative-position and threat-assessment observations.
 - #986 Expose ammo effect state to ML observations.
+- #348 System-wide gear and character power score, level-weighted, so progression and gear choices become comparable.
 
 Balance gate: observation changes must not move agent performance bands beyond run-to-run noise, and the replay path must stay deterministic across seeds.
 
@@ -137,6 +133,8 @@ These are candidates rather than commitments. Add any of them to a release above
 - Agent tournaments with Elo and published brackets, reusing the arena.
 - Deterministic seed pins per release for reproducible balance comparisons.
 - A standard soak-report format recording gates, bands and pass or fail per seed.
+- #156 GE tax-funded item sink. It spends the same reserve sink that funds bank interest, so the two compete.
+- #20 Optional SQLite persistence for scores and world state. It stays parked until a bottleneck arrives.
 
 ## Living document
 
