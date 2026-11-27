@@ -39,9 +39,7 @@ Balance gate: run a full multi-seed economy campaign. Interest pays out of avail
 
 - #841 Standalone server bundle attached to GitHub releases.
 - #141 Documentation quality checks for links, spelling and README rendering.
-- #24 ML relative-position and threat-assessment observations.
 - #986 Expose ammo effect state to ML observations.
-- #348 System-wide gear and character power score, level-weighted, so progression and gear choices become comparable.
 
 Balance gate: observation changes must not move agent performance bands beyond run-to-run noise, and the replay path must stay deterministic across seeds.
 
@@ -133,6 +131,8 @@ These are candidates rather than commitments. Add any of them to a release above
 - Agent tournaments with Elo and published brackets, reusing the arena.
 - Deterministic seed pins per release for reproducible balance comparisons.
 - A standard soak-report format recording gates, bands and pass or fail per seed.
+- #24 ML relative-position and threat-assessment observations. It needs a server threat and position data seam before its observation shape can change, so it leaves v0.43.0.
+- #348 System-wide gear and character power score, level-weighted. The owner decision of 2026-11-25 makes the parked status durable. It stays display layer only and never enters agent observations, so it leaves v0.43.0.
 - #156 GE tax-funded item sink. It spends the same reserve sink that funds bank interest, so the two compete.
 - #20 Optional SQLite persistence for scores and world state. It stays parked until a bottleneck arrives.
 
