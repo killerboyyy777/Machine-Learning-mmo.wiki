@@ -22,15 +22,28 @@ appears in `stats` as `pack` / `pack_max`.
 
 Ranged weapons declare their ammo family root in `world.json` (currently
 the Oak Longbow needs `"ammo": "arrow"`). Any family member fires, best
-variant first, adding its flat bonus: arrow +0, iron arrow +1, steel
-arrow +2. Every attack with such a weapon equipped consumes 1 unit from
+variant first, regardless of the order you hold them. The five arrow
+variants add a flat bonus: Arrow +0, Iron Arrow +1, Steel Arrow +2,
+Fire Arrow +3 and Blood Arrow +4. Fire Arrow sets the target ablaze for
+two world ticks, chipping 2 HP per tick. The burn cannot land the killing
+blow, so loot, gold and credit stay with direct shots. Blood Arrow
+restores 2 HP to the shooter on each hit, capped at maximum HP. Both
+effects ride on top of the flat bonus and come from the `fire_arrows` and
+`blood_arrows` recipes.
+
+Every attack with such a weapon equipped consumes 1 unit from
 inventory; firing empty-handed is rejected with an error and costs
-nothing. Arrows are ordinary junk otherwise (sellable, marketable,
-droppable): buy them from the merchant (2 gold), loot them from Cave
-Bandits, pick them up at the Lumber Camp, or craft all three variants.
-ML agents get `buy_arrows` / `craft_iron_arrow` / `craft_steel_arrow`
-actions plus `arrows_norm` (family count) and `ammo_best_norm` (best
-loaded bonus) scalars.
+nothing. There is no ammo-select action, so the server picks the best
+arrow on each shot. Arrows are ordinary junk otherwise (sellable,
+marketable, droppable): buy plain arrows from the merchant (2 gold),
+loot them from Cave Bandits, pick them up at the Lumber Camp, or craft
+all five variants. ML agents get `buy_arrows` / `craft_iron_arrow` /
+`craft_steel_arrow` actions plus `arrows_norm` (family count) and
+`ammo_best_norm` (best loaded bonus scaled by the family maximum, 4,
+so the value stays in [0, 1]). The observation also carries three effect
+flags, `ammo_effect_none`, `ammo_effect_burn` and `ammo_effect_heal`,
+read from the selected arrow's `ammo_effect` kind in world data. A burn
+load and a heal load with the same bonus produce different observations.
 
 ## Adding NPCs / expanding the world
 

@@ -42,8 +42,11 @@ print("len(flatten_obs) :", len(flatten_obs(obs)))
 print("N_ACTIONS        :", N_ACTIONS)
 ```
 
-`OBS_SIZE` is 220 and `N_ACTIONS` is 67 at the v0.17 release; the current
-README carries the same pair. `flatten_obs()` lives in `ml/ml_env.py`.
+The current README states 228 observation dimensions and 69 actions. The
+observation includes three ammo effect flags, one each for none, burn and
+heal. A checkpoint trained with 225 inputs cannot load into the 228-input
+environment, so agents must retrain. `flatten_obs()` lives in
+`ml/ml_env.py`.
 
 Key properties:
 

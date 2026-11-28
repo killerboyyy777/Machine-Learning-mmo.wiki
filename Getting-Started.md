@@ -2,6 +2,14 @@
 
 ## Setup
 
+Two ways to run the server. For a standalone executable, download the
+platform zip from a version tag's release, extract it anywhere and run
+`small-text-mmo` (Linux and macOS) or `small-text-mmo.exe` (Windows).
+Each zip has a `.sha256` file beside it. State goes into a `data` folder
+beside the executable, and `TEXTMMO_DATA_DIR` overrides that location.
+
+To run from source instead:
+
 ```bash
 git clone https://github.com/killerboyyy777/Machine-Learning-mmo.git
 cd Machine-Learning-mmo

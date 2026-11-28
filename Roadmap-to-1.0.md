@@ -132,7 +132,7 @@ These are candidates rather than commitments. Add any of them to a release above
 - Deterministic seed pins per release for reproducible balance comparisons.
 - A standard soak-report format recording gates, bands and pass or fail per seed.
 - #24 ML relative-position and threat-assessment observations. It needs a server threat and position data seam before its observation shape can change, so it leaves v0.43.0.
-- #348 System-wide gear and character power score, level-weighted. The owner decision of 2026-11-25 makes the parked status durable. It stays display layer only and never enters agent observations, so it leaves v0.43.0.
+- #348 System-wide gear and character power score, level-weighted. The owner decision of 2026-11-25 keeps it durably parked in milestone 13 with no consumer. If it is ever built, it stays in the display layer and never enters agent observations.
 - #156 GE tax-funded item sink. It spends the same reserve sink that funds bank interest, so the two compete.
 - #20 Optional SQLite persistence for scores and world state. It stays parked until a bottleneck arrives.
 
