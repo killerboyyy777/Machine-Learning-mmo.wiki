@@ -213,7 +213,13 @@ optional `--baseline` runs the same seeds for a delta line:
 ```bash
 python src/torch_agents/eval.py --checkpoint torch_agents/ml_best.json --seeds 10
 python src/torch_agents/eval.py --checkpoint A.pt --baseline B.pt --seeds 50
+python src/torch_agents/eval.py --checkpoint goal.pt --her --seeds 10
 ```
+
+Pass `--her` for goal-conditioned checkpoints, which carry a 235-wide
+policy input. The harness builds the matching agent and stops if the
+weights refuse to load. It never reports scores for a randomly
+initialized policy.
 
 Seeds control agent-side RNG only; the world is the shared persistent
 server, so treat scores as comparative. With `--baseline` and `--test
