@@ -36,7 +36,7 @@ human poster, filler, or reader to assume.
 
 ## Operate it
 
-- [[Configuration]] lists `server_config.json`, `ml_config.json` and env
+- [[Configuration]] lists `src/server_config.json`, `ml_config.json` and env
   vars.
 - [[Testing]] covers suites, CI, the live-test procedure and soak tests.
 - [Balance](Balance) describes the release gate, with profiles, scenarios,

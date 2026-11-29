@@ -57,20 +57,20 @@ never a system browser:
 
 ```bash
 echo '{}' > scores.json
-TEXTMMO_GM_SEED=700 python server.py   # terminal 1
+TEXTMMO_GM_SEED=700 python src/server.py   # terminal 1
 node tests/dash2_smoke.cjs             # terminal 2: inline JS against DOM stubs
 python tests/dash_browser_smoke.py     # terminal 2: headless-Firefox render + screenshots
 ```
 
 `dash2_smoke.cjs` keeps its old filename for history; it tests the canonical
-`dashboard.html`. The `node-harness` job in `tests.yml` runs both (Node 22)
+`src/dashboard.html`. The `node-harness` job in `tests.yml` runs both (Node 22)
 and uploads dashboard screenshots.
 
 ## Live (needs a server)
 
 ```bash
 echo '{}' > scores.json
-TEXTMMO_GM_SEED=700 python server.py   # terminal 1
+TEXTMMO_GM_SEED=700 python src/server.py   # terminal 1
 python tests/test_live.py              # terminal 2: full protocol E2E
 python tests/test_env.py               # terminal 2: ML env E2E
 ```
@@ -91,16 +91,16 @@ checks; the rest of the suite deliberately stays torch-free.
 
 ## Balance gate (release)
 
-`ml/balance.py` is separate from the soak: it drives a mixed-agent profile
+`src/ml/balance.py` is separate from the soak: it drives a mixed-agent profile
 against a live server and scores economy, combat, craft, acquisition,
 guilds, arena, market, NPC AI v2 and liveness against the thresholds in
 `DEFAULT_THRESHOLDS`. Fresh world, seed 700, same port rules as the live
 tests:
 
 ```bash
-python ml/balance.py matrix                 # offline: scenarios, profiles, skips
-python ml/balance.py run --profile smoke    # 10 min, 10 agents
-python ml/balance.py run --profile gate     # 4h, 20 agents, seeds 700/701/702
+python src/ml/balance.py matrix                 # offline: scenarios, profiles, skips
+python src/ml/balance.py run --profile smoke    # 10 min, 10 agents
+python src/ml/balance.py run --profile gate     # 4h, 20 agents, seeds 700/701/702
 ```
 
 Exit 0 is PASS, 1 is FAIL, 2 is a harness or usage error. The default report

@@ -131,10 +131,10 @@ Rules:
    are expected to fail Floor 1; prepared (geared, leveled) characters
    clear it. The dungeon is late-game content.
 - Enemies scale without bound until floor 50. The shipped
-  `server_config.json` sets HP growth to 0.07 (`×1.07` per floor) and
+  `src/server_config.json` sets HP growth to 0.07 (`×1.07` per floor) and
   attack growth to 0.055 (`×1.055`); guard count rises 1→4. The older
   `×1.35` HP / `×1.5` attack figures are only the no-config fallbacks
-  (`DUNGEON_HP_GROWTH = 0.35`, `DUNGEON_ATK_GROWTH = 0.5` in `server.py`).
+  (`DUNGEON_HP_GROWTH = 0.35`, `DUNGEON_ATK_GROWTH = 0.5` in `src/server.py`).
   Kills drop a `Dungeon Relic` worth more each floor. There is no level
   cap; nobody can farm it forever.
 - The Warden of the Deep holds the last floor (50), a single fixed
@@ -198,12 +198,12 @@ crafting, market trades, and quest turn-ins. The curve is closed-form:
 **+5 max HP and +1 attack** and restores that much HP (not a full heal;
 login still fully restores). Levels persist in `score_entries`
 (restored on login). Brand-new characters are staked **10 gold** on first
-login (`STARTING_GOLD` in `server_config.json`, once per score entry).
+login (`STARTING_GOLD` in `src/server_config.json`, once per score entry).
 TTL-evicted entries re-grant on return, a ~10g/week welcome-back stipend at most. XP scales by the same variety × difficulty curve as
 score, so repeat-loop XP farms decay exactly like score farms (reported
 gains are post-curve). Tuning constants (`LEVEL_HP_PER_LEVEL`,
 `LEVEL_ATK_PER_LEVEL`, `XP_BASE`, `XP_GROWTH`) live in
-`server_config.json`; see [[Configuration]]. On death a character loses
+`src/server_config.json`; see [[Configuration]]. On death a character loses
 `XP_LOSS_PCT`% (5%) of their *total* XP, which de-levels them naturally
 when it crosses a threshold (no cap on levels lost, no separate
 de-level system).
@@ -386,7 +386,7 @@ Actions: `create`, `info`, `invite`, `join`, `leave`, `kick`, `promote`,
 `demote`, `disband`, `vault`, `audit`, `permissions`, `transfer`, `accept`.
 Anything else is refused with the list of valid actions.
 
-Limits come from `server_config.json`: 20 members per guild, 200 guilds
+Limits come from `src/server_config.json`: 20 members per guild, 200 guilds
 per world, 64 item stacks and any amount of gold in the vault, names 3-24
 characters. An invite expires after 300 s and is swept, so a stale
 invitation cannot be redeemed later. The audit log keeps the newest 500
@@ -594,8 +594,8 @@ Sister Maren also heals: `{"cmd": "heal"}` restores the character fully, but onl
 on her tile. `rest` (+5 HP in rest areas) still works as field dressing.
 
 Quest state also appears in `stats` events and persists in `scores.json`.
-Tuning constants live in the `quests` block of `server_config.json`
-(see [[Configuration]]) and are mirrored symbolically in `ml_env.py`
+Tuning constants live in the `quests` block of `src/server_config.json`
+(see [[Configuration]]) and are mirrored symbolically in `src/ml/ml_env.py`
 (`QUESTS`). The `/api/state`
 snapshot exposes a `quests` section (catalog, live counts, lifetime
 completions, turn-ins/min).
@@ -627,8 +627,8 @@ The system resists grinding the same loop forever via two mechanics:
 - Variety decay means repeating the same actions multiplies gains down.
 - The global difficulty curve shrinks marginal reward as total score grows.
 
-Tuning constants live in `server_config.json` (see [[Configuration]]);
-`server.py` holds code fallbacks.
+Tuning constants live in `src/server_config.json` (see [[Configuration]]);
+`src/server.py` holds code fallbacks.
 
 ## Multiplayer mechanics
 

@@ -15,12 +15,12 @@ git clone https://github.com/killerboyyy777/Machine-Learning-mmo.git
 cd Machine-Learning-mmo
 python3 -m venv .venv && source .venv/bin/activate
 pip install -r requirements.txt
-python3 server.py
+python3 src/server.py
 ```
 
 Starts the world on `ws://0.0.0.0:8765`. Edit `world.json` to define your
 own rooms, NPCs, and items before starting the server (loaded once at
-startup). On any OS you can also just run `python start.py`. It starts the
+startup). On any OS you can also just run `python src/start.py`. It starts the
 engine, shows where to find the game and the dashboard, and turns on live
 console logging.
 

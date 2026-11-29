@@ -4,18 +4,18 @@
 second. Machine-readable snapshot: `/api/state`. Liveness probe:
 `/health` → `{status, uptime, players_online, memory_mb}`.
 
-Source of truth: `dashboard.html` (tabs, views and fetch calls),
-`server.py` (route table and `arena_snapshot()`), `tui/tabs.py` (TUI tab
+Source of truth: `src/dashboard.html` (tabs, views and fetch calls),
+`src/server.py` (route table and `arena_snapshot()`), `src/tui/tabs.py` (TUI tab
 registry), `/api/state` for snapshot shape.
 
-One page serves the port. `/` serves `dashboard.html`, and `/v2` is a swap
+One page serves the port. `/` serves `src/dashboard.html`, and `/v2` is a swap
 alias that returns the same file. Everything reads the same snapshot;
 the GM tab only works on the server machine (loopback-only GM stream).
 
 ## Tabs
 
 The browser and the TUI share the same 14 tab ids in the same order
-(`dashboard.html` tab bar, `tui/tabs.py`): `overview`, `world`, `players`,
+(`src/dashboard.html` tab bar, `src/tui/tabs.py`): `overview`, `world`, `players`,
 `market`, `dungeon`, `arena`, `agents`, `plugins`, `quests`, `crafting`,
 `guilds`, `config`, `runs`, `gm`. Arena is the sixth tab, not the twelfth;
 older README text that calls it the twelfth tab is stale. Only the active
@@ -35,7 +35,7 @@ tab renders each tick, so hidden tabs cost no DOM churn.
 - Arena shows live matches, the rating ladder, recent results and a
   per-match follow view, described in the Arena section below.
 - Agents has a Start training panel that launches
-  `torch_agents/torch_farm.py` without a terminal (agent count, step budget,
+  `src/torch_agents/torch_farm.py` without a terminal (agent count, step budget,
   seed, checkpoints, presets). It shows pid, elapsed time and exit code, and
   Stop signals exactly the started process. The tab also shows the live roster
   with the companion column described below.
@@ -47,7 +47,7 @@ tab renders each tick, so hidden tabs cost no DOM churn.
   launches; reads stay LAN-visible with an `editable` flag.
 - The Quests, Crafting and Guilds tabs are scenario activity views fed by the
   same snapshot and activity stream.
-- Config edits `server_config.json` and `ml/ml_config.json` in the browser. It
+- Config edits `src/server_config.json` and `src/ml/ml_config.json` in the browser. It
   shows every tunable with type, range and help, override-vs-default flags,
   and three presets (Balanced, Fast Training, Economy Focus) staged for review
   before Save. Writes need a loopback browser with a local `Origin`; from
@@ -62,8 +62,8 @@ tab renders each tick, so hidden tabs cost no DOM churn.
   kicks, with autocomplete, presets and per-action tax previews. The GM stream
   binds `127.0.0.1`, so this tab works on the server machine only.
 
-Updated 2026-11-21: reconciled the tab inventory with `dashboard.html` and
-`tui/tabs.py`; added Arena and Plugins, and corrected the Arena position.
+Updated 2026-11-21: reconciled the tab inventory with `src/dashboard.html` and
+`src/tui/tabs.py`; added Arena and Plugins, and corrected the Arena position.
 
 ## Arena
 
@@ -140,6 +140,6 @@ POST (all loopback-only, checked peer plus local `Origin`):
 ## Notes
 
 Telemetry knobs live in the "Telemetry + live dashboard" block of
-`server.py` (`HTTP_PORT`, `ACTIVITY_LOG_SIZE`, `TRACK_LOG_SIZE`,
-`SCORE_HISTORY_SIZE`). `TEXTMMO_VERBOSE=1` (as `python start.py` does) also
+`src/server.py` (`HTTP_PORT`, `ACTIVITY_LOG_SIZE`, `TRACK_LOG_SIZE`,
+`SCORE_HISTORY_SIZE`). `TEXTMMO_VERBOSE=1` (as `python src/start.py` does) also
 prints every command, HTTP request, and connect/disconnect to console.

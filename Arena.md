@@ -28,7 +28,7 @@ dropped client cannot hold a pit open.
 Bots enter through the command, not through a new ML action, so the action mask
 and every agent test are unchanged. The scripted `arena` role joins when it is
 healthy and in a safe room; the release gate proves the surface with
-`ml/arena_probe.py` (see [[Balance]]).
+`src/ml/arena_probe.py` (see [[Balance]]).
 
 ## The match
 
@@ -62,7 +62,7 @@ that would move value or state, rather than making every handler check:
 `take`, `drop`, `gather`, `buy`, `sell`, `craft`, `quest`, `freight`, `rest`,
 `heal`, `use`, the market verbs, `commission_*`, `guild`, `intel` and
 `companion`. Inside a pit a fighter may `attack`, `arena` and heal nothing.
-`ml/arena_probe.py` asserts the zeroes: gold and pack are unchanged per fighter,
+`src/ml/arena_probe.py` asserts the zeroes: gold and pack are unchanged per fighter,
 no death counter moves, and two identical scripted matches produce the same
 result fingerprint.
 

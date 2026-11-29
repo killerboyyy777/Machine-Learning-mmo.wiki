@@ -1,10 +1,10 @@
 # ML guide
 
-All ML components live in `ml/` (env, linear agents, bot farm, scripted
-baselines, conductor) and `torch_agents/` (DQN agent, eval harness).
+All ML components live in `src/ml/` (env, linear agents, bot farm, scripted
+baselines, conductor) and `src/torch_agents/` (DQN agent, eval harness).
 Run everything from the repo root.
 
-## Environment (`ml/ml_env.py`)
+## Environment (`src/ml/ml_env.py`)
 
 `TextMMOEnv` is a thin Gym-style wrapper around the WebSocket protocol. An
 ML client is just another connection speaking the same JSON as any bot. It
@@ -46,7 +46,7 @@ The current README states 228 observation dimensions and 69 actions. The
 observation includes three ammo effect flags, one each for none, burn and
 heal. A checkpoint trained with 225 inputs cannot load into the 228-input
 environment, so agents must retrain. `flatten_obs()` lives in
-`ml/ml_env.py`.
+`src/ml/ml_env.py`.
 
 Key properties:
 
@@ -128,7 +128,7 @@ party_leader (form party, invite, lead descents as a group), arena (drives
 Explicit per-role counts via `--roles` (overrides `--scripted`):
 
 ```bash
-python ml/ml_botfarm.py --bots 24 --roles gather:8,dungeon:4,market:3,maker:4,commissioner:2,flex:gather
+python src/ml/ml_botfarm.py --bots 24 --roles gather:8,dungeon:4,market:3,maker:4,commissioner:2,flex:gather
 ```
 
 `role:count` entries assign bots in order; `flex:role` fills any
@@ -144,7 +144,7 @@ are exempt safe idles. Broke makers (gold below the cheapest merchant
 price with nothing to sell/post/cancel) hold in place instead of
 random-move death loops, but still fight hostiles.
 
-## Agent plugins (`ml/plugins/`)
+## Agent plugins (`src/ml/plugins/`)
 
 Every agent ships as an `AgentPlugin`: subclass, set `name`/`agent_type`,
 declare `config_schema()`, implement `act(obs, agent_id, mask)` (learned)
@@ -159,7 +159,7 @@ name); the dashboard's Plugins tab lists admitted plugins with their
 The conductor runs weighted multi-kind slots:
 
 ```bash
-python ml/conductor/soak.py --agents 50 --slot gather --slot dungeon \
+python src/ml/conductor/soak.py --agents 50 --slot gather --slot dungeon \
   --slot torch:checkpoint=X.pt,epsilon=0.1  # repeat a slot to weight it
 ```
 
@@ -167,7 +167,7 @@ python ml/conductor/soak.py --agents 50 --slot gather --slot dungeon \
 (`env_reward_mode=...`) route to the env factory. Status and soak
 summaries break down alive/episodes/reward per agent type.
 
-## PyTorch DQN (`torch_agents/dqn_agent.py`)
+## PyTorch DQN (`src/torch_agents/dqn_agent.py`)
 
 Torch is an opt-in dependency: `requirements.txt` ships only
 `websockets` + `numpy`, while `requirements-train.txt` adds the CPU
@@ -196,23 +196,23 @@ epsilon-greedy with linear decay.
   prod servers leave it at 1.0.
 - **Checkpoints** (`torch.save` format, separate from the linear JSON
   weights): embed git SHA, config hash, obs/action dims, timestamp via
-  the shared `ml/versioning.py` (linear checkpoints carry the same
+  the shared `src/ml/versioning.py` (linear checkpoints carry the same
   metadata); old checkpoints warn instead of crashing.
 
 ```bash
-python3 server.py                                  # terminal 1
-python3 torch_agents/dqn_agent.py --demo           # smoke test
-python3 torch_agents/dqn_agent.py --name TorchBot --steps 5000
+python3 src/server.py                                  # terminal 1
+python3 src/torch_agents/dqn_agent.py --demo           # smoke test
+python3 src/torch_agents/dqn_agent.py --name TorchBot --steps 5000
 ```
 
-## Evaluation (`torch_agents/eval.py`)
+## Evaluation (`src/torch_agents/eval.py`)
 
 Deterministic harness: fixed seeds, no exploration, mean/std reports;
 optional `--baseline` runs the same seeds for a delta line:
 
 ```bash
-python -m torch_agents.eval --checkpoint torch_agents/ml_best.json --seeds 10
-python -m torch_agents.eval --checkpoint A.pt --baseline B.pt --seeds 50
+python src/torch_agents/eval.py --checkpoint torch_agents/ml_best.json --seeds 10
+python src/torch_agents/eval.py --checkpoint A.pt --baseline B.pt --seeds 50
 ```
 
 Seeds control agent-side RNG only; the world is the shared persistent
@@ -231,7 +231,7 @@ environment reward separately from the legacy score: the record carries
 baseline (context-free formulas, no hand-written reward code). Compare
 reward and score before trusting a mode change.
 
-League sampling (`ml/league.py`, #625): a per-agent PFSP opponent book
+League sampling (`src/ml/league.py`, #625): a per-agent PFSP opponent book
 weights opponents toward the ones an entrant loses to (with a prior floor
 so unseen opponents still get sampled) and a `paired_seed_summary()`
 reports champion-vs-baseline win rate and mean score diff on paired fixed
@@ -240,12 +240,12 @@ is the ML-side sampling/measurement layer, not a second ladder.
 
 ## Population-based training (conductor)
 
-`ml/conductor/pbt.py`: members carry hyperparameters + fitness; periodic
+`src/ml/conductor/pbt.py`: members carry hyperparameters + fitness; periodic
 rounds copy the winner's checkpoint onto losers, adopt its hyperparameters
 with perturbation, and reset the loser to re-prove. Gated on minimum
 episodes and minimum fitness delta so noise doesn't churn the population.
 
-## Conductor orchestrator (`ml/conductor/`)
+## Conductor orchestrator (`src/ml/conductor/`)
 
 Large-scale agent management: `Registry` (linear/torch pool with
 stable/experimental branches), `Supervisor` (per-task isolation, crash
@@ -269,10 +269,10 @@ cond = Conductor("run_dir", max_agents=50, runner={
 await cond.run(duration_seconds=3600)
 ```
 
-## Soak tests (`ml/conductor/soak.py`)
+## Soak tests (`src/ml/conductor/soak.py`)
 
 ```bash
-python ml/conductor/soak.py --agents 50 --duration 3600 --min-agents 40
+python src/ml/conductor/soak.py --agents 50 --duration 3600 --min-agents 40
 ```
 
 Exits nonzero when fewer than `--min-agents` are alive at the end.
@@ -283,7 +283,7 @@ CI runs the 50-agent/1-hour config (`.github/workflows/soak.yml`).
 ### Balance gate
 
 The soak answers "are agents alive?", not "is the game balanced?". The
-release gate (`ml/balance.py`, #537) runs a mixed-agent profile against a
+release gate (`src/ml/balance.py`, #537) runs a mixed-agent profile against a
 live server and scores economy, combat, craft, acquisition, guilds, arena,
 market, NPC AI v2 and liveness against `DEFAULT_THRESHOLDS`. Those
 thresholds are the release contract, not provisional values (none moved
@@ -296,7 +296,7 @@ solo/group-dungeon data but have no threshold, so a missing metric there
 is not a gate failure. See [Balance](Balance) for profiles, thresholds and
 how to read a report.
 
-Action-level transcripts (`ml/transcript.py`, opt-in via
+Action-level transcripts (`src/ml/transcript.py`, opt-in via
 `--transcript-dir <dir>`) append one JSON line per env step (observation,
 action, reward, done, info, elapsed time, incarnation). They are off by
 default so a gate or normal soak writes no extra files. A per-agent file
@@ -305,6 +305,51 @@ restart keeps one timeline instead of restarting at episode 1. The
 `redteam` drop-in plugin (`plugins/redteam.py`, #624) consumes those
 transcripts to emit a minimal repro for a finding; with an `out_dir` slot
 config it persists each repro under a unique, non-overwriting filename.
+
+### Deterministic replay (`src/ml/replay.py`, #28)
+
+`replay.py` reads action-level transcripts and plays them back in
+`(incarnation, episode, step, elapsed_s)` order at equal recorded wall clock.
+A run keeps the original pacing instead of compressing a slow episode into a
+fast one. Replay is informational analysis. It never ranks agents or feeds a
+training signal, and this release ships no dashboard view for it. Run the
+offline check with `python tests/test_replay.py`.
+
+### Goal-conditioned Q learning (`src/torch_agents/gcrl.py`, #39)
+
+Both `dqn_agent.py` and `torch_farm.py` accept `--her`. The goal stays on the
+trainer side: an episode goal is sampled from reward vector axes, appended to
+the flattened observation for the policy input, and never sent to the server.
+`OBS_SIZE` stays at 228; the policy input widens from 228 to 235. Checkpoints
+record `policy_input_size` and a plain checkpoint is refused under `--her`
+because its first layer has the old width.
+
+The sparse reward pays 1.0 when every targeted axis has reached its threshold
+times the goal weight and 0.0 otherwise. The sampler uses six axes. Novelty is
+excluded because the env reports zero novelty flow by contract, so a novelty
+target could never be met. Hindsight relabeling draws only from later,
+non-terminal transitions of the same episode. The plugin samples one goal per
+episode, and each farm runner owns its goal even though the runners share one
+agent.
+
+### Agent comparison gate (`src/ml/agent_compare.py`)
+
+The comparison gate runs a champion and a baseline at equal step budget and
+equal wall clock. It uses ten paired seeds, 500 steps per seed, and a 600
+second cap per seed. It reports reward regression, survival completion,
+diversity collapse, clock skew, and policy health from checkpoint provenance
+and finite weights. Loss finiteness needs a champion `--run-id` whose run
+record carries `td_loss` or `rnd_loss` samples. Train comparison checkpoints
+with `--no-td-norm` so they match the evaluation agent.
+
+```bash
+python src/ml/agent_compare.py run --checkpoint champion.json \
+  --baseline baseline.json --run-id <champion-run-id> --out agent_compare/report.json
+python src/ml/agent_compare.py score --measurements captures.json --out report.json
+```
+
+`run` needs a live server. `score` re-scores a stored capture offline. All
+bands stay provisional until a multi-seed campaign settles them.
 
 ### Full operator flags (from `soak.py --help`)
 
@@ -345,7 +390,7 @@ usage: soak.py [-h] [--agents AGENTS] [--duration DURATION] [--url URL]
   episodes sustains turnover in an hour).
 - `--wave-size` (10) and `--wave-delay` (2.0) set agents per startup wave
   and seconds between waves.
-- `--checkpoint` sets linear weights (default: `ml/ml_best.json` when
+- `--checkpoint` sets linear weights (default: `src/ml/ml_best.json` when
   present).
 - `--slot` (repeatable) defines an agent slot `NAME[:key=val,...]` with `env_*`
   keys routed to the env; repeat a slot to raise its weight. Example:

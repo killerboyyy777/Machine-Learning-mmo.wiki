@@ -7,7 +7,7 @@ This is the living feature roadmap from the v0.41 line to the first major releas
 - A release that adds one or more features bumps the minor: `x.y.z` becomes `x.(y+1).0`.
 - A release containing only fixes bumps the patch: `x.y.z` becomes `x.y.(z+1)`.
 - A breaking change, and the first major release itself, becomes `x+1.0.0`. For this repository that means v1.0.0.
-- Once tests prove a fix, it ships in its own patch release. A fix never folds into a feature release to make that release look larger.
+- A fix to a defect in a tagged version ships in its own patch release. A fix to an unshipped feature completes that feature and ships in the feature release.
 
 ## Balance validation policy
 
@@ -46,10 +46,10 @@ Balance gate: observation changes must not move agent performance bands beyond r
 ### v0.44.0, replay and agent cognition, first wave (minor)
 
 - #28 Historical replay system, which records sessions for deterministic playback with equal recorded wall clock. This stays informational and never becomes a ranking signal.
-- #39 Goal-conditioned RL with HER.
-- #41 LM-guided RL, where the language model proposes actions and RL executes them.
+- #39 Goal-conditioned RL with HER. The goal vector stays trainer-side, so the observation contract does not change.
+- A new agent comparison step runs at equal step budget and equal wall clock on ten paired seeds. It checks reward, survival, diversity and policy health and reports reward hacking or diversity collapse directly.
 
-Balance gate: compare against the previous policy at equal step budget and equal wall clock. Check for reward hacking and diversity collapse.
+Balance gate: compare against the previous policy at equal step budget and equal wall clock. World bands stay as they are while the comparison bands remain provisional.
 
 ### v0.45.0, agent diversity and cognition, second wave (minor)
 
@@ -121,7 +121,8 @@ The major bump comes from the stable engine contract and the breaking config cha
 These are candidates rather than commitments. Add any of them to a release above when the evidence supports it.
 
 - #627 Deception and claim trust with receiver regret. The design go or no-go is still pending, so this stays a concept until that decision is made.
-- #629 Equal-cost comparison of language models and RL. Implementation follows the recorded transcript-replay decision and stays informational.
+- #629 Equal-cost comparison of language models and RL. The delivered replay path in #28 records the canonical trace with equal wall clock. Any comparison stays informational.
+- #41 LM-guided RL, where the language model proposes actions and RL executes them. No provider, model, price or bounded fixture exists yet, and CI must not call an API, so this stays a concept.
 - #323 An in-process single-exe test baseline with no ports.
 - Market maker and liquidity bots to stabilise thin order books.
 - Player-authored scenario packs using the existing plugin system.

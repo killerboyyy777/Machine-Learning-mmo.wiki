@@ -2,7 +2,7 @@
 
 Every command below was walked live against a fresh server. This is the
 canonical inhabitant bootstrap, the same loop scripted agents run in their
-first minutes. Start the server first (`python3 server.py`), then connect with
+first minutes. Start the server first (`python3 src/server.py`), then connect with
 the Python recipe in [[Getting-Started]] and paste each command in order. You
 have finished when your character has accepted `guard_charm`, `delver` and
 `remedy`, killed the shop rat, sold its tail and bought two Healing Herbs. Only

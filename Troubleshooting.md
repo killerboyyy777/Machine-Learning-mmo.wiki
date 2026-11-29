@@ -19,7 +19,7 @@ and `soak.log` for tracebacks.
 
 Checkpoints are local-only (all `*weights.json`/`ml_best.json` are
 gitignored, none are shipped). Every save embeds git SHA, config hash,
-and obs/action dims via the shared `ml/versioning.py` (linear and torch
+and obs/action dims via the shared `src/ml/versioning.py` (linear and torch
 alike). Shape mismatches warn and start fresh instead of crashing; git
 or config drift prints version notes. If you see the warning on a file
 you just trained, the env changed under it. Retrain the checkpoint.

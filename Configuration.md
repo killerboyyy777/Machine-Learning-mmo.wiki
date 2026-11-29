@@ -4,7 +4,7 @@ Delete a key (or the whole file) to fall back to the built-in default.
 Both files are optional; per-key type coercion warns and keeps the
 default on failure.
 
-## `server_config.json` (game server)
+## `src/server_config.json` (game server)
 
 Sections and keys (see file for current values):
 
@@ -22,14 +22,14 @@ Sections and keys (see file for current values):
 
 ### `--config` overlays
 
-`python server.py --config <path>` re-applies configuration from another
-file, leaving the prod `server_config.json` untouched. The soak overlay
-(`ml/conductor/soak_server_config.json`, never auto-loaded) compresses
+`python src/server.py --config <path>` re-applies configuration from another
+file, leaving the prod `src/server_config.json` untouched. The soak overlay
+(`src/ml/conductor/soak_server_config.json`, never auto-loaded) compresses
 only time, with market/invite/terminal-commission TTLs in minutes and
 caps at prod values, so expiry and prune paths fire inside a run. Never
 point a prod or training server at the overlay.
 
-## `ml/ml_config.json` (agent reward shaping)
+## `src/ml/ml_config.json` (agent reward shaping)
 
 - `reward_shaping`: `SOCIAL_PER_ALLY`, `FORMATION_BONUS`,
   `FORMATION_COOLDOWN_STEPS`, `XP_LEVEL_BONUS`, `ECON_INV_LAMBDA`.
@@ -59,7 +59,7 @@ lose the world.
 
 - `8765` game WebSocket · `8766` dashboard HTTP · `8767` GM stream
   (loopback-only). Override via flags:
-  `python server.py --host 127.0.0.1 --port 8775 --http-port 8776
+  `python src/server.py --host 127.0.0.1 --port 8775 --http-port 8776
   --gm-port 8777` (`--host` covers game + dashboard; GM stays
   loopback-only by default). See [[Troubleshooting]] on conflicts.
 

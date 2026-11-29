@@ -1,14 +1,14 @@
 # Balance gate
 
-The v0.17 release gate (`ml/balance.py`, originally #537) runs a mixed-agent
+The v0.17 release gate (`src/ml/balance.py`, originally #537) runs a mixed-agent
 profile against a live server and scores economy, combat, craft, acquisition,
 guilds, arena, market, NPC AI v2 and liveness against the thresholds in
 `DEFAULT_THRESHOLDS`. It exits with code 0 on PASS, 1 on FAIL, and 2 on
 harness or usage error. The report defaults to `balance/balance_report.json`;
 gate runs use `--out balance/gate_report_final.json --save-measurements`.
 
-Source of truth: `ml/balance.py` (profiles, scenarios, thresholds, evaluator),
-`ml/guild_probe.py`, `ml/arena_probe.py`. No threshold has moved across the
+Source of truth: `src/ml/balance.py` (profiles, scenarios, thresholds, evaluator),
+`src/ml/guild_probe.py`, `src/ml/arena_probe.py`. No threshold has moved across the
 v0.15-v0.17 gates; the values below are the release contract, not provisional
 placeholders.
 
@@ -30,20 +30,20 @@ scenarios but excludes them from required coverage because they are
 observational only (see below).
 
 Updated 2026-11-21: coverage columns taken from `PROFILES` in
-`ml/balance.py`; the earlier page omitted acquisition, guilds, arena and NPC
+`src/ml/balance.py`; the earlier page omitted acquisition, guilds, arena and NPC
 AI v2 and did not list `min_agents`.
 
 Run the smoke profile (a subcommand is required):
 
 ```bash
-python ml/balance.py run --profile smoke
+python src/ml/balance.py run --profile smoke
 ```
 
 Run the gate profile. Each of the three seeds lasts four hours, so the full
 run takes twelve hours; the median seed decides.
 
 ```bash
-python ml/balance.py run --profile gate
+python src/ml/balance.py run --profile gate
 ```
 
 A multi-seed profile scores each thresholded metric once against the median
@@ -62,10 +62,10 @@ rules (`_median_across`, `_median_row`, `_worst_seed_row`).
 
 ## Thresholds
 
-Defaults live in `ml/balance.py` (`DEFAULT_THRESHOLDS`). Override with:
+Defaults live in `src/ml/balance.py` (`DEFAULT_THRESHOLDS`). Override with:
 
 ```bash
-python ml/balance.py run --profile gate --thresholds my_thresholds.json
+python src/ml/balance.py run --profile gate --thresholds my_thresholds.json
 ```
 
 All default thresholds, by check id (op, limit, blocking):
@@ -141,7 +141,7 @@ reference capture pinned by `DEFAULT_BASELINE` and read by
 
 ## Scenarios
 
-`ml/balance.py` defines 12 scenarios: 10 thresholded and 2 observed-only
+`src/ml/balance.py` defines 12 scenarios: 10 thresholded and 2 observed-only
 (`observed_only: True`). The thresholded set is economy (#537), combat (#537),
 craft (#501), market (#537), liveness (#537), determinism (#537), acquisition
 (#532), guilds (#588), arena (#656) and npc_ai_v2 (#536). No scenario is
@@ -168,7 +168,7 @@ their absence is therefore not a release-gate failure. `stability` includes
 
 ### Guild probe (#588)
 
-`ml/guild_probe.py` is a deterministic probe, not bot play: it walks to the
+`src/ml/guild_probe.py` is a deterministic probe, not bot play: it walks to the
 smithy, gathers an item, founds a guild, invites and joins a member, deposits
 6 gold and withdraws 2, deposits and withdraws an item, reads 20 audit
 entries, withdraws the rest, disbands, and rechecks drift and the empty
@@ -184,7 +184,7 @@ membership (`>= 2`), vault deposits and withdrawals (`vault_gold_in >= 1`,
 
 ### Arena probe (#656)
 
-`ml/arena_probe.py` drives two scripted 2v2 matches per seed with fresh
+`src/ml/arena_probe.py` drives two scripted 2v2 matches per seed with fresh
 fighters (team 1 attacks, team 2 idle) and asserts pairing, completion (a
 draw does not count), a zero-sum rating change, no gold or item movement, no
 civilian or wild death-counter movement, and the same result fingerprint for
