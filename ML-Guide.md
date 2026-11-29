@@ -340,7 +340,10 @@ second cap per seed. It reports reward regression, survival completion,
 diversity collapse, clock skew, and policy health from checkpoint provenance
 and finite weights. Loss finiteness needs a champion `--run-id` whose run
 record carries `td_loss` or `rnd_loss` samples. Train comparison checkpoints
-with `--no-td-norm` so they match the evaluation agent.
+with `--no-td-norm` so they match the evaluation agent. Pass `--her` when the
+checkpoints were trained with goal-conditioned input, so the 235-wide policy
+loads into a matching agent. A refused load stops the gate. It never scores a
+randomly initialized policy as a champion.
 
 ```bash
 python src/ml/agent_compare.py run --checkpoint champion.json \
