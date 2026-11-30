@@ -76,8 +76,9 @@ Balance gate: scaling must preserve determinism at a fixed seed and leave the pe
 - #310 NPC personality archetypes plus a relationship matrix.
 - #311 World-clock environmental rhythm.
 - #320 Ambient state-derived NPC expression.
+- #627 Deception and claim trust. Add an unverified claim channel beside the verified intel store, which stays as it is. Receivers choose who to believe. The experiment compares always-trust, always-ignore and learned policies on the same seeds. The owner decision of 2026-11-30 puts this in v0.47.0.
 
-Balance gate: pair event-driven resource spikes with matching sinks. Faction bonuses must not compound into runaway power, and world-clock effects must stay stable across a full cycle on several seeds.
+Balance gate: pair event-driven resource spikes with matching sinks. Faction bonuses must not compound into runaway power, and world-clock effects must stay stable across a full cycle on several seeds. For #627, tie each claim to a decision that already has value and put a cost on sending, so noise does not become the equilibrium. Measure receiver regret against an oracle for the three policies on the same seeds.
 
 A world chronicle could record major events for replay and dashboard views.
 
@@ -125,7 +126,6 @@ These are candidates rather than commitments. Add any of them to a release above
 - #43 Meta-learning, MAML and Reptile. There is no task distribution, meta-batch or meta-optimizer. The dungeon generator produces floor plans, not training tasks.
 - #44 Evolutionary agents, NEAT and CMA-ES. The issue makes this conditional on gradient methods failing, which the v0.44.0 gate did not show. It needs a new dependency and a speciation design.
 - #365 Multi-character agents, one brain controlling several characters. It needs a session model for several characters per connection and a decision on per-character versus per-brain attribution. It also overlaps #42.
-- #627 Deception and claim trust with receiver regret. The design go or no-go is still pending, so this stays a concept until that decision is made.
 - #629 Equal-cost comparison of language models and RL. The delivered replay path in #28 records the canonical trace with equal wall clock. Any comparison stays informational.
 - #41 LM-guided RL, where the language model proposes actions and RL executes them. No provider, model, price or bounded fixture exists yet, and CI must not call an API, so this stays a concept.
 - #323 An in-process single-exe test baseline with no ports.
