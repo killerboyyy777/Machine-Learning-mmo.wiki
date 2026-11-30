@@ -66,8 +66,8 @@ lose the world.
 ## Docker Compose (`compose.yaml`)
 
 - `server` is the engine. It publishes host ports 8765 + 8766. The GM
-  port 8767 stays **inside** the compose network (`ws://server:8767`
-  for the soak service); publish it on the host only on trusted
+  port 8767 stays **inside** the compose network (`ws://127.0.0.1:8767`
+  for the soak service, which shares the server network namespace); publish it on the host only on trusted
   machines (the stanza is commented in the file).
 - `botfarm` runs 4 mixed-policy training bots (`BOTFARM_BOTS: -4`)
   against the composed server.

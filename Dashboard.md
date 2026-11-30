@@ -1,7 +1,7 @@
 # Dashboard
 
-`http://localhost:8766/` (stdlib HTTP, no dependencies), refreshes every
-second. Machine-readable snapshot: `/api/state`. Liveness probe:
+`http://localhost:8766/` (stdlib HTTP, no dependencies) refreshes every
+2 seconds, or every 10 seconds while the tab is hidden. Machine-readable snapshot: `/api/state`. Liveness probe:
 `/health` → `{status, uptime, players_online, memory_mb}`.
 
 Source of truth: `src/dashboard.html` (tabs, views and fetch calls),
@@ -95,7 +95,7 @@ The TUI renders the same Arena view in the same sixth-tab position.
 Canvas 2D replacing the old SVG: same BFS-layered layout, drag to pan,
 wheel to zoom, click a room for a slide-in detail drawer (players, NPCs,
 items, gold, exits; live-refreshed while open). No quadtree, dirty
-rects or rAF loop is needed. 43 nodes redrawn per 1s tick is trivial;
+rects or rAF loop is needed. 43 nodes redrawn every 2 seconds is trivial;
 revisit if the map ever grows 10x. Rooms grid stays unvirtualized for the same
 reason.
 
