@@ -51,15 +51,15 @@ Balance gate: observation changes must not move agent performance bands beyond r
 
 Balance gate: compare against the previous policy at equal step budget and equal wall clock. World bands stay as they are while the comparison bands remain provisional.
 
-### v0.45.0, agent diversity and cognition, second wave (minor)
+### v0.45.0, agent diversity and population churn (minor)
 
-- #40 Hierarchical RL, manager and worker.
-- #42 Multi-agent RL, MAPPO and QMIX.
-- #43 Meta-learning, MAML and Reptile fast adaptation.
-- #44 Evolutionary agents, NEAT and CMA-ES.
-- #365 Multi-character agents, one brain controlling several characters.
+- Add a churn-diversity check to the agent comparison gate. It reads action history by PBT incarnation and blocks when late generations collapse into fewer actions than early ones. The bound stays provisional until a multi-seed campaign settles it.
+- Add an archetype-dominance check. It maps ladder entries to the trainer's opt-in generalist archetype and blocks when one archetype holds more than a fixed share of the ladder. Archetypes stay trainer-side and informational outside the gate.
+- Keep the existing reward, survival, diversity, timing and policy-health checks unchanged. Gameplay, observations, actions and the protocol do not change.
 
-Balance gate: run a multi-seed training-health comparison. Population and churn settings must not collapse diversity, and no single archetype may dominate the ladder.
+The five cognition features originally listed here are parked under Concepts not yet planned. A read-only review before the release found that none has a ready seam or a gate that could validate it in one cycle. Balance decides the order, not the calendar.
+
+Balance gate: run a multi-seed training-health comparison on the existing ten paired seeds. Population and churn settings must not collapse diversity, and no single archetype may dominate the ladder. The world gate still runs on three seeds.
 
 ### v0.46.0, scale (minor)
 
@@ -120,6 +120,11 @@ The major bump comes from the stable engine contract and the breaking config cha
 
 These are candidates rather than commitments. Add any of them to a release above when the evidence supports it.
 
+- #40 Hierarchical RL, manager and worker. GCRL now provides the goal substrate, but the subgoal vocabulary and termination critic are undefined. It stays parked until both are specified.
+- #42 Multi-agent RL, MAPPO and QMIX. Communication channels would change observations and the protocol, and the centralized critic has no data seam.
+- #43 Meta-learning, MAML and Reptile. There is no task distribution, meta-batch or meta-optimizer. The dungeon generator produces floor plans, not training tasks.
+- #44 Evolutionary agents, NEAT and CMA-ES. The issue makes this conditional on gradient methods failing, which the v0.44.0 gate did not show. It needs a new dependency and a speciation design.
+- #365 Multi-character agents, one brain controlling several characters. It needs a session model for several characters per connection and a decision on per-character versus per-brain attribution. It also overlaps #42.
 - #627 Deception and claim trust with receiver regret. The design go or no-go is still pending, so this stays a concept until that decision is made.
 - #629 Equal-cost comparison of language models and RL. The delivered replay path in #28 records the canonical trace with equal wall clock. Any comparison stays informational.
 - #41 LM-guided RL, where the language model proposes actions and RL executes them. No provider, model, price or bounded fixture exists yet, and CI must not call an API, so this stays a concept.
