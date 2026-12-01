@@ -1,53 +1,56 @@
 # Testing
 
-Suites live in `tests/`: 81 `test_*.py` scripts plus
-`dash_browser_smoke.py`, `dash2_smoke.cjs` and the `npc_tick_fixture.py`
-helper. They are stdlib + `websockets`; only the persistence, RND, runner and
-eval suites import torch. Run from the repo root.
+Suites live in `tests/`: 117 `test_*.py` scripts plus
+`dash_browser_smoke.py`, `distributed_smoke.py`, `npc_tick_fixture.py`,
+`dash2_smoke.cjs` and `dashboard_regressions.cjs`. They are stdlib +
+`websockets`; only the persistence, RND, runner and eval suites import torch.
+Run from the repo root.
 
 Source of truth for what CI actually runs:
 `.github/workflows/tests.yml` and the other workflow files in
 `.github/workflows/`. A test file existing in `tests/` does not mean a CI job
 invokes it; the distinction is called out explicitly below.
 
+Two units are counted here. A unique test file is one `tests/test_*.py` path in
+the tree, of which there are 117. A CI invocation is one workflow line that runs
+`python tests/test_*.py`, counted once per job definition and not once per matrix
+Python version, of which there are 118. `test_distributed.py` is invoked in both
+`offline` and `persistence`, so the 118 invocations name 117 unique files.
+
 ## Offline (no server)
 
-These suites need no running server. CI's `offline` job invokes 73 named
-scripts (`python tests/test_<name>.py`, Python 3.12 and 3.14, no torch, no
-live server):
+These suites need no running server. CI's `offline` job invokes 109 named
+scripts (`python tests/test_<name>.py`, Python 3.12 and 3.14, no torch install,
+no live server):
 
 | Area | Suites |
 |------|--------|
 | Server + snapshot | `test_server_unit` (XP, dungeon gen/seal, market tax, GM, companion sheets), `test_snapshot_contract`, `test_snapshot_additions` |
-| Quests + env | `test_quest_grind` (variety + grind decay), `test_env_parsing` (commission lines, pack-mask fidelity), `test_env_reset`, `test_env_attack_mask`, `test_dungeon_descent`, `test_dungeon_generator` |
-| Conductor | `test_conductor`, `test_conductor_run`, `test_pbt`, `test_curriculum`, `test_mode_seam`, `test_modes`, `test_generalist`, `test_league` |
-| Rewards + policies | `test_reward_modes`, `test_scripted_bots`, `test_scripted_danger`, `test_training_loops`, `test_training_health`, `test_gm_unit`, `test_diversity`, `test_open_mode` |
-| Plugins + economy | `test_plugins`, `test_freight`, `test_guilds`, `test_guild_membership`, `test_guild_ranks`, `test_guild_vault`, `test_guild_audit`, `test_guild_transfers`, `test_guild_bot_role`, `test_guild_probe`, `test_companion_assist_cap`, `test_market_equilibrium`, `test_plugin_inventory` |
+| Quests + env | `test_quest_grind` (variety + grind decay), `test_env_parsing` (commission lines, pack-mask fidelity), `test_env_reset`, `test_env_attack_mask`, `test_dungeon_descent`, `test_dungeon_generator`, `test_ground_bounds` |
+| Conductor | `test_conductor`, `test_conductor_run`, `test_pbt`, `test_curriculum`, `test_mode_seam`, `test_modes`, `test_generalist`, `test_league`, `test_torch_batch_loop`, `test_soak_args`, `test_distributed`, `test_agent_compare` |
+| Rewards + policies | `test_reward_modes`, `test_scripted_bots`, `test_scripted_danger`, `test_training_loops`, `test_training_health`, `test_gm_unit`, `test_diversity`, `test_open_mode`, `test_policy_exit`, `test_policy_budget` |
+| Plugins + economy | `test_plugins`, `test_freight`, `test_guilds`, `test_guild_membership`, `test_guild_ranks`, `test_guild_vault`, `test_guild_audit`, `test_guild_transfers`, `test_guild_bot_role`, `test_guild_probe`, `test_companion_assist_cap`, `test_market_equilibrium`, `test_plugin_inventory`, `test_craft_economy`, `test_tannery_fighter_material`, `test_bank_purse`, `test_bank_live`, `test_market_credit_restore`, `test_market_commission_loader_defects`, `test_companion_loader_defects`, `test_freight_loader_defects`, `test_guild_loader_defects`, `test_freight_identity` |
 | Intel + NPC AI | `test_intel_store`, `test_intel_log`, `test_intel_query`, `test_npc_archetypes`, `test_npc_tick_parity`, `test_npc_ai_state`, `test_npc_ai_telemetry`, `test_npc_leash` |
 | Arena | `test_arena_match`, `test_arena_probe`, `test_arena_ratings`, `test_arena_spectator`, `test_arena_spectator_edges` |
-| Dashboard + TUI | `test_dashboard`, `test_tui` |
-| Harness + security | `test_harness` (fake game server + real stdio subprocess), `test_mcp_client`, `test_security`, `test_exploit_regressions`, `test_flee`, `test_repro`, `test_transcript` |
-| Persistence + ops | `test_scores_backup`, `test_farm_resume`, `test_balance_harness` |
-| Ops + config | `test_checkpoint_reload`, `test_ci_config`, `test_compose_packaging`, `test_json_encoding`, `test_metrics_route`, `test_source_policy`, `test_structured_log`, `test_telemetry`, `test_torch_plugin_slots`, `test_wheel_assets` |
+| Dashboard + TUI | `test_dashboard`, `test_tui`, `test_dashboard_exposure` |
+| Harness + security | `test_harness` (fake game server + real stdio subprocess), `test_mcp_client`, `test_security`, `test_exploit_regressions`, `test_flee`, `test_repro`, `test_transcript`, `test_replay` |
+| Persistence + ops | `test_scores_backup`, `test_farm_resume`, `test_balance_harness`, `test_escrow_persistence`, `test_balance_profile_scope`, `test_scores_version`, `test_score_loader_defects` |
+| Ops + config | `test_checkpoint_reload`, `test_ci_config`, `test_compose_packaging`, `test_json_encoding`, `test_metrics_route`, `test_source_policy`, `test_structured_log`, `test_telemetry`, `test_torch_plugin_slots`, `test_wheel_assets`, `test_audit_fixes`, `test_registry_corrupt`, `test_registry_backend`, `test_ml_config_load`, `test_smoke_bundle`, `test_ml_cli_guards`, `test_versioning`, `test_data_dir`, `test_src_layout`, `test_config_bounds`, `test_loader_robustness`, `test_loader_new_state_defects`, `test_writer_failure` |
 
-Updated 2026-11-25: reconciled with the current `tests.yml`: 73 offline
-invocations, 2 live, 5 persistence, 80 in CI overall. Earlier totals (53,
-then 63 offline) were low.
+Updated 2026-12-01: the current `tests.yml` has 109 offline invocations, 2
+live and 7 persistence invocations, 118 in CI overall. The 118 invocations
+name 117 unique files because `test_distributed.py` runs in two jobs. Earlier
+totals (53, 63 and 73 offline) were low.
 
-### One suite intentionally manual
+### No suite is manual
 
-As of #727, ten of the formerly manual offline suites are registered in the
-`offline` job (`test_arena_probe`, `test_diversity`, `test_dungeon_generator`,
-`test_generalist`, `test_league`, `test_market_equilibrium`, `test_open_mode`,
-`test_plugin_inventory`, `test_repro`, `test_transcript`), and
-`test_eval_rewards` runs in the torch-only `persistence` job.
-
-Manual: `test_policy_budget.py` - 5 s blocking sleeps and 40 blocked threads
-make CI timing-sensitive; run locally; see #727.
+`test_policy_budget.py` now runs in the `offline` job. All 117 `test_*.py`
+files are invoked: 109 by `offline`, 2 by `live` (`test_live`, `test_env`) and
+7 by `persistence` (listed below). The counts add to 118 because
+`test_distributed.py` runs in both `offline` and `persistence`.
 
 `npc_tick_fixture.py` is a helper used by other suites, not a standalone suite,
-so it is not counted here. All other test scripts are invoked by some workflow
-(the torch-only ones in the persistence job, the live ones in the live job).
+so it is not counted here.
 
 ## Dashboard (node + headless Firefox)
 
@@ -84,10 +87,12 @@ section is death-resilient by design. The live job also runs a short soak
 
 ## Torch-only (persistence job)
 
-The `persistence` job installs the CPU torch build and runs
-`test_persistence`, `test_rnd`, `test_runners`, `test_eval_stats` and
-`test_eval_rewards`. These are the auth-independent, env-side and learning-math
-checks; the rest of the suite deliberately stays torch-free.
+The `persistence` job installs the CPU torch build and runs `test_persistence`,
+`test_rnd`, `test_runners`, `test_eval_stats`, `test_eval_rewards`,
+`test_her_fixes` and `test_distributed`. It also runs `distributed_smoke.py`
+through `python -m torch.distributed.run --nproc_per_node=2`. These are the
+auth-independent, env-side and learning-math checks; the rest of the suite
+deliberately stays torch-free.
 
 ## Balance gate (release)
 
@@ -112,15 +117,15 @@ how to read a report.
 
 ## CI (`.github/workflows/`)
 
-There are nine workflow files:
+There are ten workflow files:
 
 - `tests.yml` (on push to master/`review/**`/`agent/**`/`fix/**`/`test/**` and
-  PRs to master): `offline` (73 named suites, no server, no torch), `live`
-  (fresh server seed 700, `test_live`, `test_env`, short soak smoke),
-  `persistence` (CPU torch + five torch suites), `audit` (`pip-audit` on
-  `requirements.txt`), `lint` (`ruff check .` and `black --check .`, pinned
-  `black==24.8.0` / `ruff==0.6.9`), and `node-harness` (Node 22, Playwright
-  Firefox, dashboard smoke).
+  PRs to master): `offline` (109 named suites, no server, no torch install),
+  `live` (fresh server seed 700, `test_live`, `test_env`, short soak smoke),
+  `persistence` (CPU torch, seven torch suites and a torchrun smoke), `audit`
+  (`pip-audit` on `requirements.txt`), `lint` (`ruff check .` and
+  `black --check .`, pinned `black==24.8.0` / `ruff==0.6.9`), and `node-harness`
+  (Node 22, Playwright Firefox, dashboard smoke).
 - Lint gate ("no-new-violations black + ruff", vs the merge-base with
   master): black must not go clean-to-dirty, ruff must not gain violations,
   new files must be clean; mypy stays advisory. Legacy files are exempt. Only
@@ -146,10 +151,14 @@ There are nine workflow files:
   approve step is a no-op under current settings, so the merge does the
   work). Majors need a human.
 - `label.yml`: `actions/labeler` driven by `.github/labeler.yml`.
+- `docs.yml`: an offline lychee link and anchor check over Markdown, codespell
+  on tracked Markdown files, and a README render check. Push runs on the same
+  branches as `tests.yml`; pull requests run when Markdown, `docs/`, the
+  workflow or `tests/test_ci_config.py` changes.
 
-Updated 2026-11-25: #748 added `test/**` push triggers and the `area:ci`
-label; #727 registered eleven standalone suites in CI. Only
-`test_policy_budget.py` remains manual.
+Updated 2026-12-01: #748 added `test/**` push triggers and the `area:ci`
+label, and #727 registered eleven standalone suites in CI.
+`test_policy_budget.py` now runs in `offline`, so no suite stays manual.
 
 Pre-commit (`.pre-commit-config.yaml`): `pre-commit-hooks` v4.6.0
 (trailing-whitespace, end-of-file-fixer, check-yaml,

@@ -26,7 +26,7 @@ The detailed mechanics live in [Balance](Balance.md) and [Game-Systems](Game-Sys
 ### v0.46.0, scale (minor)
 
 - #74 Horizontal conductor scaling.
-- #70 Distributed training support with Ray and torchrun.
+- #70 Distributed training support with torchrun and `torch.distributed`.
 
 Balance gate: scaling must preserve determinism at a fixed seed and leave the per-agent step budget unchanged. Measure throughput against the single-node baseline.
 
