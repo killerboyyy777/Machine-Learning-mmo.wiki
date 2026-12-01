@@ -1,6 +1,6 @@
 # Roadmap to v1.0.0
 
-This is the living feature roadmap from the v0.41 line to the first major release. It lists features only. Bug fixes, hardening and regressions come before features and never appear here. Add new features at any time, split or reorder them, and change any entry as evidence accumulates. A breaking change goes straight to the next major version.
+This is the living feature roadmap from v0.46.0 to the first major release. It lists features only. Bug fixes, hardening and regressions come before features and never appear here. Add new features at any time, split or reorder them, and change any entry as evidence accumulates. A breaking change goes straight to the next major version.
 
 ## Versioning policy
 
@@ -22,44 +22,6 @@ Treat world and gameplay balance as a release gate, not a follow-up task. Every 
 The detailed mechanics live in [Balance](Balance.md) and [Game-Systems](Game-Systems.md). [Testing](Testing.md) explains how to run and read a gate.
 
 ## Release sequence
-
-### v0.41.2, fix wave (patch)
-
-No features. This release lands the backlogged and audited fixes, the `TEXTMMO_DATA_DIR` override and the release version guard, then exercises the first OIDC PyPI publish. It is a patch because it adds no feature.
-
-### v0.42.0, economy depth and storage (minor)
-
-- #17 Crafting Economy Phase 2, gathering leftovers.
-- #18 Crafting Economy Phase 3, crafting mastery.
-- #153 Bank and purse with interest, an HSB-inspired gold store and sink.
-
-Balance gate: run a full multi-seed economy campaign. Interest pays out of available treasury gold, clamps at zero and cannot mint gold by default. The gather-to-craft-to-sell margin must not reopen the buyback faucet.
-
-### v0.43.0, distribution, docs and observations (minor)
-
-- #841 Standalone server bundle attached to GitHub releases.
-- #141 Documentation quality checks for links, spelling and README rendering.
-- #986 Expose ammo effect state to ML observations.
-
-Balance gate: observation changes must not move agent performance bands beyond run-to-run noise, and the replay path must stay deterministic across seeds.
-
-### v0.44.0, replay and agent cognition, first wave (minor)
-
-- #28 Historical replay system, which records sessions for deterministic playback with equal recorded wall clock. This stays informational and never becomes a ranking signal.
-- #39 Goal-conditioned RL with HER. The goal vector stays trainer-side, so the observation contract does not change.
-- A new agent comparison step runs at equal step budget and equal wall clock on ten paired seeds. It checks reward, survival, diversity and policy health and reports reward hacking or diversity collapse directly.
-
-Balance gate: compare against the previous policy at equal step budget and equal wall clock. World bands stay as they are while the comparison bands remain provisional.
-
-### v0.45.0, agent diversity and population churn (minor)
-
-- Add a churn-diversity check to the agent comparison gate. It reads action history by PBT incarnation and blocks when late generations collapse into fewer actions than early ones. The bound stays provisional until a multi-seed campaign settles it.
-- Add an archetype-dominance check. It maps ladder entries to the trainer's opt-in generalist archetype and blocks when one archetype holds more than a fixed share of the ladder. Archetypes stay trainer-side and informational outside the gate.
-- Keep the existing reward, survival, diversity, timing and policy-health checks unchanged. Gameplay, observations, actions and the protocol do not change.
-
-The five cognition features originally listed here are parked under Concepts not yet planned. A read-only review before the release found that none has a ready seam or a gate that could validate it in one cycle. Balance decides the order, not the calendar.
-
-Balance gate: run a multi-seed training-health comparison on the existing ten paired seeds. Population and churn settings must not collapse diversity, and no single archetype may dominate the ladder. The world gate still runs on three seeds.
 
 ### v0.46.0, scale (minor)
 
