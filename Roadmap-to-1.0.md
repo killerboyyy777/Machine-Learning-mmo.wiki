@@ -59,6 +59,7 @@ Balance gate: breeding lines must not produce unbounded stats. Check cap bounds 
 - #66 Game modes program, first half. Add the engine and mode seam plus tournament and season structure on top of the arena that already exists.
 - #315 Single-file named-knob config standard.
 - #317 Lineage dashboard widgets, generations and prolific parents.
+- #1226 Opt-in PBT soak CLI. Add a `--pbt` flag, off by default, that enrolls spawned and resumed agents, reports one fitness per episode, and emits exploit and reload events. It needs per-agent checkpoints for weight copying, an episode reward vector for goal-weighted fitness, and dead-member pruning.
 
 Balance gate: switching modes must not leak state between runs, and tournament ratings must converge under a fixed population across several seasons.
 
@@ -103,6 +104,7 @@ These are candidates rather than commitments. Add any of them to a release above
 - #348 System-wide gear and character power score, level-weighted. The owner decision of 2026-11-25 keeps it durably parked in milestone 13 with no consumer. If it is ever built, it stays in the display layer and never enters agent observations.
 - #156 GE tax-funded item sink. It spends the same reserve sink that funds bank interest, so the two compete.
 - #20 Optional SQLite persistence for scores and world state. It stays parked until a bottleneck arrives.
+- Incremental module splitting, engineering debt rather than a feature. Extract stateless persistence and finite-value helpers from `src/server.py` first, then split other modules one slice at a time when work touches them. This is not a roadmap commitment. The gate for each slice is the offline suites green, with changes limited to imports and re-exports only.
 
 ## Living document
 
