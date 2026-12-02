@@ -32,17 +32,11 @@ Balance gate: scaling must preserve determinism at a fixed seed and leave the pe
 
 ### v0.47.0, world and society (minor)
 
-- #25 Factions and territory, shared resources across organizations, building on the delivered guild system.
-- #27 Seasonal world events, invasions and resource rushes.
-- #309 Proximity party synergy through exchange and contagion.
-- #310 NPC personality archetypes plus a relationship matrix.
-- #311 World-clock environmental rhythm.
-- #320 Ambient state-derived NPC expression.
-- #627 Deception and claim trust. Add an unverified claim channel beside the verified intel store, which stays as it is. Receivers choose who to believe. The experiment compares always-trust, always-ignore and learned policies on the same seeds. The owner decision of 2026-11-30 puts this in v0.47.0.
+- #25 Data-only region and density labels on the 43-room graph. Region groups rooms, and density counts rooms within two hops. `room_view` and `world_snapshot` expose both labels without changing room count, observations, actions or protocol.
+- #320 Ambient state-derived NPC expression. NPCs emit short barks from their own state and voice preset. The channel adds chat frames only.
+- #627 Deception and claim trust. An unverified `claim` channel sits beside the verified intel store, which stays unchanged. The channel is off unless `TEXTMMO_CLAIMS` is set. A claim names a decision the receiver already makes and charges a sunk send fee, so noise does not become the equilibrium. Claims and per-receiver trust live in separate versioned stores. The regret harness compares always-trust, always-ignore and a learned trust policy on the same steps and seeds. The owner decision of 2026-11-30 puts this in v0.47.0.
 
-Balance gate: pair event-driven resource spikes with matching sinks. Faction bonuses must not compound into runaway power, and world-clock effects must stay stable across a full cycle on several seeds. For #627, tie each claim to a decision that already has value and put a cost on sending, so noise does not become the equilibrium. Measure receiver regret against an oracle for the three policies on the same seeds.
-
-A world chronicle could record major events for replay and dashboard views.
+Balance gate: #25 adds labels only, with no territory bonus, faucet or sink. #320 adds chat frames only. #627 stays off by default, so the gate sees no change unless `TEXTMMO_CLAIMS` is set. When enabled, a claim charges its send fee and grants no bonus to either side. Measure receiver regret against an oracle for the three policies on the same seeds.
 
 ### v0.48.0, creatures and lineage (minor)
 
@@ -83,8 +77,13 @@ The major bump comes from the stable engine contract and the breaking config cha
 
 ## Concepts not yet planned
 
-These are candidates rather than commitments. Add any of them to a release above when the evidence supports it.
+These are candidates rather than commitments. Add any of them to a release above when the evidence supports it. For #25, #27, #309, #310 and #311, the lead decision in the project brief keeps them deferred until each has a paired source or sink, a stable band and a ready seam.
 
+- #25 Faction territory control. v0.47.0 delivered labels, not control. Control would move gold and spawn access, so it needs a liability rule and an upkeep sink. The gate must measure gold velocity and spawn access on several seeds. The conditional mid-ring room growth path may also need a re-baseline.
+- #27 Seasonal world events, invasions and resource rushes. A resource rush needs a matching sink before the gate will accept its faucet. Stability must hold through a full cycle on several seeds. A world chronicle could record major events for replay and dashboard views.
+- #309 Proximity party synergy through exchange and contagion. Party members standing near each other would share regen and buffs up to a cap. It compounds with the ally, teamwork and companion bonuses, so the gate must measure the combined effect against the survival and progression bands.
+- #310 NPC personality archetypes plus a relationship matrix. Per-pair affinity weights change which targets NPCs pick, so retargeting moves the death distribution. The gate must show that deaths per kill stays inside the band across seeds before the matrix lands.
+- #311 World-clock environmental rhythm. A global oscillator would drive spawn rates, loot and risk-zone intensity. It needs a full-cycle stability run on several seeds, with each affected rate inside its band throughout the cycle.
 - #40 Hierarchical RL, manager and worker. GCRL now provides the goal substrate, but the subgoal vocabulary and termination critic are undefined. It stays parked until both are specified.
 - #42 Multi-agent RL, MAPPO and QMIX. Communication channels would change observations and the protocol, and the centralized critic has no data seam.
 - #43 Meta-learning, MAML and Reptile. There is no task distribution, meta-batch or meta-optimizer. The dungeon generator produces floor plans, not training tasks.
