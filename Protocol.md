@@ -286,9 +286,9 @@ Server → client messages have a `type` field:
   `query` or `outcome`) plus `text`. `send` adds `id` and `cost`. `query` adds
   `room`, `kind`, `subject`, `count` and `rows`, where each row has `id`, `ts`,
   `sender`, `room`, `kind`, `subject`, `value` and `cost`. `outcome` adds
-  `source` and `score`, which is null until the first observation of that
-  source. Rows are unverified claims and carry no guild id or nonce; `intel`
-  rows come from server observations. A bad request or a disabled channel gets
-  `error` instead.
+  `source` and `score`, the caller's honest ratio for that source after the
+  observation is recorded. Rows are unverified claims and carry no guild id or
+  nonce; `intel` rows come from server observations. A bad request or a
+  disabled channel gets `error` instead.
 - `error` reports an invalid command (bad direction, missing target, etc).
 - `leaderboard`, `inventory`, `who`, `help` and `welcome` are self-explanatory.
