@@ -139,8 +139,35 @@ Guild founding and vault access work only at the Adventurers Guild hall;
 `permissions`, `transfer`, `accept`, `decline` and `cancel` are not hall-bound.
 `transfer` and `cancel` are the sender's side, `accept` and `decline` the
 receiver's; `decline` needs officer and moves no gold, so it is not tied to the
-`transfer` permission. `intel log` refuses
-a claim the room does not support. See [[Game-Systems]] for the rules.
+`transfer` permission. `intel log` records what the server observes in your
+room and refuses a row the room does not support. See [[Game-Systems]] for the
+rules.
+
+### Claims
+
+Claims are unverified statements a guild member sends about a route, a price
+or loot. The channel is off by default. Set `TEXTMMO_CLAIMS` to `1`, `true`,
+`yes` or `on` (case-insensitive) to enable it. Sending costs a sunk fee of 5
+percent of the stated `worth`, at least 1 gold, and grants no bonus to the
+sender or reader. `claim` takes `send`, `query` and `outcome`, with `query` as
+the default.
+
+```json
+{"cmd": "claim", "action": "send", "kind": "route", "subject": "graveyard", "value": "north", "worth": 100}
+{"cmd": "claim", "action": "send", "kind": "price", "subject": "wolf pelt", "value": "25 gold", "worth": 50}
+{"cmd": "claim", "action": "query", "room": "graveyard", "kind": "route", "n": 10}
+{"cmd": "claim", "action": "outcome", "source": "bob", "id": 42, "honest": true}
+```
+
+`send` reads `kind` (`route`, `price` or `loot`), `subject`, `value` and an
+optional `worth` (default 0, capped at 1000000000000). A route claim needs a
+known room as `subject` and one of that room's exits as `value`; a price claim
+needs a known item as `subject`. `query` reads `room` (default your room),
+`kind`, `subject` and `n` (default 10, max 50), and returns claims from the last
+six hours. `outcome` reads `id` and `source` and records whether you saw that
+source as `honest`. The server stores claims in `claims.json` and outcome
+counts in `trust.json` under `TEXTMMO_DATA_DIR`. Unlike `intel`, which records
+server observations, a claim records only a player's statement.
 
 ### Freight
 
@@ -255,5 +282,13 @@ Server → client messages have a `type` field:
   accounting.
 - `party` is the response to `party_info` (party id, leader, members, dungeon meta).
 - `market` is the response to `market_list` (orders, treasury, tax rate + minimum).
+- `claim` is the reply to every `claim` action and carries `action` (`send`,
+  `query` or `outcome`) plus `text`. `send` adds `id` and `cost`. `query` adds
+  `room`, `kind`, `subject`, `count` and `rows`, where each row has `id`, `ts`,
+  `sender`, `room`, `kind`, `subject`, `value` and `cost`. `outcome` adds
+  `source` and `score`, which is null until the first observation of that
+  source. Rows are unverified claims and carry no guild id or nonce; `intel`
+  rows come from server observations. A bad request or a disabled channel gets
+  `error` instead.
 - `error` reports an invalid command (bad direction, missing target, etc).
 - `leaderboard`, `inventory`, `who`, `help` and `welcome` are self-explanatory.

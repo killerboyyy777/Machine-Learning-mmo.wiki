@@ -1,6 +1,6 @@
 # Testing
 
-Suites live in `tests/`: 117 `test_*.py` scripts plus
+Suites live in `tests/`: 122 `test_*.py` scripts plus
 `dash_browser_smoke.py`, `distributed_smoke.py`, `npc_tick_fixture.py`,
 `dash2_smoke.cjs` and `dashboard_regressions.cjs`. They are stdlib +
 `websockets`; only the persistence, RND, runner and eval suites import torch.
@@ -12,41 +12,42 @@ Source of truth for what CI actually runs:
 invokes it; the distinction is called out explicitly below.
 
 Two units are counted here. A unique test file is one `tests/test_*.py` path in
-the tree, of which there are 117. A CI invocation is one workflow line that runs
+the tree, of which there are 122. A CI invocation is one workflow line that runs
 `python tests/test_*.py`, counted once per job definition and not once per matrix
-Python version, of which there are 118. `test_distributed.py` is invoked in both
-`offline` and `persistence`, so the 118 invocations name 117 unique files.
+Python version, of which there are 123. `test_distributed.py` is invoked in both
+`offline` and `persistence`, so the 123 invocations name 122 unique files.
 
 ## Offline (no server)
 
-These suites need no running server. CI's `offline` job invokes 109 named
+These suites need no running server. CI's `offline` job invokes 114 named
 scripts (`python tests/test_<name>.py`, Python 3.12 and 3.14, no torch install,
 no live server):
 
 | Area | Suites |
 |------|--------|
-| Server + snapshot | `test_server_unit` (XP, dungeon gen/seal, market tax, GM, companion sheets), `test_snapshot_contract`, `test_snapshot_additions` |
+| Server + snapshot | `test_server_unit` (XP, dungeon gen/seal, market tax, GM, companion sheets), `test_snapshot_contract`, `test_snapshot_additions`, `test_territory_substrate` (region and density labels) |
 | Quests + env | `test_quest_grind` (variety + grind decay), `test_env_parsing` (commission lines, pack-mask fidelity), `test_env_reset`, `test_env_attack_mask`, `test_dungeon_descent`, `test_dungeon_generator`, `test_ground_bounds` |
 | Conductor | `test_conductor`, `test_conductor_run`, `test_pbt`, `test_curriculum`, `test_mode_seam`, `test_modes`, `test_generalist`, `test_league`, `test_torch_batch_loop`, `test_soak_args`, `test_distributed`, `test_agent_compare` |
 | Rewards + policies | `test_reward_modes`, `test_scripted_bots`, `test_scripted_danger`, `test_training_loops`, `test_training_health`, `test_gm_unit`, `test_diversity`, `test_open_mode`, `test_policy_exit`, `test_policy_budget` |
 | Plugins + economy | `test_plugins`, `test_freight`, `test_guilds`, `test_guild_membership`, `test_guild_ranks`, `test_guild_vault`, `test_guild_audit`, `test_guild_transfers`, `test_guild_bot_role`, `test_guild_probe`, `test_companion_assist_cap`, `test_market_equilibrium`, `test_plugin_inventory`, `test_craft_economy`, `test_tannery_fighter_material`, `test_bank_purse`, `test_bank_live`, `test_market_credit_restore`, `test_market_commission_loader_defects`, `test_companion_loader_defects`, `test_freight_loader_defects`, `test_guild_loader_defects`, `test_freight_identity` |
-| Intel + NPC AI | `test_intel_store`, `test_intel_log`, `test_intel_query`, `test_npc_archetypes`, `test_npc_tick_parity`, `test_npc_ai_state`, `test_npc_ai_telemetry`, `test_npc_leash` |
+| Intel + NPC AI | `test_intel_store`, `test_intel_log`, `test_intel_query`, `test_npc_archetypes`, `test_npc_tick_parity`, `test_npc_ai_state`, `test_npc_ai_telemetry`, `test_npc_ambient` (flavor-only barks), `test_npc_leash` |
+| Claims | `test_claim_trust` (claim store and trust model, no server), `test_claim_regret` (receiver-regret oracle harness) |
 | Arena | `test_arena_match`, `test_arena_probe`, `test_arena_ratings`, `test_arena_spectator`, `test_arena_spectator_edges` |
 | Dashboard + TUI | `test_dashboard`, `test_tui`, `test_dashboard_exposure` |
 | Harness + security | `test_harness` (fake game server + real stdio subprocess), `test_mcp_client`, `test_security`, `test_exploit_regressions`, `test_flee`, `test_repro`, `test_transcript`, `test_replay` |
-| Persistence + ops | `test_scores_backup`, `test_farm_resume`, `test_balance_harness`, `test_escrow_persistence`, `test_balance_profile_scope`, `test_scores_version`, `test_score_loader_defects` |
+| Persistence + ops | `test_scores_backup`, `test_farm_resume`, `test_botfarm_checkpoint_defects` (checkpoint save and load), `test_balance_harness`, `test_escrow_persistence`, `test_balance_profile_scope`, `test_scores_version`, `test_score_loader_defects` |
 | Ops + config | `test_checkpoint_reload`, `test_ci_config`, `test_compose_packaging`, `test_json_encoding`, `test_metrics_route`, `test_source_policy`, `test_structured_log`, `test_telemetry`, `test_torch_plugin_slots`, `test_wheel_assets`, `test_audit_fixes`, `test_registry_corrupt`, `test_registry_backend`, `test_ml_config_load`, `test_smoke_bundle`, `test_ml_cli_guards`, `test_versioning`, `test_data_dir`, `test_src_layout`, `test_config_bounds`, `test_loader_robustness`, `test_loader_new_state_defects`, `test_writer_failure` |
 
-Updated 2026-12-01: the current `tests.yml` has 109 offline invocations, 2
-live and 7 persistence invocations, 118 in CI overall. The 118 invocations
-name 117 unique files because `test_distributed.py` runs in two jobs. Earlier
-totals (53, 63 and 73 offline) were low.
+Updated 2026-12-04: the current `tests.yml` has 114 offline invocations, 2
+live and 7 persistence invocations, 123 in CI overall. The 123 invocations
+name 122 unique files because `test_distributed.py` runs in two jobs. Earlier
+totals (53, 63, 73 and 109 offline) were low.
 
 ### No suite is manual
 
-`test_policy_budget.py` now runs in the `offline` job. All 117 `test_*.py`
-files are invoked: 109 by `offline`, 2 by `live` (`test_live`, `test_env`) and
-7 by `persistence` (listed below). The counts add to 118 because
+`test_policy_budget.py` now runs in the `offline` job. All 122 `test_*.py`
+files are invoked: 114 by `offline`, 2 by `live` (`test_live`, `test_env`) and
+7 by `persistence` (listed below). The counts add to 123 because
 `test_distributed.py` runs in both `offline` and `persistence`.
 
 `npc_tick_fixture.py` is a helper used by other suites, not a standalone suite,
@@ -120,7 +121,7 @@ how to read a report.
 There are ten workflow files:
 
 - `tests.yml` (on push to master/`review/**`/`agent/**`/`fix/**`/`test/**` and
-  PRs to master): `offline` (109 named suites, no server, no torch install),
+  PRs to master): `offline` (114 named suites, no server, no torch install),
   `live` (fresh server seed 700, `test_live`, `test_env`, short soak smoke),
   `persistence` (CPU torch, seven torch suites and a torchrun smoke), `audit`
   (`pip-audit` on `requirements.txt`), `lint` (`ruff check .` and
