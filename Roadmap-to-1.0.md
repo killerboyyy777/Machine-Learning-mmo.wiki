@@ -1,6 +1,6 @@
 # Roadmap to v1.0.0
 
-This is the living feature roadmap from v0.46.0 to the first major release. It lists features only. Bug fixes, hardening and regressions come before features and never appear here. Add new features at any time, split or reorder them, and change any entry as evidence accumulates. A breaking change goes straight to the next major version.
+This is the living feature roadmap from v0.49.0 to the first major release. It lists features only. Bug fixes, hardening and regressions come before features and never appear here. Add new features at any time, split or reorder them, and change any entry as evidence accumulates. A breaking change goes straight to the next major version.
 
 ## Versioning policy
 
@@ -22,31 +22,6 @@ Treat world and gameplay balance as a release gate, not a follow-up task. Every 
 The detailed mechanics live in [Balance](Balance.md) and [Game-Systems](Game-Systems.md). [Testing](Testing.md) explains how to run and read a gate.
 
 ## Release sequence
-
-### v0.46.0, scale (minor)
-
-- #74 Horizontal conductor scaling.
-- #70 Distributed training support with torchrun and `torch.distributed`.
-
-Balance gate: scaling must preserve determinism at a fixed seed and leave the per-agent step budget unchanged. Measure throughput against the single-node baseline.
-
-### v0.47.0, world and society (minor)
-
-- #25 Data-only region and density labels on the 43-room graph. Region groups rooms, and density counts rooms within two hops. `room_view` and `world_snapshot` expose both labels without changing room count, observations, actions or protocol.
-- #320 Ambient state-derived NPC expression. NPCs emit short barks from their own state and voice preset. The channel adds chat frames only.
-- #627 Deception and claim trust. An unverified `claim` channel sits beside the verified intel store, which stays unchanged. The channel is off unless `TEXTMMO_CLAIMS` is set. A claim names a decision the receiver already makes and charges a sunk send fee, so noise does not become the equilibrium. Claims and per-receiver trust live in separate versioned stores. The regret harness compares always-trust, always-ignore and a learned trust policy on the same steps and seeds. The owner decision of 2026-11-30 puts this in v0.47.0.
-
-Balance gate: #25 adds labels only, with no territory bonus, faucet or sink. #320 adds chat frames only. #627 stays off by default, so the gate sees no change unless `TEXTMMO_CLAIMS` is set. When enabled, a claim charges its send fee and grants no bonus to either side. Measure receiver regret against an oracle for the three policies on the same seeds.
-
-### v0.48.0, creatures and lineage (minor)
-
-- #304 Pet breeding from gated reproduction.
-- #305 Trait inheritance helper with beta-skewed mutation.
-- #306 Bounded evolvable caps.
-- #307 Vitality scalar for agent and pet health.
-- #308 Mood-coupled upkeep and neglect mechanics.
-
-Balance gate: breeding lines must not produce unbounded stats. Check cap bounds over a long multi-generation run on several seeds.
 
 ### v0.49.0, mode engine and tooling (minor)
 
@@ -84,6 +59,8 @@ These are candidates rather than commitments. Add any of them to a release above
 - #309 Proximity party synergy through exchange and contagion. Party members standing near each other would share regen and buffs up to a cap. It compounds with the ally, teamwork and companion bonuses, so the gate must measure the combined effect against the survival and progression bands.
 - #310 NPC personality archetypes plus a relationship matrix. Per-pair affinity weights change which targets NPCs pick, so retargeting moves the death distribution. The gate must show that deaths per kill stays inside the band across seeds before the matrix lands.
 - #311 World-clock environmental rhythm. A global oscillator would drive spawn rates, loot and risk-zone intensity. It needs a full-cycle stability run on several seeds, with each affected rate inside its band throughout the cycle.
+- #307 Vitality scalar for agent and pet health. It was listed in v0.48.0 and did not ship. It needs a health signal shared by agents and companions, plus a survival band that covers both.
+- #308 Mood-coupled upkeep and neglect mechanics. It was listed in v0.48.0 and did not ship. It needs a stable mood signal and a gate for gold velocity and survival before it returns to the sequence.
 - #40 Hierarchical RL, manager and worker. GCRL now provides the goal substrate, but the subgoal vocabulary and termination critic are undefined. It stays parked until both are specified.
 - #42 Multi-agent RL, MAPPO and QMIX. Communication channels would change observations and the protocol, and the centralized critic has no data seam.
 - #43 Meta-learning, MAML and Reptile. There is no task distribution, meta-batch or meta-optimizer. The dungeon generator produces floor plans, not training tasks.
