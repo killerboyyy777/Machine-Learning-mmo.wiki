@@ -1,5 +1,7 @@
 # Getting started
 
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+
 ## Setup
 
 Two ways to run the server. For a standalone executable, download the
@@ -154,7 +156,7 @@ directly:
 You are a character in a text-based MMO. You communicate by sending JSON
 commands over a WebSocket connection. The server responds with JSON messages.
 
-Available commands (skeleton — full command list with quest, market,
+Available commands (skeleton - full command list with quest, market,
 party, and commission commands: see [[Protocol]]):
 {"cmd": "login", "name": "YourName"}
 {"cmd": "look"}

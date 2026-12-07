@@ -1,5 +1,7 @@
 # Game systems
 
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+
 ## Equipment slots
 
 Three slots coexist: weapon (attack), armor (damage reduction) and
@@ -20,8 +22,8 @@ appears in `stats` as `pack` / `pack_max`.
 
 ## Ammunition
 
-Ranged weapons declare their ammo family root in `world.json` (currently
-the Oak Longbow needs `"ammo": "arrow"`). Any family member fires, best
+Ranged weapons declare their ammo family root in `world.json` (at
+`repo@0fee93a`, the Oak Longbow needs `"ammo": "arrow"`). Any family member fires, best
 variant first, regardless of the order you hold them. The five arrow
 variants add a flat bonus: Arrow +0, Iron Arrow +1, Steel Arrow +2,
 Fire Arrow +3 and Blood Arrow +4. Fire Arrow sets the target ablaze for
@@ -49,7 +51,7 @@ load and a heal load with the same bonus produce different observations.
 
 Everything lives in `world.json`:
 
-- Rooms need `name`, `description`, and `exits` (direction → room id).
+- Rooms need `name`, `description`, and `exits` (direction -> room id).
 - NPCs need `room`, `hp`/`max_hp`, `attack`, `hostile`, `behavior`
   (`"idle"` or `"wander"`), `loot`, `gold`, and `respawn_seconds`.
 - Items need `name`, `type` (`"weapon"` grants attack bonus via
@@ -58,9 +60,9 @@ Everything lives in `world.json`:
   `inputs` and a `result`; optional `output_qty` creates a bundle
   (default 1), while optional `tier` and `category` fields classify
   recipes for the expanding crafting economy. Gather materials are sunk
-  into recipes by difficulty: easy nodes feed tier-1 (reed fiber →
-  bandage, salt + springwater → rations), medium nodes feed tier-2
-  (resin → oils, mountain herb → tonic, scrap iron → plate), heron
+  into recipes by difficulty: easy nodes feed tier-1 (reed fiber ->
+  bandage, salt + springwater -> rations), medium nodes feed tier-2
+  (resin -> oils, mountain herb -> tonic, scrap iron -> plate), heron
   feathers fletch steel arrows (tier 3).
 
   Multi-step pinnacles need crafted intermediates plus dungeon parts:
@@ -72,13 +74,13 @@ Everything lives in `world.json`:
 Consumable items may define a `buff` object with a `category`, `amount`,
 `duration_actions`, and optional `description`. Using one consumes the item
 and replaces the active effect in that category. Buffs are action-based,
-exposed in `stats`, and currently support attack bonuses and
+exposed in `stats`, and at `repo@0fee93a` support attack bonuses and
 incoming-damage reduction.
 
 ## Craft jobs
 
 `{"cmd": "craft", "recipe": "..."}` still crafts instantly for existing
-clients and the ML env. A tick-based queue sits alongside it (#501) for
+clients and the ML env. A tick-based queue sits alongside it ([#501](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/501)) for
 players who want to start a craft and come back later:
 
 ```json
@@ -131,17 +133,17 @@ Rules:
    are expected to fail Floor 1; prepared (geared, leveled) characters
    clear it. The dungeon is late-game content.
 - Enemies scale without bound until floor 50. The shipped
-  `src/server_config.json` sets HP growth to 0.07 (`×1.07` per floor) and
-  attack growth to 0.055 (`×1.055`); guard count rises 1→4. The older
-  `×1.35` HP / `×1.5` attack figures are only the no-config fallbacks
+  `src/server_config.json` sets HP growth to 0.07 (`x1.07` per floor) and
+  attack growth to 0.055 (`x1.055`); guard count rises 1->4. The older
+  `x1.35` HP / `x1.5` attack figures are only the no-config fallbacks
   (`DUNGEON_HP_GROWTH = 0.35`, `DUNGEON_ATK_GROWTH = 0.5` in `src/server.py`).
   Kills drop a `Dungeon Relic` worth more each floor. There is no level
   cap; nobody can farm it forever.
 - The Warden of the Deep holds the last floor (50), a single fixed
   boss (350 HP / 28 attack, 10-minute respawn) dropping a `Warden's
   Trophy` plus 150 gold. The trophy crafts into the **`Warden's Blade`**
-  (fixed 13 damage, the best weapon in the game, made from 1× Warden's Trophy
-  + 2× Iron Ore + 1× Serpent Scale, tier 4; the Serpentbrand is the separate
+  (fixed 13 damage, the best weapon in the game, made from 1x Warden's Trophy
+  + 2x Iron Ore + 1x Serpent Scale, tier 4; the Serpentbrand is the separate
   mid-tier blade). No scaling blades exist; the stairs crumble below
   floor 50.
 - For exits, floor 1 **always** has an `up` exit back to the
@@ -154,7 +156,7 @@ Rules:
   are revealed only when you enter.
 - Cleared floors stay open until the guards respawn. Guards always
   come back, on a per-floor timer that scales with depth
-  (`20 + 10 × floor` seconds: 30 s on floor 1, 120 s on floor 10). When a
+  (`20 + 10 x floor` seconds: 30 s on floor 1, 120 s on floor 10). When a
   guard returns to a cleared floor, the floor **re-seals**. The exits lock
   again, the blade reward is withdrawn, and you must fight the guard again
   to escape.
@@ -180,6 +182,8 @@ Servers that expose NPC telemetry publish `aggro_acquired`,
 `flee_succeeded` counts, so a bot's death can be traced to the transition
 that caused it rather than guessed at.
 
+`repo@00f5ed7` ([#1251](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1251), v0.47.0) added ambient, state-derived NPC barks. They
+are flavor only and carry no state.
 
 Rooms flagged `wild` in `world.json` are high-risk, high-reward ground:
 death there costs more (broader drops, larger score penalty), but only
@@ -194,12 +198,12 @@ The ML observation carries `wild` + `shelter` flags per room. See
 
 Characters earn XP from kills, room discovery, dungeon floor clears,
 crafting, market trades, and quest turn-ins. The curve is closed-form:
-`xp_to_next(level) = round(100 × 1.5^(level-1))`. Leveling up grants
+`xp_to_next(level) = round(100 x 1.5^(level-1))`. Leveling up grants
 **+5 max HP and +1 attack** and restores that much HP (not a full heal;
 login still fully restores). Levels persist in `score_entries`
 (restored on login). Brand-new characters are staked **10 gold** on first
 login (`STARTING_GOLD` in `src/server_config.json`, once per score entry).
-TTL-evicted entries re-grant on return, a ~10g/week welcome-back stipend at most. XP scales by the same variety × difficulty curve as
+TTL-evicted entries re-grant on return, a ~10g/week welcome-back stipend at most. XP scales by the same variety x difficulty curve as
 score, so repeat-loop XP farms decay exactly like score farms (reported
 gains are post-curve). Tuning constants (`LEVEL_HP_PER_LEVEL`,
 `LEVEL_ATK_PER_LEVEL`, `XP_BASE`, `XP_GROWTH`) live in
@@ -210,10 +214,14 @@ de-level system).
 
 ## Companions
 
-Every player can keep **one companion**: a wolf, a pack mule, or a sheep.
-Companions are persistent entities in `companions.json` (version 1,
-atomic save, bounded at 5000 players), not temporary buffs. A companion
-is adopted, summoned, and dismissed with
+Every player can keep **one active companion** at a time: a wolf, a pack
+mule, or a sheep. Since `repo@2467acd` ([#1282](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1282), v0.48.0), a player may store up
+to eight companions (`COMPANION_MAX_PER_PLAYER`), and breeding fills the extra
+slots. The older one-companion-total rule was superseded on 2026-12-05.
+Companions are persistent entities in `companions.json` (version 2 at
+`repo@0fee93a`; version 1 rows still load; atomic save, bounded at 5000
+players), not temporary buffs. The file was version 1 before `repo@2467acd`
+added breeding records. A companion is adopted, summoned, and dismissed with
 `{"cmd": "companion", "action": ...}`.
 
 ### Acquisition
@@ -240,8 +248,9 @@ Adoption consumes the deed and fails while you already own a companion:
   companion, arms it against that NPC for 5 seconds; it never pulls an
   idle mob. Its damage is credited to the owner and stops at 1 HP so the
   player keeps the killing blow.
-- Hostile attacks can land on the companion instead of the owner (25%
-  aggro share). At 0 HP it is **downed** for 60 seconds, then returns at
+- Hostile attacks can land on the companion instead of the owner (10%
+  aggro share at `repo@0fee93a`; `repo@b88ec42`, 2026-11-11, lowered it
+  from 25%). At 0 HP it is **downed** for 60 seconds, then returns at
   full HP. It comes back whole on all four return paths: the timer
   expiring, a `summon` after the window, its owner respawning, and a
   paid `revive`.
@@ -257,7 +266,7 @@ Adoption consumes the deed and fails while you already own a companion:
 
 ### Progression
 
-Companions level on their own share of the owner's progress (#533):
+Companions level on their own share of the owner's progress ([#533](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/533)):
 
 - Every owner XP award also grants the companion **25% of the awarded
   XP**. The share runs through the same closed-form curve as the player,
@@ -269,6 +278,34 @@ Companions level on their own share of the owner's progress (#533):
 - Companion XP share is not a new grind economy: it is a fraction of an
   award that already happened, so it inherits the server's variety and
   difficulty decay.
+
+### Breeding
+
+Since `repo@2467acd` ([#1282](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1282), v0.48.0), two owners in the same room can breed
+their active pets. An offer costs nothing; acceptance rechecks both players,
+both pets, the room, health, traits and balances. Each owner pays a base of 40
+gold, rising toward 60 as that parent's health falls (48 at the 60 percent
+floor). Both pets must be awake and at least 60 percent healthy, their passives
+must sit inside a 0.25 trait window, and neither store may already hold eight
+companions. Offers expire after 60 seconds; the world holds at most 32 pending
+offers, with at most 4 to one target.
+
+```json
+{"cmd": "companion", "action": "breed", "target": "Bob"}
+{"cmd": "companion", "action": "breed_accept", "offer": "12"}
+{"cmd": "companion", "action": "breed_decline", "offer": "12"}
+{"cmd": "companion", "action": "breed_cancel", "offer": "12"}
+```
+
+The child copies the stronger parent's species, starts at level 1, blends both
+parents' passives through `inherit_traits` (Beta(1, 9) scaled mutation), and
+drifts the stronger parent's caps through `inherit_caps`. Breeding seeds a
+private RNG from the world seed, a fixed salt and the parents' normalized
+data, so the world RNG stream does not change. The version 1 journal in
+`breeding_journal.json` records the debit, treasury credit and offspring delta
+before either state file is written; reconciliation applies each side at most
+once. See [[Protocol]] for the wire shapes and [v0.48.0 plan](v0.48.0-plan)
+for the release evidence.
 
 ### Species passives
 
@@ -334,7 +371,7 @@ in the world:
   operator can seed initial liquidity with `TEXTMMO_GM_SEED=<gold>`.
 - Each seller holds at most `MARKET_ORDER_SLOTS_BASE` (3) open orders.
   Extra stall slots are bought with `market_expand`: the fee doubles per
-  slot (50g, 100g, 200g, …) and goes to the GM treasury, so big traders
+  slot (50g, 100g, 200g, ...) and goes to the GM treasury, so big traders
   fund the world events. Your slot count rides in `stats` as
   `market_slots`.
 
@@ -458,7 +495,7 @@ A claim is verified when it is written: `log` refuses with
 "Nothing in <room> matches that" unless the thing really is in the room
 the scout is standing in, and server-owned kinds are refused with
 "<kind> notes are recorded by the server when they happen". So intel
-cannot be a lie today. What an agent writes down is what the room view
+cannot be a lie at `repo@0fee93a`. What an agent writes down is what the room view
 already published: alive hostiles, ready gather nodes, and a traffic
 bucket (`0`, `1-3`, `4-8`, `9-12`). No HP, loot, gold or player names.
 
@@ -471,6 +508,18 @@ there now, ask them".
 
 See [[Protocol]] for the exact fields and [[Configuration]] for every
 constant.
+
+## Unverified claims
+
+`repo@847c929` ([#627](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/627), v0.47.0) added a claim channel separate from verified
+intel. It is off unless `TEXTMMO_CLAIMS` is truthy. `claim send` costs a sunk
+5 percent of the stated worth, at least 1 gold, and grants no bonus to the
+sender or the reader. Kinds are `route`, `price` and `loot`; a route claim must
+name a real room and one of its exits, and a price claim must name a known
+item. `query` returns claims from the last six hours, and `outcome` records
+whether the named source proved honest. Claims and outcome counts persist in
+`claims.json` and `trust.json`. Unlike intel, a claim is only a player's
+statement; the server does not verify it. See [[Protocol]] for the fields.
 
 ## Freight contracts
 
@@ -569,26 +618,26 @@ Send `{"cmd": "quest", "action": "list"}` any time to see every
 quest, its giver and room, and whether you hold it or it is ready to turn
 in. New quest givers only need a `QUEST_GIVERS` entry. Quest givers
 cannot be attacked by players at all (town protection rejects the attack
-pre-damage); GM slay still works for stuck NPCs. (The old −0.5 score
+pre-damage); GM slay still works for stuck NPCs. (The old -0.5 score
 penalty branch still exists in the kill path but is unreachable via
 player attacks.)
 
-1. Town Guard's charm quest (`guard_charm`). Accept in Town Square → craft
-   the Ancient Guardian Charm (1× Treant Bark + 1× Troll Hide + 1× Ectoplasm)
-   → turn in for **50 XP, 25 gold, 15 score**. Repeatable. Turn-in (and the
+1. Town Guard's charm quest (`guard_charm`). Accept in Town Square -> craft
+   the Ancient Guardian Charm (1x Treant Bark + 1x Troll Hide + 1x Ectoplasm)
+   -> turn in for **50 XP, 25 gold, 15 score**. Repeatable. Turn-in (and the
    ready flag) requires the crafted flag *and* the charm in your inventory, the
    same way remedy and tonic gate on their inputs. Dropping or selling the charm
    blocks turn-in instead of consuming what you don't hold.
 
-2. Depth Delver quest (`delver`). Accept (records cleared-floor baseline) →
-   clear `QUEST_DELVER_FLOORS` (default 1) new floors → turn in for
+2. Depth Delver quest (`delver`). Accept (records cleared-floor baseline) ->
+   clear `QUEST_DELVER_FLOORS` (default 1) new floors -> turn in for
    **40 XP, 20 gold, 15 score**. Baseline resets, repeats forever.
 
-3. Sister Maren's remedy quest (`remedy`, Healing Spring). Bring 3× Healing
-   Herb → **20 XP, 10 gold, 8 score**. Repeatable.
+3. Sister Maren's remedy quest (`remedy`, Healing Spring). Bring 3x Healing
+   Herb -> **20 XP, 10 gold, 8 score**. Repeatable.
 
-4. Sister Maren's tonic quest (`tonic`). Brew 1× Fortitude Tonic (Iron Ore +
-   Mountain Berry + Mountain Herb) → **40 XP, 20 gold, 12 score**. Repeatable.
+4. Sister Maren's tonic quest (`tonic`). Brew 1x Fortitude Tonic (Iron Ore +
+   Mountain Berry + Mountain Herb) -> **40 XP, 20 gold, 12 score**. Repeatable.
 
 Sister Maren also heals: `{"cmd": "heal"}` restores the character fully, but only
 on her tile. `rest` (+5 HP in rest areas) still works as field dressing.
@@ -604,7 +653,7 @@ completions, turn-ins/min).
 
 Scores persist across restarts in `scores.json`. Points come from killing
 NPCs (weighted by difficulty) and discovering rooms, with a wealth-scaled
-penalty for death. Income-side tuning (#334): room discovery pays
+penalty for death. Income-side tuning ([#334](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/334)): room discovery pays
 `DISCOVERY_POINTS` = 2 score + `DISCOVERY_XP` = 2 XP, and every
 `world.json` gather node pays score 1. Gather volume no longer dwarfs
 death cost the way the old 5/2 rates did.
@@ -614,7 +663,7 @@ you fell** (pick it up with `{"cmd": "take", "item": "gold"}`), **10%
 vanishes permanently**, you keep the rest. The score penalty scales with
 what you lost: a flat 5.0 floor plus 0.1 per gold removed.
 
-> Risk zones (#157). In a room flagged `risk` in `world.json`, death
+> Risk zones ([#157](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/157)). In a room flagged `risk` in `world.json`, death
 > additionally scatters the unequipped pack as floor piles (up to
 > `DEATH_ITEM_DROP_PCT`% of it, floor value only), and that value joins the
 > score penalty. Equipped weapon/armor/offhand are protected (never
@@ -636,7 +685,7 @@ Tuning constants live in `src/server_config.json` (see [[Configuration]]);
   bonus.
 - Teamwork kill splitting gives damage contributors a boosted point pool on
   kill. Cooperating is strictly better than solo grinding.
-- Parties group up (`party_invite` → `party_accept`) to share one instanced
+- Parties group up (`party_invite` -> `party_accept`) to share one instanced
   dungeon. Kill credit is shared normally; party size expands the ally bonus
   and lets the group clear deep floors together.
 

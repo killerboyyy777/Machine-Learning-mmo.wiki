@@ -1,5 +1,7 @@
 # Arena
 
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+
 The arena is a second game mode. Instead of the shared open world, two sides
 fight in an instanced pit until one of them takes two rounds. It runs on the
 engine's mode seam and no value moves through it: a match cannot become a gold
@@ -131,11 +133,12 @@ so the dashboard and a connected client cannot disagree.
 
 ## Known limits
 
-- There are no tournaments or seasons. The ladder is a single standing and the
-  history ring is the only record.
+- At `repo@0fee93a` (v0.48.0) there were no tournaments or seasons. The ladder
+  is a single standing and the history ring is the only record. The v0.49.0
+  roadmap adds tournament and season structure ([#66](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/66)).
 - A match id is an integer; there is no per-match URL beyond
   `/api/arena/<match_id>`.
 - Spectating is live only. A finished match keeps its history row, not its
   event feed.
-- The arena does not pay rewards. That decision is recorded in #675: a win moves
+- The arena does not pay rewards. That decision is recorded in [#675](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/675): a win moves
   rating and nothing else.

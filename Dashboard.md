@@ -1,8 +1,10 @@
 # Dashboard
 
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+
 `http://localhost:8766/` (stdlib HTTP, no dependencies) refreshes every
 2 seconds, or every 10 seconds while the tab is hidden. Machine-readable snapshot: `/api/state`. Liveness probe:
-`/health` → `{status, uptime, players_online, memory_mb}`.
+`/health` -> `{status, uptime, players_online, memory_mb}`.
 
 Source of truth: `src/dashboard.html` (tabs, views and fetch calls),
 `src/server.py` (route table and `arena_snapshot()`), `src/tui/tabs.py` (TUI tab

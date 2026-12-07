@@ -1,5 +1,7 @@
 # First session (ten guided minutes)
 
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+
 Every command below was walked live against a fresh server. This is the
 canonical inhabitant bootstrap, the same loop scripted agents run in their
 first minutes. Start the server first (`python3 src/server.py`), then connect with

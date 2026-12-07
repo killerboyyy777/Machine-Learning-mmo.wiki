@@ -1,16 +1,25 @@
 # Balance gate
 
-The v0.17 release gate (`src/ml/balance.py`, originally #537) runs a mixed-agent
-profile against a live server and scores economy, combat, craft, acquisition,
-guilds, arena, market, NPC AI v2 and liveness against the thresholds in
-`DEFAULT_THRESHOLDS`. It exits with code 0 on PASS, 1 on FAIL, and 2 on
-harness or usage error. The report defaults to `balance/balance_report.json`;
-gate runs use `--out balance/gate_report_final.json --save-measurements`.
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+
+The release gate (`src/ml/balance.py`, originally [#537](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/537), first exercised in
+the v0.17 release) runs a mixed-agent profile against a live server and scores
+economy, combat, craft, acquisition, guilds, arena, market, NPC AI v2 and
+liveness against the thresholds in `DEFAULT_THRESHOLDS`. It exits with code 0
+on PASS, 1 on FAIL, and 2 on harness or usage error. The report defaults to
+`balance/balance_report.json`; gate runs use
+`--out balance/gate_report_final.json --save-measurements`.
 
 Source of truth: `src/ml/balance.py` (profiles, scenarios, thresholds, evaluator),
-`src/ml/guild_probe.py`, `src/ml/arena_probe.py`. No threshold has moved across the
-v0.15-v0.17 gates; the values below are the release contract, not provisional
-placeholders.
+`src/ml/guild_probe.py`, `src/ml/arena_probe.py`. No threshold moved across the
+v0.15-v0.17 gates; the defaults at `repo@0fee93a` still match the table below,
+which is the release contract.
+
+Updated 2026-12-05: the v0.48.0 four-hour, three-seed gate returned PASS at
+`repo@0fee93a`, with 134 pass, 0 fail, 27 skip and `blocking_fail=0`. The worst
+seed held civilian deaths at 1.240/h and wild deaths at 6.776/h, both above the
+0.25/h worst-seed floor. The v0.17 figures below remain the first recorded
+contract.
 
 ## Profiles
 
@@ -134,7 +143,7 @@ The report `balance/balance_report.json` contains:
 
 The process exit code is the verdict: 0 = PASS, 1 = FAIL, 2 = error.
 
-`balance/SUMMARY.md` was deleted along with the committed reports (#581).
+`balance/SUMMARY.md` was deleted along with the committed reports ([#581](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/581)).
 The surviving committed artifact is `balance/baseline-08f7453.json`, the
 reference capture pinned by `DEFAULT_BASELINE` and read by
 `tests/test_balance_harness.py`.
@@ -142,20 +151,25 @@ reference capture pinned by `DEFAULT_BASELINE` and read by
 ## Scenarios
 
 `src/ml/balance.py` defines 12 scenarios: 10 thresholded and 2 observed-only
-(`observed_only: True`). The thresholded set is economy (#537), combat (#537),
-craft (#501), market (#537), liveness (#537), determinism (#537), acquisition
-(#532), guilds (#588), arena (#656) and npc_ai_v2 (#536). No scenario is
-currently hard-skipped as unlanded; a probe that cannot run fails its
+(`observed_only: True`). The thresholded set is economy ([#537](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/537)), combat ([#537](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/537)),
+craft ([#501](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/501)), market ([#537](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/537)), liveness ([#537](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/537)), determinism ([#537](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/537)), acquisition
+([#532](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/532)), guilds ([#588](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/588)), arena ([#656](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/656)) and npc_ai_v2 ([#536](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/536)). At `repo@0fee93a`,
+no scenario was hard-skipped as unlanded; a probe that cannot run fails its
 required coverage instead of passing on absence of evidence.
 
-NPC AI v2 (#536) and acquisition/drop-rate telemetry (#532) are both present
+Updated 2026-12-07: `determinism` is in the `gate` scenario list but not in
+its required coverage. At `repo@d38b8fe` the gate runs `--repeats 1` and skips
+`determinism.same_seed` on all three seeds because two runs of one seed diverge
+(roadmap [#1238](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1238)).
+
+NPC AI v2 ([#536](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/536)) and acquisition/drop-rate telemetry ([#532](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/532)) are both present
 in `SCENARIOS` and both in the gate profile's required coverage. NPC AI v2
 checks that telemetry is present (`npc_ai.since > 0`), that aggro was acquired
 at least once, and that flee consistency has no drift. Acquisition measures
 `drop_rate = earned / attempts` from the boss source. A missing telemetry
 block reports a skip for that specific check, not a silent pass.
 
-Updated 2026-11-21: removed the stale claim that #536 and #532 are skipped.
+Updated 2026-11-21: removed the stale claim that [#536](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/536) and [#532](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/532) are skipped.
 
 The `progression` and `party` scenarios are observational only. Progression
 records quest completions and the level curve, but the server exposes score,
@@ -163,10 +177,11 @@ not xp/hour, so there is no threshold to fail. Party records solo versus
 group dungeon clears, but aggro attribution and revive spend are not exposed,
 so its missing metrics cannot be scored. Both report `status: observed` when
 data is present, and neither appears in the gate profile's required coverage;
-their absence is therefore not a release-gate failure. `stability` includes
+their absence is therefore not a release-gate failure. `determinism` is also
+outside required coverage (see the 2026-12-07 note above). `stability` includes
 `progression` in coverage as observed evidence.
 
-### Guild probe (#588)
+### Guild probe ([#588](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/588))
 
 `src/ml/guild_probe.py` is a deterministic probe, not bot play: it walks to the
 smithy, gathers an item, founds a guild, invites and joins a member, deposits
@@ -180,9 +195,9 @@ membership (`>= 2`), vault deposits and withdrawals (`vault_gold_in >= 1`,
 `in_total - out_total - vault_total`) and `guilds.gold_conserved is True`.
 `guilds` is required coverage in the gate profile; a skip is a blocking
 `coverage.guilds` failure. The probe module's own docstring still says
-(#589); the scenario and gate wiring use #588.
+([#589](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/589)); the scenario and gate wiring use [#588](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/588).
 
-### Arena probe (#656)
+### Arena probe ([#656](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/656))
 
 `src/ml/arena_probe.py` drives two scripted 2v2 matches per seed with fresh
 fighters (team 1 attacks, team 2 idle) and asserts pairing, completion (a

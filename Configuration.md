@@ -1,5 +1,7 @@
 # Configuration
 
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+
 Delete a key (or the whole file) to fall back to the built-in default.
 Both files are optional; per-key type coercion warns and keeps the
 default on failure.
@@ -33,14 +35,16 @@ point a prod or training server at the overlay.
 
 - `reward_shaping`: `SOCIAL_PER_ALLY`, `FORMATION_BONUS`,
   `FORMATION_COOLDOWN_STEPS`, `XP_LEVEL_BONUS`, `ECON_INV_LAMBDA`.
-- `curriculum`: `CURRICULUM_THRESHOLDS` (score cutoffs for stages 1–3).
+- `curriculum`: `CURRICULUM_THRESHOLDS` (score cutoffs for stages 1-3).
 
 ## Scores backups
 
-Every save rotates `scores.json` → `scores.json.1` → `scores.json.2`
-(`SCORES_BACKUP_GENERATIONS`). Load prefers the primary file and falls
-back with a warning when it is missing or corrupt. One torn write can never
-lose the world.
+Every save rotates `scores.json` -> `scores.json.1` -> `scores.json.2` ->
+`scores.json.3` (`SCORES_BACKUP_GENERATIONS = 3` at `repo@0fee93a`). Load
+prefers the primary file and falls back with a warning when it is missing or
+corrupt. One torn write can never lose the world. Corrected 2026-12-05:
+`repo@0fee93a` ([#1294](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1294)) documented three generations; the constant has been 3
+since `repo@4beefae` (2026-11-28). Earlier text stopped at `.2`.
 
 ## Environment variables
 
@@ -54,10 +58,18 @@ lose the world.
 | `TEXTMMO_VERBOSE` | `1` logs every command/HTTP/connect event |
 | `TEXTMMO_LOG_FILE` | Append server stdout/stderr to a file |
 | `TEXTMMO_GM_HOST` | GM bind (default `127.0.0.1`; compose sets `0.0.0.0` for intra-network reachability) |
+| `TEXTMMO_DATA_DIR` | State directory (default: the process working directory) |
+| `TEXTMMO_HTTP_HOST` | Dashboard bind (default `127.0.0.1`; `0.0.0.0` exposes it on the LAN) |
+| `TEXTMMO_CLAIMS` | `1` enables the unverified claim channel (truthy spellings as above) |
+| `TEXTMMO_METRICS` | `1` serves `/metrics`; pair a wildcard dashboard bind with a trusted network only |
+| `TEXTMMO_ALLOW_LEGACY_TOKEN_CLAIM` | `1` restores the old tokenless claim path for accounts that predate token binding ([#647](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/647)) |
+
+Soak-only flags: `TEXTMMO_TELEMETRY`, `TEXTMMO_STRUCTURED_LOG` and
+`TEXTMMO_RELOAD` turn on the optional soak outputs described in [[ML-Guide]].
 
 ## Ports
 
-- `8765` game WebSocket · `8766` dashboard HTTP · `8767` GM stream
+- `8765` game WebSocket - `8766` dashboard HTTP - `8767` GM stream
   (loopback-only). Override via flags:
   `python src/server.py --host 127.0.0.1 --port 8775 --http-port 8776
   --gm-port 8777` (`--host` covers game + dashboard; GM stays

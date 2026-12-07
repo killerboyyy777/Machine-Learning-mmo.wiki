@@ -1,5 +1,7 @@
 # ML guide
 
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+
 All ML components live in `src/ml/` (env, linear agents, bot farm, scripted
 baselines, conductor) and `src/torch_agents/` (DQN agent, eval harness).
 Run everything from the repo root.
@@ -9,7 +11,9 @@ Run everything from the repo root.
 `TextMMOEnv` is a thin Gym-style wrapper around the WebSocket protocol. An
 ML client is just another connection speaking the same JSON as any bot. It
 turns the protocol into fixed-size numeric observations and a small
- discrete action space (currently 220 observation dims, 67 actions).
+ discrete action space (228 observation dims and 69 actions at
+ `repo@0fee93a`, v0.48.0). The earlier 220/67 figures are superseded; see
+ the note under the dimension check.
  The last observation dim is `adaptive_score`, a descent-readiness hint
  (own level/gear/heals + dungeon floor vs personal death history), observation
   only. Nothing gates on it.
@@ -42,7 +46,11 @@ print("len(flatten_obs) :", len(flatten_obs(obs)))
 print("N_ACTIONS        :", N_ACTIONS)
 ```
 
-The current README states 228 observation dimensions and 69 actions. The
+Superseded 2026-11-27: this page previously said 220 observation dims and
+67 actions. `repo@6036169` ([#986](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/986)) added the three ammo effect flags
+(225 to 228), and `repo@0d2015c` ([#153](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/153)) added the two bank actions
+(67 to 69). The 228/69 figures replace those. The README at
+`repo@0fee93a` states 228 observation dimensions and 69 actions. The
 observation includes three ammo effect flags, one each for none, burn and
 heal. A checkpoint trained with 225 inputs cannot load into the 228-input
 environment, so agents must retrain. `flatten_obs()` lives in
@@ -82,7 +90,7 @@ Constructor flag `reward_mode` (same obs/actions, reward only):
 - `"xp"`: raw XP gained + `XP_LEVEL_BONUS` per level-up. Pure
   combat/quest signal, ignores gold. (Server-side XP already reflects
   variety/diminish grind decay, so the purity is over post-curve gains.)
-- `"econ"`: `gold_delta` + `ECON_INV_LAMBDA` × merchant-value delta of
+- `"econ"`: `gold_delta` + `ECON_INV_LAMBDA` x merchant-value delta of
   carried items. Pure market/craft/loot signal, ignores XP.
 
 Tuned via `ml_config.json`. See `info["reward_mode"]`,
@@ -90,7 +98,7 @@ Tuned via `ml_config.json`. See `info["reward_mode"]`,
 
 Custom formulas (`--reward-formula`, all trainers): a small DSL over
 the same per-step signals (`score`, `gold_delta`, `kills`, `deaths`,
-`formation`, …) with arithmetic, `min`/`max`/`floor`/`ceil`, and
+`formation`, ...) with arithmetic, `min`/`max`/`floor`/`ceil`, and
 comparisons, for example `--reward-formula "score + 2*kills - 5*deaths"`.
 Formulas compile at construction (bad syntax fails fast, never
 mid-run); unknown names get did-you-mean hints; division by zero and
@@ -99,12 +107,12 @@ update. Plugin authors can also supply a `reward` hook per agent.
 
 ## Curriculum
 
-Flags `curriculum_stage` (0–3) and `curriculum_auto` unlock actions
+Flags `curriculum_stage` (0-3) and `curriculum_auto` unlock actions
 progressively: rats (0), +dungeons (1), +crafting (2), full economy (3).
 Locked actions map to `None` like any invalid action, so
 masks shrink/expand with the stage. Auto-advance promotes on score
-thresholds (`CURRICULUM_THRESHOLDS`). Default is stage 3 / manual:
-today's behavior, byte-identical.
+thresholds (`CURRICULUM_THRESHOLDS`). Default at `repo@0fee93a` is
+stage 3 / manual: existing behavior, byte-identical.
 
 ## Linear agents (`ml_client.py`, `ml_botfarm.py`)
 
@@ -139,7 +147,7 @@ round-robin.
 
 Deadlock hardening: every scripted policy carries a stuck
 circuit-breaker. 15 consecutive same-action/same-state picks ban the
-action for 60 steps and escalate (heal → move away → look); `look`/`rest`
+action for 60 steps and escalate (heal -> move away -> look); `look`/`rest`
 are exempt safe idles. Broke makers (gold below the cheapest merchant
 price with nothing to sell/post/cancel) hold in place instead of
 random-move death loops, but still fight hostiles.
@@ -171,10 +179,11 @@ summaries break down alive/episodes/reward per agent type.
 
 Torch is an opt-in dependency: `requirements.txt` ships only
 `websockets` + `numpy`, while `requirements-train.txt` adds the CPU
-torch build (`torch==2.14.1+cpu`). The offline CI job runs without
+torch build (`torch==2.15.0+cpu` at `repo@0fee93a`; `repo@bc506ac`,
+2026-11-03, superseded the earlier `2.14.1+cpu`). The offline CI job runs without
 torch; torch-only suites skip cleanly.
 
-3-layer MLP (128→128) with 5 heads: Q-values + gold/loot/market/quest
+3-layer MLP (128->128) with 5 heads: Q-values + gold/loot/market/quest
 auxiliary predictors. Experience replay (10k), Huber TD loss,
 epsilon-greedy with linear decay.
 
@@ -225,19 +234,19 @@ Seeds control agent-side RNG only; the world is the shared persistent
 server, so treat scores as comparative. With `--baseline` and `--test
 ttest` (default), identical seeds give a paired comparison: mean diff,
 paired-t p-value, Cohen's d, 95% CI, and a SIGNIFICANT/INCONCLUSIVE
-verdict (needs ≥5 seeds; exact Student-t math, no scipy needed).
+verdict (needs >=5 seeds; exact Student-t math, no scipy needed).
 `--out run.json` writes the full record (checkpoints, seeds, per-seed
 scores, comparison) for the experiment UI.
 
-Reward fidelity (#702): `--reward-mode` changed the training signal but
-the reported number used to stay `score_raw`. Evaluation now reports the
+Reward fidelity ([#702](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/702)): `--reward-mode` changed the training signal but
+the reported number used to stay `score_raw`. Evaluation reports the
 environment reward separately from the legacy score: the record carries
 `challenger_rewards` / `baseline_rewards` alongside the score series, and
 `--reward-formula` forwards a custom DSL formula to both challenger and
 baseline (context-free formulas, no hand-written reward code). Compare
 reward and score before trusting a mode change.
 
-League sampling (`src/ml/league.py`, #625): a per-agent PFSP opponent book
+League sampling (`src/ml/league.py`, [#625](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/625)): a per-agent PFSP opponent book
 weights opponents toward the ones an entrant loses to (with a prior floor
 so unseen opponents still get sampled) and a `paired_seed_summary()`
 reports champion-vs-baseline win rate and mean score diff on paired fixed
@@ -289,7 +298,7 @@ CI runs the 50-agent/1-hour config (`.github/workflows/soak.yml`).
 ### Balance gate
 
 The soak answers "are agents alive?", not "is the game balanced?". The
-release gate (`src/ml/balance.py`, #537) runs a mixed-agent profile against a
+release gate (`src/ml/balance.py`, [#537](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/537)) runs a mixed-agent profile against a
 live server and scores economy, combat, craft, acquisition, guilds, arena,
 market, NPC AI v2 and liveness against `DEFAULT_THRESHOLDS`. Those
 thresholds are the release contract, not provisional values (none moved
@@ -308,11 +317,11 @@ action, reward, done, info, elapsed time, incarnation). They are off by
 default so a gate or normal soak writes no extra files. A per-agent file
 carries an incarnation stamp and a continuous episode clock so a PBT
 restart keeps one timeline instead of restarting at episode 1. The
-`redteam` drop-in plugin (`plugins/redteam.py`, #624) consumes those
+`redteam` drop-in plugin (`plugins/redteam.py`, [#624](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/624)) consumes those
 transcripts to emit a minimal repro for a finding; with an `out_dir` slot
 config it persists each repro under a unique, non-overwriting filename.
 
-### Deterministic replay (`src/ml/replay.py`, #28)
+### Deterministic replay (`src/ml/replay.py`, [#28](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/28))
 
 `replay.py` reads action-level transcripts and plays them back in
 `(incarnation, episode, step, elapsed_s)` order at equal recorded wall clock.
@@ -321,7 +330,7 @@ fast one. Replay is informational analysis. It never ranks agents or feeds a
 training signal, and this release ships no dashboard view for it. Run the
 offline check with `python tests/test_replay.py`.
 
-### Goal-conditioned Q learning (`src/torch_agents/gcrl.py`, #39)
+### Goal-conditioned Q learning (`src/torch_agents/gcrl.py`, [#39](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/39))
 
 Both `dqn_agent.py` and `torch_farm.py` accept `--her`. The goal stays on the
 trainer side: an episode goal is sampled from reward vector axes, appended to
@@ -394,7 +403,7 @@ usage: soak.py [-h] [--agents AGENTS] [--duration DURATION] [--url URL]
   of wedging.
 - `--arrivals` (5) sets arrivals per minute (episode-driven deaths run
   ~2.2/min at 50 agents, so 2/min bleeds, while 5 holds the cap with
-  headroom for churn dips; see #214).
+  headroom for churn dips; see [#214](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/214)).
 - `--lifetime` (15) sets the mean lifetime in completed episodes (~15
   episodes sustains turnover in an hour).
 - `--wave-size` (10) and `--wave-delay` (2.0) set agents per startup wave
@@ -409,7 +418,7 @@ usage: soak.py [-h] [--agents AGENTS] [--duration DURATION] [--url URL]
   (0 disables); `--status-file` sets the JSONL status log (default
   `<base-dir>/soak_status.jsonl`).
 - `--reset` (none|lineage|cell|all) selects the pre-run wipe ladder over the
-  registry tree (#290): none resumes as-is (default); lineage forgets
+  registry tree ([#290](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/290)): none resumes as-is (default); lineage forgets
   ancestry; cell additionally forgets learned weights; all starts
   fresh.
 - `--resume` / `--no-resume` controls resuming the previous run's population

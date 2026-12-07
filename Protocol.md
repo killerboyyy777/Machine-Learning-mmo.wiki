@@ -1,12 +1,14 @@
 # Protocol reference
 
-Every message is JSON. Client → server messages have a `cmd` field;
-server → client messages have a `type` field. Directions use FULL names
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+
+Every message is JSON. Client -> server messages have a `cmd` field;
+server -> client messages have a `type` field. Directions use FULL names
 (`north`, not `n`; `up`/`down`/`enter` for dungeons).
 
 ## Versioning
 
-Wire-protocol version is currently **2** (`PROTOCOL_VERSION` in both
+Wire-protocol version is **2** at `repo@0fee93a` (`PROTOCOL_VERSION` in both
 `src/server.py` and `src/ml/ml_env.py`, which must match). Clients SHOULD send
 their version on login (`{"cmd": "login", "name": ..., "protocol_version":
 2}`); the server echoes its own version plus the client's in the
@@ -27,7 +29,7 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "attack", "target": "goblin"}
 {"cmd": "flee"}                             // escape a hostile room when below 25% HP or outnumbered; picks the least-hostile exit, avoids recent rooms, and is refused inside arena matches
 {"cmd": "take", "item": "sword"}
-{"cmd": "drop", "item": "sword"}              // shed load — only works with a full pack (24 units)
+{"cmd": "drop", "item": "sword"}              // shed load - only works with a full pack (24 units)
 {"cmd": "equip", "item": "sword"}
 {"cmd": "use", "item": "healing herb"}
 {"cmd": "rest"}                            // +5 HP, rest areas only, 2 gold
@@ -77,6 +79,10 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "companion", "action": "dismiss"}                   // stable it
 {"cmd": "companion", "action": "status"}
 {"cmd": "companion", "action": "revive"}                    // pay to skip the 60s downed timer
+{"cmd": "companion", "action": "breed", "target": "Bob"}     // offer; charges nothing yet
+{"cmd": "companion", "action": "breed_accept", "offer": "12"}  // rechecks both sides and pays
+{"cmd": "companion", "action": "breed_decline", "offer": "12"}
+{"cmd": "companion", "action": "breed_cancel", "offer": "12"}
 {"cmd": "companion", "action": "script", "sub": "set", "script": "if (has_target) { assist; };"}
 {"cmd": "companion", "action": "script", "sub": "show"}
 {"cmd": "companion", "action": "script", "sub": "clear"}
@@ -88,6 +94,13 @@ unchanged. Bump the constant on any breaking protocol change.
 {"cmd": "arena", "action": "unwatch"}
 {"cmd": "arena", "action": "leave"}                       // leave the queue, or forfeit a live match
 ```
+
+`breed` takes `target` (or `with`). `breed_accept`, `breed_decline` and
+`breed_cancel` take `offer` (or `id`), defaulting to the caller's newest pending
+offer. An offer charges nothing; acceptance rechecks both players, pets, room,
+health, traits and balances, then debits both owners. A versioned journal in
+`breeding_journal.json` records each accepted breed before either state file is
+written. See [[Game-Systems]] Companions for the gates, costs and inheritance.
 
 GM commands are only accepted on the dedicated loopback GM stream
 `ws://127.0.0.1:8767`, which the dashboard's GM tab uses. That stream needs no
@@ -207,7 +220,7 @@ the rating ladder and what an audience may see.
 
 ## Server messages
 
-Server → client messages have a `type` field:
+Server -> client messages have a `type` field:
 
 - `room` is the full room snapshot (description, exits, NPCs, items, players).
   Pushed after login, look, move, and whenever the room changes. Includes
