@@ -36,7 +36,7 @@ Balance gate: switching modes must not leak state between runs, and tournament r
 ### v0.50.0, competition and replay (minor)
 
 - #66 Game modes program, second half. Add MOBA and tower defense on the new seam.
-- #322 Optional visual dashboard, opt-in and possibly in a separate repo.
+- #629 Transcript replay for equal-cost comparison. Compare a language model and RL on the same canonical trace at equal wall clock. The result stays informational and never fails CI.
 - Spectator and bracket views for tournaments.
 
 Balance gate: give every new mode its own multi-seed campaign before the release. A mode with a degenerate dominant strategy does not ship.
@@ -66,9 +66,9 @@ These are candidates rather than commitments. Add any of them to a release above
 - #43 Meta-learning, MAML and Reptile. There is no task distribution, meta-batch or meta-optimizer. The dungeon generator produces floor plans, not training tasks.
 - #44 Evolutionary agents, NEAT and CMA-ES. The issue makes this conditional on gradient methods failing, which the v0.44.0 gate did not show. It needs a new dependency and a speciation design.
 - #365 Multi-character agents, one brain controlling several characters. It needs a session model for several characters per connection and a decision on per-character versus per-brain attribution. It also overlaps #42.
-- #629 Equal-cost comparison of language models and RL. The delivered replay path in #28 records the canonical trace with equal wall clock. Any comparison stays informational.
 - #41 LM-guided RL, where the language model proposes actions and RL executes them. No provider, model, price or bounded fixture exists yet, and CI must not call an API, so this stays a concept.
 - #323 An in-process single-exe test baseline with no ports.
+- #322 Optional visual dashboard. It stays parked, opt-in, and may live in a separate repo.
 - Market maker and liquidity bots to stabilise thin order books.
 - Player-authored scenario packs using the existing plugin system.
 - A training-health dashboard that plots reward, survival and diversity across releases.
