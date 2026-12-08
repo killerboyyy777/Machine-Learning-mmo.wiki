@@ -49,7 +49,7 @@ load and a heal load with the same bonus produce different observations.
 
 ## Adding NPCs / expanding the world
 
-Everything lives in `world.json`:
+Everything lives in `src/world.json` (moved under `src/` at `repo@b9e3def`, 2026-11-28):
 
 - Rooms need `name`, `description`, and `exits` (direction -> room id).
 - NPCs need `room`, `hp`/`max_hp`, `attack`, `hostile`, `behavior`
@@ -306,6 +306,12 @@ data, so the world RNG stream does not change. The version 1 journal in
 before either state file is written; reconciliation applies each side at most
 once. See [[Protocol]] for the wire shapes and [v0.48.0 plan](v0.48.0-plan)
 for the release evidence.
+
+The Agents dashboard tab renders lifetime lineage from
+`/api/state.companion_lineage` at `repo@e13a29c`
+([#317](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/317),
+v0.49.0): breeds, deepest chain, parents seen, depth distribution and
+prolific parents. These are durable journal aggregates, not per-pet stats.
 
 ### Species passives
 

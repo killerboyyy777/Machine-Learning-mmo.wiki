@@ -41,6 +41,11 @@ tab renders each tick, so hidden tabs cost no DOM churn.
   seed, checkpoints, presets). It shows pid, elapsed time and exit code, and
   Stop signals exactly the started process. The tab also shows the live roster
   with the companion column described below.
+- Since `repo@e13a29c` ([#317](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/317),
+  v0.49.0) the Agents tab renders companion breeding lineage from
+  `/api/state.companion_lineage`: offspring recorded, deepest breed chain,
+  parents seen, a breed-depth distribution and up to ten prolific parents.
+  The counts are lifetime journal aggregates, not per-pet stats.
 - Plugins shows the drop-in inventory from `GET /api/plugins`: each admitted
   plugin, its source (built-in or drop-in), its `config_schema` rendered as a
   form, and every refused file with its reason. Start/stop a plugin agent run
@@ -91,6 +96,10 @@ allowlist: no room id, exits, items, gold or inventories. Bad ids are 400,
 unknown matches 404, and a race is 503.
 
 The TUI renders the same Arena view in the same sixth-tab position.
+
+At `repo@4f94045` (v0.49.1) the tab does not render the tournament and
+season records in `src/ml/modes/tournament.py` (`repo@3fd2f15`, v0.49.0).
+The ladder remains the only visible standing.
 
 ## World map v2
 

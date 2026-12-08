@@ -1,7 +1,7 @@
 # Wiki index
 
-> Lint state: checked 2026-12-07 against `repo@d38b8fe`; release facts are
-> v0.48.0 (`repo@0fee93a`) unless a page names a later commit.
+> Lint state: checked 2026-12-08 against `repo@4f94045` (v0.49.1, tagged
+> 2026-12-08); release facts are v0.49.1 unless a page names a later commit.
 
 Every content page, in reading order. The wiki landing page is [[Home]];
 this page is the complete list.
@@ -34,5 +34,7 @@ this page is the complete list.
 
 ## Releases and planning
 
-- [[Roadmap-to-1.0]] - the feature plan from v0.49.0 to v1.0.0, plus the balance policy.
-- [v0.48.0 plan](v0.48.0-plan) - the breeding release, its hardening, gate evidence and open issues.
+- [[Roadmap-to-1.0]] - the feature plan from v0.50.0 to v1.0.0, plus the balance policy.
+- [[v0.49.1-plan]] - the v0.49.1 patch: tournament loader, arena observation and version bump.
+- [[v0.49.0-plan]] - the v0.49.0 release: mode selector and tournament record, named-knob config, lineage widgets, PBT and scale evidence.
+- [v0.48.0 plan](v0.48.0-plan) - the v0.48.0 breeding release record, kept as history and superseded on 2026-12-08.

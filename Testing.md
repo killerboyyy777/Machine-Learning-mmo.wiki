@@ -1,8 +1,8 @@
 # Testing
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); counts and CI jobs re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
-Suites live in `tests/`: 124 `test_*.py` scripts plus
+Suites live in `tests/`: 128 `test_*.py` scripts plus
 `dash_browser_smoke.py`, `distributed_smoke.py`, `npc_tick_fixture.py`,
 `dash2_smoke.cjs` and `dashboard_regressions.cjs`. They are stdlib +
 `websockets`; only the persistence, RND, runner and eval suites import torch.
@@ -14,14 +14,14 @@ Source of truth for what CI actually runs:
 invokes it; the distinction is called out explicitly below.
 
 Two units are counted here. A unique test file is one `tests/test_*.py` path in
-the tree, of which there are 124. A CI invocation is one workflow line that runs
+the tree, of which there are 128. A CI invocation is one workflow line that runs
 `python tests/test_*.py`, counted once per job definition and not once per matrix
-Python version, of which there are 125. `test_distributed.py` is invoked in both
-`offline` and `persistence`, so the 125 invocations name 124 unique files.
+Python version, of which there are 129. `test_distributed.py` is invoked in both
+`offline` and `persistence`, so the 129 invocations name 128 unique files.
 
 ## Offline (no server)
 
-These suites need no running server. CI's `offline` job invokes 116 named
+These suites need no running server. CI's `offline` job invokes 119 named
 scripts (`python tests/test_<name>.py`, Python 3.12 and 3.14, no torch install,
 no live server):
 
@@ -29,17 +29,28 @@ no live server):
 |------|--------|
 | Server + snapshot | `test_server_unit` (XP, dungeon gen/seal, market tax, GM, companion sheets), `test_snapshot_contract`, `test_snapshot_additions`, `test_territory_substrate` (region and density labels) |
 | Quests + env | `test_quest_grind` (variety + grind decay), `test_env_parsing` (commission lines, pack-mask fidelity), `test_env_reset`, `test_env_attack_mask`, `test_dungeon_descent`, `test_dungeon_generator`, `test_ground_bounds` |
-| Conductor | `test_conductor`, `test_conductor_run`, `test_pbt`, `test_curriculum`, `test_mode_seam`, `test_modes`, `test_generalist`, `test_league`, `test_torch_batch_loop`, `test_soak_args`, `test_distributed`, `test_agent_compare` |
+| Conductor | `test_conductor`, `test_conductor_run`, `test_pbt`, `test_curriculum`, `test_mode_seam`, `test_modes`, `test_mode_selector`, `test_generalist`, `test_league`, `test_torch_batch_loop`, `test_soak_args`, `test_distributed`, `test_agent_compare` |
 | Rewards + policies | `test_reward_modes`, `test_scripted_bots`, `test_scripted_danger`, `test_training_loops`, `test_training_health`, `test_gm_unit`, `test_diversity`, `test_open_mode`, `test_policy_exit`, `test_policy_budget` |
 | Plugins + economy | `test_plugins`, `test_freight`, `test_guilds`, `test_guild_membership`, `test_guild_ranks`, `test_guild_vault`, `test_guild_audit`, `test_guild_transfers`, `test_guild_bot_role`, `test_guild_probe`, `test_companion_assist_cap`, `test_market_equilibrium`, `test_plugin_inventory`, `test_craft_economy`, `test_tannery_fighter_material`, `test_bank_purse`, `test_bank_live`, `test_market_credit_restore`, `test_market_commission_loader_defects`, `test_companion_loader_defects`, `test_freight_loader_defects`, `test_guild_loader_defects`, `test_freight_identity` |
 | Intel + NPC AI | `test_intel_store`, `test_intel_log`, `test_intel_query`, `test_npc_archetypes`, `test_npc_tick_parity`, `test_npc_ai_state`, `test_npc_ai_telemetry`, `test_npc_ambient` (flavor-only barks), `test_npc_leash` |
 | Companion breeding | `test_trait_caps` (trait and cap helpers), `test_pet_breeding` (breeding math and gating) |
 | Claims | `test_claim_trust` (claim store and trust model, no server), `test_claim_regret` (receiver-regret oracle harness) |
-| Arena | `test_arena_match`, `test_arena_probe`, `test_arena_ratings`, `test_arena_spectator`, `test_arena_spectator_edges` |
+| Arena | `test_arena_match`, `test_arena_probe`, `test_arena_ratings`, `test_arena_spectator`, `test_arena_spectator_edges`, `test_arena_tournament` |
 | Dashboard + TUI | `test_dashboard`, `test_tui`, `test_dashboard_exposure` |
 | Harness + security | `test_harness` (fake game server + real stdio subprocess), `test_mcp_client`, `test_security`, `test_exploit_regressions`, `test_flee`, `test_repro`, `test_transcript`, `test_replay` |
 | Persistence + ops | `test_scores_backup`, `test_farm_resume`, `test_botfarm_checkpoint_defects` (checkpoint save and load), `test_balance_harness`, `test_escrow_persistence`, `test_balance_profile_scope`, `test_scores_version`, `test_score_loader_defects` |
-| Ops + config | `test_checkpoint_reload`, `test_ci_config`, `test_compose_packaging`, `test_json_encoding`, `test_metrics_route`, `test_source_policy`, `test_structured_log`, `test_telemetry`, `test_torch_plugin_slots`, `test_wheel_assets`, `test_audit_fixes`, `test_registry_corrupt`, `test_registry_backend`, `test_ml_config_load`, `test_smoke_bundle`, `test_ml_cli_guards`, `test_versioning`, `test_data_dir`, `test_src_layout`, `test_config_bounds`, `test_loader_robustness`, `test_loader_new_state_defects`, `test_writer_failure` |
+| Ops + config | `test_checkpoint_reload`, `test_ci_config`, `test_compose_packaging`, `test_json_encoding`, `test_metrics_route`, `test_source_policy`, `test_structured_log`, `test_telemetry`, `test_torch_plugin_slots`, `test_wheel_assets`, `test_audit_fixes`, `test_registry_corrupt`, `test_registry_backend`, `test_ml_config_load`, `test_smoke_bundle`, `test_ml_cli_guards`, `test_versioning`, `test_data_dir`, `test_src_layout`, `test_config_bounds`, `test_config_standard`, `test_loader_robustness`, `test_loader_new_state_defects`, `test_writer_failure` |
+
+The separate `redis-client` job runs `test_registry_redis_client` (no server,
+needs `requirements-redis.txt`), so it is not part of the 119 offline
+invocations.
+
+Updated 2026-12-08: v0.49.0 added `test_mode_selector.py` and
+`test_arena_tournament.py` (`repo@3fd2f15`), `test_config_standard.py`
+(`repo@3c117f0`) and `test_registry_redis_client.py` with its own
+`redis-client` job (`repo@9b50883`). Totals are 128 unique files and 129
+invocations: 119 offline, 2 live, 7 persistence and 1 redis-client.
+`test_distributed.py` still runs in two jobs.
 
 Updated 2026-12-05: v0.48.0 added `test_pet_breeding.py` (`repo@2467acd`,
 [#1282](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1282)) and `test_trait_caps.py` (`repo@61ff3f8`, [#1279](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1279)), so the totals are 124
@@ -53,10 +64,10 @@ totals (53, 63, 73 and 109 offline) were low.
 
 ### No suite is manual
 
-`test_policy_budget.py` runs in the `offline` job. All 124 `test_*.py`
-files are invoked: 116 by `offline`, 2 by `live` (`test_live`, `test_env`) and
-7 by `persistence` (listed below). The counts add to 125 because
-`test_distributed.py` runs in both `offline` and `persistence`.
+`test_policy_budget.py` runs in the `offline` job. All 128 `test_*.py`
+files are invoked: 119 by `offline`, 2 by `live` (`test_live`, `test_env`),
+7 by `persistence` (listed below) and 1 by `redis-client`. The counts add to
+129 because `test_distributed.py` runs in both `offline` and `persistence`.
 
 `npc_tick_fixture.py` is a helper used by other suites, not a standalone suite,
 so it is not counted here.
@@ -130,12 +141,16 @@ how to read a report.
 There are ten workflow files:
 
 - `tests.yml` (on push to master/`review/**`/`agent/**`/`fix/**`/`test/**` and
-  PRs to master): `offline` (116 named suites, no server, no torch install),
+  PRs to master): `offline` (119 named suites, no server, no torch install),
   `live` (fresh server seed 700, `test_live`, `test_env`, short soak smoke),
   `persistence` (CPU torch, seven torch suites and a torchrun smoke), `audit`
   (`pip-audit` on `requirements.txt`), `lint` (`ruff check .` and
-  `black --check .`, pinned `black==24.8.0` / `ruff==0.6.9`), and `node-harness`
-  (Node 22, Playwright Firefox, dashboard smoke).
+  `black --check .`, pinned `black==24.8.0` / `ruff==0.6.9`), `node-harness`
+  (Node 22, Playwright Firefox, dashboard smoke), and `redis-client` (Python
+  3.12, `requirements-redis.txt`, `test_registry_redis_client`).
+- Since `repo@8c28704` (PR [#1306](https://github.com/killerboyyy777/Machine-Learning-mmo/pull/1306),
+  v0.49.0), every workflow action is pinned to a commit SHA rather than a
+  mutable tag.
 - Lint gate ("no-new-violations black + ruff", vs the merge-base with
   master): black must not go clean-to-dirty, ruff must not gain violations,
   new files must be clean; mypy stays advisory. Legacy files are exempt. Only

@@ -6,6 +6,13 @@ Delete a key (or the whole file) to fall back to the built-in default.
 Both files are optional; per-key type coercion warns and keeps the
 default on failure.
 
+At `repo@3c117f0` ([#315](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/315),
+v0.49.0) every operator-editable value is one named knob in `KNOBS` in
+`src/config_schema.py`. Both config loaders, the file writer and the
+dashboard editor read the same record, so a knob's name, section, bounds
+and help cannot drift. Server defaults still come from module globals; ML
+defaults stay pinned because the server does not import the ML env.
+
 ## `src/server_config.json` (game server)
 
 Sections and keys (see file for current values):
@@ -31,11 +38,31 @@ only time, with market/invite/terminal-commission TTLs in minutes and
 caps at prod values, so expiry and prune paths fire inside a run. Never
 point a prod or training server at the overlay.
 
+### Modes
+
+`python src/server.py --mode arena` selects a ruleset for every session.
+`--mode-config <path>` supplies a JSON object of `{mode: {knob: value}}`
+overrides, and `TEXTMMO_MODE` supplies the same name when no flag is given.
+The default is `base`, a passthrough that leaves the open world unchanged.
+Built-in modes at `repo@3fd2f15` (v0.49.0) are `base` and `arena`; `arena`
+stages bouts in `guild_hall` with ledger-only scoring and is not the
+instanced arena. An unknown mode name or unknown knob exits 2 at startup.
+
 ## `src/ml/ml_config.json` (agent reward shaping)
 
 - `reward_shaping`: `SOCIAL_PER_ALLY`, `FORMATION_BONUS`,
   `FORMATION_COOLDOWN_STEPS`, `XP_LEVEL_BONUS`, `ECON_INV_LAMBDA`.
 - `curriculum`: `CURRICULUM_THRESHOLDS` (score cutoffs for stages 1-3).
+
+## Registry backend
+
+`src/ml/conductor/registry_backend.py` reads `TEXTMMO_REGISTRY_BACKEND` and
+`TEXTMMO_REDIS_URL`. Unset keeps the file-backed registry.
+`TEXTMMO_REGISTRY_BACKEND=redis` loads the shared backend from
+`requirements-redis.txt` (`redis==5.2.1`); the opt-in client runs in the
+`redis-client` CI job since `repo@9b50883`
+(PR [#1307](https://github.com/killerboyyy777/Machine-Learning-mmo/pull/1307),
+v0.49.0).
 
 ## Scores backups
 
@@ -45,6 +72,10 @@ prefers the primary file and falls back with a warning when it is missing or
 corrupt. One torn write can never lose the world. Corrected 2026-12-05:
 `repo@0fee93a` ([#1294](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1294)) documented three generations; the constant has been 3
 since `repo@4beefae` (2026-11-28). Earlier text stopped at `.2`.
+
+`companions.json` keeps a `.1` rotation like the other state files since
+`repo@fc2d639` ([#1227](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1227),
+v0.49.0).
 
 ## Environment variables
 
@@ -62,6 +93,7 @@ since `repo@4beefae` (2026-11-28). Earlier text stopped at `.2`.
 | `TEXTMMO_HTTP_HOST` | Dashboard bind (default `127.0.0.1`; `0.0.0.0` exposes it on the LAN) |
 | `TEXTMMO_CLAIMS` | `1` enables the unverified claim channel (truthy spellings as above) |
 | `TEXTMMO_METRICS` | `1` serves `/metrics`; pair a wildcard dashboard bind with a trusted network only |
+| `TEXTMMO_MODE` | Ruleset name for every session when `--mode` is absent (`base` by default) |
 | `TEXTMMO_ALLOW_LEGACY_TOKEN_CLAIM` | `1` restores the old tokenless claim path for accounts that predate token binding ([#647](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/647)) |
 
 Soak-only flags: `TEXTMMO_TELEMETRY`, `TEXTMMO_STRUCTURED_LOG` and

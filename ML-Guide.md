@@ -1,6 +1,6 @@
 # ML guide
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08. v0.49 changes name their commit.
 
 All ML components live in `src/ml/` (env, linear agents, bot farm, scripted
 baselines, conductor) and `src/torch_agents/` (DQN agent, eval harness).
@@ -12,8 +12,9 @@ Run everything from the repo root.
 ML client is just another connection speaking the same JSON as any bot. It
 turns the protocol into fixed-size numeric observations and a small
  discrete action space (228 observation dims and 69 actions at
- `repo@0fee93a`, v0.48.0). The earlier 220/67 figures are superseded; see
- the note under the dimension check.
+ `repo@0fee93a`, v0.48.0; unchanged at `repo@4f94045`, v0.49.1). The
+ earlier 220/67 figures are superseded; see the note under the dimension
+ check.
  The last observation dim is `adaptive_score`, a descent-readiness hint
  (own level/gear/heals + dungeon floor vs personal death history), observation
   only. Nothing gates on it.
@@ -260,6 +261,12 @@ rounds copy the winner's checkpoint onto losers, adopt its hyperparameters
 with perturbation, and reset the loser to re-prove. Gated on minimum
 episodes and minimum fitness delta so noise doesn't churn the population.
 
+At `repo@2c5fbce` ([#1226](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1226),
+v0.49.0) the shipped soak CLI takes `--pbt`, off by default. It enrolls
+spawned and resumed agents, reports one fitness per episode, and emits
+exploit and reload events; it needs per-agent checkpoints and an episode
+reward vector.
+
 ## Conductor orchestrator (`src/ml/conductor/`)
 
 Large-scale agent management: `Registry` (linear/torch pool with
@@ -310,6 +317,14 @@ shares the soak's slot and conductor plumbing but writes
 solo/group-dungeon data but have no threshold, so a missing metric there
 is not a gate failure. See [Balance](Balance) for profiles, thresholds and
 how to read a report.
+
+`python src/ml/balance.py scale-evidence` (`repo@87b350c`,
+[#1238](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1238),
+v0.49.0) compares same-seed single-rank and multi-rank measurements and
+writes a `ml_distributed_scale_evidence/v1` report. Fingerprints must match
+exactly; episodes, score and survival allow 5 percent; throughput is review
+evidence, never a gate check. Both observed per-agent step counts are
+required (`repo@32c236b`).
 
 Action-level transcripts (`src/ml/transcript.py`, opt-in via
 `--transcript-dir <dir>`) append one JSON line per env step (observation,
@@ -376,17 +391,22 @@ usage: soak.py [-h] [--agents AGENTS] [--duration DURATION] [--url URL]
                [--gm-url GM_URL] [--server-log SERVER_LOG]
                [--base-dir BASE_DIR] [--min-agents MIN_AGENTS]
                [--reward-mode {score,xp,econ}] [--max-steps MAX_STEPS]
-               [--step-timeout STEP_TIMEOUT] [--arrivals ARRIVALS]
-               [--lifetime LIFETIME] [--wave-size WAVE_SIZE]
-               [--wave-delay WAVE_DELAY] [--checkpoint CHECKPOINT]
-               [--slot SPEC] [--plugin-dir PLUGIN_DIR]
-               [--policy-timeout POLICY_TIMEOUT]
+               [--step-timeout STEP_TIMEOUT] [--policy-timeout POLICY_TIMEOUT]
+               [--arrivals ARRIVALS] [--lifetime LIFETIME]
+               [--wave-size WAVE_SIZE] [--wave-delay WAVE_DELAY]
+               [--checkpoint CHECKPOINT] [--slot SPEC] [--plugin-dir PLUGIN_DIR]
                [--status-every STATUS_EVERY] [--status-file STATUS_FILE]
+               [--reset {none,lineage,cell,all}] [--resume | --no-resume]
                [--seed SEED] [--runs-dir RUNS_DIR]
                [--transcript-dir TRANSCRIPT_DIR]
-               [--reset {none,lineage,cell,all}] [--resume | --no-resume]
-               [--no-run-record]
+               [--telemetry-dir TELEMETRY_DIR] [--reload-dir RELOAD_DIR]
+               [--structured-log-dir STRUCTURED_LOG_DIR] [--no-run-record]
+               [--pbt]
 ```
+
+Corrected 2026-12-08: this block omitted `--telemetry-dir`, `--reload-dir`
+and `--structured-log-dir` (present at `repo@0fee93a`) and `--pbt`
+(`repo@2c5fbce`).
 
 - `--agents` (50) sets the population size.
 - `--duration` (3600.0) sets the run length in seconds.
@@ -432,6 +452,14 @@ usage: soak.py [-h] [--agents AGENTS] [--duration DURATION] [--url URL]
 - `--runs-dir` sets the directory for run records (`runs/` by default).
 - `--transcript-dir` sets an opt-in directory for per-agent action-level
   transcripts (off by default; see above).
+- `--telemetry-dir` sets the telemetry output directory (off by default;
+  `TEXTMMO_TELEMETRY` enables it; [#73](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/73)).
+- `--reload-dir` watches a directory for checkpoint changes (off by default;
+  `TEXTMMO_RELOAD` enables it; [#75](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/75)).
+- `--structured-log-dir` writes `structured.jsonl` (off by default;
+  `TEXTMMO_STRUCTURED_LOG` enables it; [#316](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/316)).
+- `--pbt` enrolls agents in population-based training (off by default;
+  `repo@2c5fbce`, [#1226](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1226)).
 - `--no-run-record` disables writing the `runs/<id>/` record.
 
 ## Training runs

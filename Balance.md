@@ -1,6 +1,6 @@
 # Balance gate
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); scale evidence re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 The release gate (`src/ml/balance.py`, originally [#537](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/537), first exercised in
 the v0.17 release) runs a mixed-agent profile against a live server and scores
@@ -20,6 +20,19 @@ Updated 2026-12-05: the v0.48.0 four-hour, three-seed gate returned PASS at
 seed held civilian deaths at 1.240/h and wild deaths at 6.776/h, both above the
 0.25/h worst-seed floor. The v0.17 figures below remain the first recorded
 contract.
+
+Added 2026-12-08: `balance.py scale-evidence` (`repo@87b350c`,
+[#1238](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1238),
+v0.49.0) compares same-seed single-rank and multi-rank measurements and
+writes a `ml_distributed_scale_evidence/v1` report. Fingerprints must match
+exactly; episodes, score and survival allow 5 percent; throughput is review
+evidence only. `repo@32c236b` requires both observed per-agent step counts.
+The command never changes a gate verdict, and no default threshold moved
+through v0.49.1.
+
+No four-hour multi-seed report or measurements file was committed for
+v0.49.0. At `repo@d38b8fe`, `balance/` held only `baseline-08f7453.json`;
+the v0.48.0 PASS above remains the latest recorded gate verdict.
 
 ## Profiles
 

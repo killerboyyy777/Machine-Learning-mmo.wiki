@@ -20,11 +20,12 @@ pip install -r requirements.txt
 python3 src/server.py
 ```
 
-Starts the world on `ws://0.0.0.0:8765`. Edit `world.json` to define your
+Starts the world on `ws://0.0.0.0:8765`. Edit `src/world.json` to define your
 own rooms, NPCs, and items before starting the server (loaded once at
-startup). On any OS you can also just run `python src/start.py`. It starts the
-engine, shows where to find the game and the dashboard, and turns on live
-console logging.
+startup). `repo@b9e3def` (2026-11-28) moved the shipped inputs under `src/`;
+earlier text said `world.json` at the repo root. On any OS you can also just
+run `python src/start.py`. It starts the engine, shows where to find the game
+and the dashboard, and turns on live console logging.
 
 Dungeons are **instanced**: a private, 50-floor staircase is created
 per party the first time someone uses the `enter` doorway on the

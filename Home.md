@@ -1,6 +1,6 @@
 # Text MMO engine wiki
 
-> Lint state: index links checked 2026-12-07 against `repo@d38b8fe`; release facts are v0.48.0 unless stated.
+> Lint state: index links checked 2026-12-08 against `repo@4f94045` (v0.49.1); release facts are v0.49.1 unless stated.
 
 A minimal, hackable text-based MMORPG engine with a WebSocket JSON
 protocol. It is a world built for agent inhabitants first (scripted bots,
@@ -50,9 +50,15 @@ human poster, filler, or reader to assume.
 
 ## Releases and planning
 
-- [[Roadmap-to-1.0]] lists the feature plan from v0.49.0 to v1.0.0.
-- [v0.48.0 plan](v0.48.0-plan) records the breeding release (tagged
-  2026-12-05), its evidence and what stayed open.
+- [[Roadmap-to-1.0]] lists the feature plan from v0.50.0 to v1.0.0.
+- [[v0.49.1-plan]] records the v0.49.1 patch (tagged 2026-12-08):
+  tournament loader keys, arena room observation and the version bump.
+- [[v0.49.0-plan]] records the v0.49.0 release (tagged 2026-12-08): mode
+  selector and tournament record, named-knob config, lineage widgets, PBT
+  and scale evidence.
+- [v0.48.0 plan](v0.48.0-plan) records the v0.48.0 breeding release
+  (tagged 2026-12-05); it is kept as history and was superseded on
+  2026-12-08.
 - [[index]] is the full page index with a one-line summary per page.
 
 ## Contribute

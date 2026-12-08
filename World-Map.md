@@ -2,7 +2,8 @@
 
 > Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
 
-Generated from `world.json`; purposes hand-checked against NPCs,
+Generated from `src/world.json` at `repo@0fee93a`; the file moved under
+`src/` at `repo@b9e3def` (2026-11-28). Purposes hand-checked against NPCs,
 shops, loot, and gather nodes. Move with `east`/`west`/`north`/`south`
 (or `move {dir}`); `up`/`down`/`enter` appear where listed.
 

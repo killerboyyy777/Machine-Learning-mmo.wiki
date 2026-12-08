@@ -218,6 +218,10 @@ A spectator is read-only: while `arena_spectating` is set, every command except
 `watch`, `unwatch` and `leave` are allowed. See [[Arena]] for the match rules,
 the rating ladder and what an audience may see.
 
+At `repo@4f94045` (v0.49.1) the tournament and season record layer is not a
+wire command. `arena` still takes only the actions above; the record layer
+lives in `src/ml/modes/tournament.py` (`repo@3fd2f15`, v0.49.0).
+
 ## Server messages
 
 Server -> client messages have a `type` field:
@@ -248,6 +252,11 @@ Server -> client messages have a `type` field:
   the transfer counters `transfers_pending`, `transfers_completed`,
   `transfers_expired`, `gold_transferred`, plus `permissions_customised` for
   the number of guilds running a non-default permission table.
+- `companion_lineage` appears on `/api/state` (not the WebSocket stream):
+  `breeds`, `parents`, `max_depth`, `depth` rows (`depth`, `offspring`) and
+  up to ten `prolific` rows (`parent`, `offspring`). Added at `repo@e13a29c`
+  ([#317](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/317),
+  v0.49.0); journal compaction keeps the lifetime counts (`repo@dff7610`).
 - `arena` is the reply to `arena status`: `in_match`, `queues` (`{"1v1": n,
   "2v2": n}`), `queued` (`"1v1"`, `"2v2"` or null), `rating`, `matches`,
   `provisional`, `rank` (null while unrated) and `watching`; while in a match it
