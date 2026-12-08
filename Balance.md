@@ -171,7 +171,8 @@ no scenario was hard-skipped as unlanded; a probe that cannot run fails its
 required coverage instead of passing on absence of evidence.
 
 Updated 2026-12-07: `determinism` is in the `gate` scenario list but not in
-its required coverage. At `repo@d38b8fe` the gate runs `--repeats 1` and skips
+its required coverage. At `repo@d38b8fe` the gate leaves `--repeats` at its
+default of 1 and skips
 `determinism.same_seed` on all three seeds because two runs of one seed diverge
 (roadmap [#1238](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1238)).
 
@@ -234,7 +235,8 @@ deaths per agent-hour, 0.273 deaths per kill, and a companion damage
 share of 33.7%. Gear was absorbing the entire damage roll of starter mobs
 (2-3 attack against 3-4 defense), so an equipped level-1 agent took exactly
 zero damage and the floors were unreachable without an agent bug. A landed
-hostile hit now costs at least 1 HP. If a future gate shows low deaths, check
+hostile hit has cost at least 1 HP since the v0.12.0 gate. If a future gate
+shows low deaths, check
 that rule before touching respawn rates. Respawn only moves deaths between the
 two zones; it does not create them.
 

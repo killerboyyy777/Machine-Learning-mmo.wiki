@@ -1,6 +1,6 @@
 # Companion DroneLang
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 **DroneLang** is a flat IF/ELSE script grammar driving companion behaviour
 ([#534](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/534)). Scripts are stored per-companion and evaluated on each tick
@@ -43,7 +43,7 @@ Exceeding any limit causes the tick to abort with an error.
 | `always` | Always true, so it always fires the attached action. |
 | `companion_hp_below` | Companion's HP is below a threshold. |
 | `owner_hp_below` | Owner's HP is below a threshold. |
-| `owner_in_combat` | Owner is currently in combat. |
+| `owner_in_combat` | Owner is in combat. |
 | `owner_has_item` | Owner carries a specific item. |
 | `sees_hostile` | Companion sees a hostile NPC in room. |
 | `has_target` | Companion has a target (NPC or player). |

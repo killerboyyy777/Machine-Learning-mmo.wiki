@@ -1,6 +1,6 @@
 # Configuration
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 Delete a key (or the whole file) to fall back to the built-in default.
 Both files are optional; per-key type coercion warns and keeps the
@@ -64,7 +64,7 @@ instanced arena. An unknown mode name or unknown knob exits 2 at startup.
 (PR [#1307](https://github.com/killerboyyy777/Machine-Learning-mmo/pull/1307),
 v0.49.0).
 
-## Scores backups
+## Save-file backups
 
 Every save rotates `scores.json` -> `scores.json.1` -> `scores.json.2` ->
 `scores.json.3` (`SCORES_BACKUP_GENERATIONS = 3` at `repo@0fee93a`). Load

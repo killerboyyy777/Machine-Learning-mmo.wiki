@@ -1,6 +1,6 @@
 # World map (all 43 rooms)
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 Generated from `src/world.json` at `repo@0fee93a`; the file moved under
 `src/` at `repo@b9e3def` (2026-11-28). Purposes hand-checked against NPCs,

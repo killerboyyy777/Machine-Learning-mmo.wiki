@@ -1,6 +1,6 @@
 # Arena
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 The arena is a second game mode. Instead of the shared open world, two sides
 fight in an instanced pit until one of them takes two rounds. It runs on the

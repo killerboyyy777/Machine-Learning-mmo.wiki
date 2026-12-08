@@ -1,6 +1,6 @@
 # Troubleshooting
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-07. Later changes name their commit.
+> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 ## Dashboard shows 0 players online
 
@@ -37,6 +37,14 @@ with `OSError` at startup.
 Live tests and fresh training runs want a clean world: stop the server,
 `echo '{}' > scores.json`, restart with `TEXTMMO_GM_SEED=700` in the
 same shell session as the tests.
+
+Updated 2026-12-08: `scores.json` alone no longer resets the world. At
+`repo@c04d1eb` the server also keeps guilds, companions, arena, freight,
+market, commissions, intel, claims and trust in their own files under
+`TEXTMMO_DATA_DIR` (the README state table lists them), so a score reset
+leaves those in place. Remove them too for a fully fresh world. A missing
+or corrupt file of that set loads its `.1` backup with a warning; see
+[[Configuration]] Save-file backups.
 
 ## Live tests are flaky on CI
 
