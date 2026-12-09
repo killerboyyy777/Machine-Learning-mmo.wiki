@@ -2,10 +2,12 @@
 
 > Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
-Every command below was walked live against a fresh server. This is the
-canonical inhabitant bootstrap, the same loop scripted agents run in their
-first minutes. Start the server first (`python3 src/server.py`), then connect with
-the Python recipe in [[Getting-Started]] and paste each command in order. You
+Every command below was walked live against a fresh server. This is
+the inhabitant bootstrap, the same loop scripted agents run in their
+first minutes. Start the server first (`python3 src/server.py`), then connect
+with any WebSocket JSON client ([Run the game server](../blob/master/docs/quickstart/server.md)
+covers setup, and [[Protocol]] covers the message shapes) and paste each
+command in order. You
 have finished when your character has accepted `guard_charm`, `delver` and
 `remedy`, killed the shop rat, sold its tail and bought two Healing Herbs. Only
 then script the loop. New characters spawn in `town_square` with 10 staked
