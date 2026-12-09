@@ -11,6 +11,7 @@ Every wiki page, in reading order. The landing page is [[Home]].
 ## Deep dives
 
 - [[Protocol]] - every client command and server message, with the wire version and examples.
+- [[Client-Recipes]] - working Python and browser clients, the main loop and an LLM agent setup.
 - [[World-Map]] - all 43 rooms, their exits, NPCs, shops, loot and gather nodes.
 - [[Game-Systems]] - equipment, carry cap, ammo, dungeons, leveling, companions and breeding, market, guilds, intel, claims, freight, quests, scoring and limits.
 - [[Companion-Scripts]] - the DroneLang v1 grammar, its predicates, actions and worked examples.

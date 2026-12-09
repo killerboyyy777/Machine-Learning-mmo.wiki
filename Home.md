@@ -9,6 +9,7 @@ The wiki keeps the deep dives that do not fit the repository docs. The [README](
 - [API reference](../blob/master/docs/reference/README.md) has one entry per public export, written from the source.
 - [Documentation index](../blob/master/docs/README.md) maps every page in the repository docs.
 - [[Protocol]] is the exhaustive wire reference: every client command, every server message and the versioning rule.
+- [[Client-Recipes]] has working client snippets in Python and the browser, plus an LLM agent loop.
 - [[Getting-Started]] points at install, run and first connection.
 - [[First-Session]] walks the first ten minutes in the world.
 
