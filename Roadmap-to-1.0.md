@@ -22,7 +22,7 @@ Treat world and gameplay balance as a release gate, not a follow-up task. Every 
 - Before v1.0.0, run a final multi-seed, multi-hour world and gameplay campaign and record the resulting numbers as the v1.0 baseline. Once that campaign starts, no feature lands. Any tuning restarts it.
 
 The detailed mechanics live in [[Balance]] and [[Game-Systems]]. The
-[balance measurement section](../blob/master/README.md#balance-measurement)
+[balance measurement section](Engine-Overview#balance-measurement)
 explains how to run and read a gate.
 
 ## Release sequence

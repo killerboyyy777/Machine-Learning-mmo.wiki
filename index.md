@@ -1,15 +1,48 @@
 # Wiki index
 
-> Lint state: checked 2026-12-09 against `repo@ee5f78f` (master, version and newest tag v0.49.2).
-
 Every wiki page, in reading order. The landing page is [[Home]].
 
 ## Start
 
-- [[Home]] - the reading path and the wiki's place beside the repository docs.
+- [[Home]] - the reading path and the wiki's place beside the repository.
+- [[Docs-Index]] - the four kinds of documentation and where each one lives.
+- [[Glossary]] - the sense of each term, linked to the section that explains it.
+
+## Quick starts
+
+- [[Quickstart-Server]] - install and run, dashboard, first client.
+- [[Quickstart-Training]] - one linear agent, a four-bot farm and the torch farm.
+- [[Quickstart-Conductor]] - a short soak, its report, PBT and slots.
+- [[Quickstart-Dashboard]] - the 14 tabs, the state API and one TUI frame.
+- [[Quickstart-Plugins]] - a custom agent plugin registered and run as a slot.
+
+## Guides
+
+- [[Guide-Customize-The-World]] - edit rooms, NPCs, items and recipes.
+- [[Guide-Configure-The-Server]] - change a setting and confirm it took effect.
+- [[Guide-Add-A-Mode]] - add a ruleset, select it and keep its state isolated.
+- [[Guide-Train-With-A-Reward-Formula]] - replace the score reward with an expression.
+- [[Guide-Replay-A-Run]] - record transcripts, replay one, keep the artifact.
+- [[Guide-Equal-Cost-Replay]] - compare agents on one trace at equal recorded cost.
+
+## Reference
+
+- [[Reference-Index]] - what counts as public and the page list.
+- [[Reference-Plugins]] - the agent plugin API in `ml.plugins`.
+- [[Reference-Modes]] - the engine/mode seam in `ml.modes`.
+- [[Reference-Conductor]] - the conductor package in `ml.conductor`.
+- [[Reference-TUI]] - the terminal dashboard in `tui`.
+- [[Reference-Harness]] - the MCP harness in `harness`.
+- [[Reference-Env]] - the Gym-style environment in `ml.ml_env`.
+- [[Reference-ML]] - the remaining ML helpers: agents, rewards, runs, replay, logs.
+- [[Reference-Torch]] - the PyTorch agent and distributed training.
+- [[Reference-Programs]] - the command-line entry points.
+- [[Reference-Public-API]] - the declared public surface as JSON.
 
 ## Deep dives
 
+- [[Engine-Overview]] - the long form of the README: engine, ML stack, economy topics and balance.
+- [[Operations]] - observability, configuration, Docker, the standalone bundle and release history.
 - [[Protocol]] - every client command and server message, with the wire version and examples.
 - [[Client-Recipes]] - working Python and browser clients, the main loop and an LLM agent setup.
 - [[World-Map]] - all 43 rooms, their exits, NPCs, shops, loot and gather nodes.
@@ -21,7 +54,7 @@ Every wiki page, in reading order. The landing page is [[Home]].
 
 ## Pointer pages
 
-These keep their old URLs and lead to the canonical in-repo docs.
+These keep their old URLs and lead to the canonical pages.
 
 - [[Getting-Started]] - install, run the server and connect a first client.
 - [[Configuration]] - environment variables, config files and save-file backups.

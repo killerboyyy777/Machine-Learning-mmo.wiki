@@ -5,7 +5,7 @@
 Every command below was walked live against a fresh server. This is
 the inhabitant bootstrap, the same loop scripted agents run in their
 first minutes. Start the server first (`python3 src/server.py`), then connect
-with any WebSocket JSON client ([Run the game server](../blob/master/docs/quickstart/server.md)
+with any WebSocket JSON client ([Run the game server](Quickstart-Server)
 covers setup, and [[Protocol]] covers the message shapes) and paste each
 command in order. You
 have finished when your character has accepted `guard_charm`, `delver` and

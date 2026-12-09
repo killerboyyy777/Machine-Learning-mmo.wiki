@@ -1,0 +1,109 @@
+# Operations
+
+Running, configuring and shipping the server, moved from the repository README.
+
+## Observability
+
+Three measurement surfaces exist, all off by default. A normal server or soak run writes none of them.
+
+- **`/metrics`.** The dashboard port serves Prometheus text with aggregate gauges only, such as players online, live connections, rooms, living NPCs, and market trades. No per-player data is exposed. Set `TEXTMMO_METRICS=1` or pass `--metrics` to `src/server.py` to enable the route. A Prometheus instance on another machine also needs the dashboard exposed with `TEXTMMO_HTTP_HOST=0.0.0.0` or `--http-host 0.0.0.0`. Both settings are needed for LAN scraping.
+- **Conductor telemetry.** `src/ml/conductor/soak.py` writes `telemetry.jsonl` and a summary `telemetry.json` in the run directory. Enable it with `TEXTMMO_TELEMETRY=1` or `--telemetry-dir DIR`. This is a conductor feature, not a server feature.
+- **Structured event log.** The conductor can append `structured.jsonl` records for episodes and run events. Enable it with `TEXTMMO_STRUCTURED_LOG=1` or `--structured-log-dir DIR`.
+
+Recorded agent steps can be replayed offline. `src/ml/replay.py` reads the JSONL written by the transcript writer, emits the steps in timeline order at their recorded wall clock, and writes an artifact with a fingerprint of the full trace. Use `--fast` to skip the waits. Playback is informational and never feeds a ranking signal. `src/ml/equal_cost.py` scores two or more agents on one recorded trajectory at equal recorded wall clock, with a fixed cost manifest and a bounded fixture; see [Compare agents at equal cost](Guide-Equal-Cost-Replay).
+
+```bash
+PYTHONPATH=src python3 -m ml.replay transcript.jsonl --fast --out replay-artifact.json
+```
+
+CI covers the other surfaces with `tests/test_metrics_route.py`, `tests/test_telemetry.py`, and `tests/test_structured_log.py`. Playback has its own suite in `tests/test_replay.py`.
+
+## Configuration
+
+Environment variables are read at startup. A boolean option is enabled by `1`, `true`, `yes`, or `on` (case-insensitive); unset or any other value leaves it off.
+
+| Variable | Default | Effect |
+| --- | --- | --- |
+| `TEXTMMO_GM_SEED` | `0` | World RNG seed and starting GM treasury. Set it for reproducible runs and the live tests. |
+| `TEXTMMO_DATA_DIR` | current directory | Directory for mutable state files and their backups (`scores.json`, `arena.json`, `guilds.json`, `freight.json`, `companions.json`, `breeding_journal.json`, `intel.json`, `claims.json`, `trust.json`, `market.json`, `commissions.json`). Bundled inputs (`world.json`, `server_config.json`, `ml/ml_config.json`) stay with the installed package. |
+| `TEXTMMO_CLAIMS` | off | Enable the unverified claim channel. Guild members can then send claims for a sunk fee of 5 percent of the stated worth, at least 1 gold. The [protocol](Engine-Overview#the-protocol) section explains the channel. Verified `intel` is unaffected. |
+| `TEXTMMO_GM_HOST` | `127.0.0.1` | Bind address for the GM stream on port 8767. That stream has no auth, so `0.0.0.0` opts into Docker-network reachability only; keep the port unpublished (see [SECURITY.md](https://github.com/killerboyyy777/Machine-Learning-mmo/blob/master/SECURITY.md)). |
+| `TEXTMMO_HTTP_HOST` | `127.0.0.1` | Bind address for the dashboard on port 8766. The dashboard has no auth, so `0.0.0.0` opts into LAN exposure. Passing `--http-host` to `src/server.py` does the same (see [SECURITY.md](https://github.com/killerboyyy777/Machine-Learning-mmo/blob/master/SECURITY.md)). |
+| `TEXTMMO_REQUIRE_TOKEN` | off | Security-sensitive: require a login token for every account. Unset leaves the server-wide gate off, but a name with existing progress still needs a token. |
+| `TEXTMMO_ALLOW_LEGACY_TOKEN_CLAIM` | off | Security-sensitive: let an account with no stored token hash claim a token at login. Off by default; only a server that never issued tokens should enable it. |
+| `TEXTMMO_MAX_CONNECTIONS` | `1000` | Cap on total connections. |
+| `TEXTMMO_MAX_ROOM_PLAYERS` | `12` | Cap on players per room. |
+| `TEXTMMO_OUTBOUND_QUEUE` | `64` | Cap on the outbound queue. |
+| `TEXTMMO_VERBOSE` | off | Print extra server logs and full tracebacks for handler errors. |
+| `TEXTMMO_LOG_FILE` | unset | Append server stdout and stderr to this file instead of the console. |
+| `TEXTMMO_METRICS` | off | Serve `/metrics` on the dashboard port. Passing `--metrics` to `src/server.py` does the same; see [Observability](#observability). |
+| `TEXTMMO_TELEMETRY` | off | Conductor/soak only: write `telemetry.jsonl` for a run. |
+| `TEXTMMO_STRUCTURED_LOG` | off | Conductor/soak only: write the `structured.jsonl` event log. |
+| `TEXTMMO_RELOAD` | off | Conductor/soak only: watch the reload directory for changed checkpoints. |
+
+`src/server_config.json` holds the game's tuning knobs, and `src/ml/ml_config.json` holds agent reward shaping. Overrides in `server_config.json` are limited to keys declared in `src/config_schema.py` and must fall inside that file's min/max bounds; out-of-range values are skipped with a warning and the code default stays in force. `AUTH_TOKEN_REQUIRED` remains a valid legacy boolean override outside the schema. `GROUND_ITEM_CAP` (default 200) and `GROUND_ITEM_TTL_SECONDS` (default 21600) bound the ground piles in persistent rooms: excess or expired drops become gold on that room's floor, so their value is not destroyed. `GROUND_GOLD_CAP` (default 100000) caps each floor pile; overflow is banked in the GM treasury. Freight poster and hauler names are stored and compared case-insensitively, and a future-version freight backup beside a healthy primary no longer blocks saves. A socket whose outbound writer fails is closed immediately, releasing its room and connection slots.
+
+## Docker
+
+The full stack needs no local Python install.
+
+```bash
+docker compose up                  # server + dashboard + 4 scripted bots
+# open http://localhost:8766/ (game on ws://localhost:8765)
+docker compose --profile soak up soak        # one-shot conductor soak
+docker compose --profile torch up --build    # torch farm (builds CPU torch)
+```
+
+`compose.yaml` builds one small image from `python:3.14-slim` and `requirements.txt`. Torch is only in the `torch` profile. The published dashboard needs `TEXTMMO_HTTP_HOST=0.0.0.0` inside the container; a standalone server binds 127.0.0.1 until you pass `--http-host` or set that variable.
+
+### Prebuilt images
+
+Images are published to GitHub Container Registry, so a server needs only Docker.
+
+```bash
+docker run --detach --publish 8765:8765 --publish 8766:8766 \
+  --env TEXTMMO_GM_SEED=700 \
+  --env TEXTMMO_HTTP_HOST=0.0.0.0 \
+  ghcr.io/killerboyyy777/machine-learning-mmo:edge
+# open http://localhost:8766/ (game on ws://localhost:8765)
+```
+
+The extra `TEXTMMO_HTTP_HOST` env var is what binds the dashboard to the container's wildcard address, so the published port answers. Leave it out when the dashboard does not need to leave the machine it runs on.
+
+The publishing workflow builds images for `linux/amd64` and `linux/arm64` and pushes these tags to GHCR:
+
+- `edge` follows pushes to `master`. It is a moving tag for the newest development build.
+- `edge-<short-sha>` names the specific master commit used for a build. Use it to pin an edge image instead of following the moving tag.
+- `X.Y.Z` and `X.Y` come from version tags such as `vX.Y.Z`.
+- `latest` moves only for stable `v*` release tags. Prerelease tags do not move it.
+
+Use `edge` for the current development image. Replace the tag with a version or commit tag to pin a build. Port 8767 stays unpublished, as above.
+
+## Standalone bundle
+
+Version tags attach one zip per platform to the [latest release](https://github.com/killerboyyy777/Machine-Learning-mmo/releases/latest). Each zip holds a single executable and needs no Python install. Download the zip, extract it anywhere, then run the executable:
+
+```bash
+./small-text-mmo          # Linux and macOS
+small-text-mmo.exe        # Windows
+```
+
+Open http://localhost:8766/ for the dashboard. Game clients connect to ws://localhost:8765. Stop the server with Ctrl+C.
+
+| Asset suffix | Supported platform |
+| --- | --- |
+| `linux-x86_64.zip` | Linux on x86_64 |
+| `windows-x86_64.zip` | Windows on x86_64 |
+| `macos-arm64.zip` | macOS on Apple silicon, built on `macos-latest` |
+
+Every zip has a `.sha256` file beside it in the release. On Linux and macOS, run `sha256sum -c small-text-mmo-<version>-<platform>.zip.sha256` from the download folder. On Windows, run `certutil -hashfile small-text-mmo-<version>-<platform>.zip SHA256` and compare the output with the hash in the `.sha256` file.
+
+The bundle contains the server, the dashboard files, `world.json`, `uplot.min.js`, and the config files. It excludes the torch farm and the training agents. Mutable state goes into a `data` folder beside the executable, so extracting a newer bundle over the same folder keeps progress. Set `TEXTMMO_DATA_DIR` before starting to put that state elsewhere. The GM port 8767 stays bound to loopback by default; see [SECURITY.md](https://github.com/killerboyyy777/Machine-Learning-mmo/blob/master/SECURITY.md).
+
+The one-download idea started in [#323](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/323), which is now a test-only in-process lab. This bundle is the distribution work tracked in [#841](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/841).
+
+## Release history
+
+Releases live in [GitHub Releases](https://github.com/killerboyyy777/Machine-Learning-mmo/releases). Each carries the notes for its version and the tag it was cut from.
+
+Through v0.13.0 the project also kept a `CHANGELOG.md` in this repository. It was retired so a version has one history rather than two. The file is still readable at the last commit that carried it: [`CHANGELOG.md` at 5677bc6](https://github.com/killerboyyy777/Machine-Learning-mmo/blob/5677bc6/CHANGELOG.md). That is where the detail behind the early releases lives, including anything before v0.6.0 and the longer form of the terse v0.6.0 to v0.8.0 notes.

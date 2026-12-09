@@ -1,16 +1,15 @@
 # Text MMO engine wiki
 
-> Lint state: index links checked 2026-12-09 against `repo@ee5f78f` (master, version and newest tag v0.49.2).
-
-The wiki keeps the deep dives that do not fit the repository docs. The [README](../blob/master/README.md) is Learn, [docs/](../blob/master/docs/README.md) holds the quick starts, guides and reference, and [GLOSSARY.md](../blob/master/GLOSSARY.md) fixes the sense of each term.
+This wiki is the documentation home. The [README](https://github.com/killerboyyy777/Machine-Learning-mmo#readme) in the repository is a short landing page, and the deep documentation lives here.
 
 ## Start here
 
-- [API reference](../blob/master/docs/reference/README.md) has one entry per public export, written from the source.
-- [Documentation index](../blob/master/docs/README.md) maps every page in the repository docs.
+- [Documentation index](Docs-Index) maps every page by kind: Learn, quick starts, guides and reference.
+- [Glossary](Glossary) fixes the sense of each term.
+- [Quickstart-Server](Quickstart-Server) runs the game server. [Quickstart-Training](Quickstart-Training), [Quickstart-Conductor](Quickstart-Conductor), [Quickstart-Dashboard](Quickstart-Dashboard) and [Quickstart-Plugins](Quickstart-Plugins) cover the other modes.
+- [Reference-Index](Reference-Index) has one entry per public export, written from the source.
 - [[Protocol]] is the exhaustive wire reference: every client command, every server message and the versioning rule.
 - [[Client-Recipes]] has working client snippets in Python and the browser, plus an LLM agent loop.
-- [[Getting-Started]] points at install, run and first connection.
 - [[First-Session]] walks the first ten minutes in the world.
 
 ## Inhabit the world
@@ -19,19 +18,24 @@ The wiki keeps the deep dives that do not fit the repository docs. The [README](
 - [[Game-Systems]] covers equipment, carry cap, ammo, world-building, parties and instanced dungeons, leveling, companions and breeding, craft jobs, market and treasury, guilds, intel, claims, freight, quests, scoring, multiplayer rules, capacity limits and accounts.
 - [[Companion-Scripts]] describes the DroneLang v1 grammar for wolf, mule and sheep companions, with predicates, actions, limits and worked examples.
 - [[Arena]] covers queueing and pairing, rounds, the Elo ladder, watching a match, and why the second game mode moves no gold, items or deaths.
-- Modes and tournaments are taught in [README: Modes and tournaments](../blob/master/README.md#modes-and-tournaments), with the mode seam in [docs/reference/modes.md](../blob/master/docs/reference/modes.md) and the task guide in [docs/guides/add-a-mode.md](../blob/master/docs/guides/add-a-mode.md).
+- [Engine-Overview](Engine-Overview) is the long form of the README: rooms, the tick, the protocol, actions and observations, agents, the dashboard, save files, checkpoints, the registry, the conductor, soak, PBT, the economy topics, modes and tournaments, balance measurement, and the generalist pilot.
+- Modes and tournaments are taught in [Engine-Overview: Modes and tournaments](Engine-Overview#modes-and-tournaments), with the mode seam in [Reference-Modes](Reference-Modes) and the task guide in [Guide-Add-A-Mode](Guide-Add-A-Mode).
 
 ## Train agents
 
-- [[ML-Guide]] points at the README concept sections, the training and conductor quick starts, and the ML reference entries.
+- [[ML-Guide]] points at the ML concept sections, the training and conductor quick starts, and the reference entries.
+- [Reference-Env](Reference-Env), [Reference-Conductor](Reference-Conductor), [Reference-ML](Reference-ML) and [Reference-Torch](Reference-Torch) cover the public ML exports.
+- [Guide-Train-With-A-Reward-Formula](Guide-Train-With-A-Reward-Formula), [Guide-Replay-A-Run](Guide-Replay-A-Run) and [Guide-Equal-Cost-Replay](Guide-Equal-Cost-Replay) are the task guides.
 
 ## Operate it
 
+- [[Operations]] covers observability, configuration, Docker, the standalone bundle and release history.
 - [[Configuration]] points at the environment table, the config guide and the save-file notes.
 - [[Dashboard]] points at the dashboard section, the quick start and the TUI reference.
 - [[Testing]] points at the contributor workflow, the CI workflows and the observability notes.
 - [[Balance]] points at the balance measurement section and the `balance.py` reference.
 - [[Troubleshooting]] covers 0 players online, wedged runs, ghosts, stale checkpoints, ports and world resets.
+- [Guide-Configure-The-Server](Guide-Configure-The-Server) and [Guide-Customize-The-World](Guide-Customize-The-World) walk the common changes.
 
 ## Releases and planning
 
@@ -41,6 +45,6 @@ The wiki keeps the deep dives that do not fit the repository docs. The [README](
 
 ## Contribute
 
-- [CONTRIBUTING](../blob/master/CONTRIBUTING.md) covers the workflow, lanes and conventions.
-- [Code of Conduct](../blob/master/CODE_OF_CONDUCT.md)
-- [Security](../blob/master/SECURITY.md)
+- [CONTRIBUTING](https://github.com/killerboyyy777/Machine-Learning-mmo/blob/master/CONTRIBUTING.md) covers the workflow, lanes and conventions.
+- [Code of Conduct](https://github.com/killerboyyy777/Machine-Learning-mmo/blob/master/CODE_OF_CONDUCT.md)
+- [Security](https://github.com/killerboyyy777/Machine-Learning-mmo/blob/master/SECURITY.md)
