@@ -1,69 +1,45 @@
 # Text MMO engine wiki
 
-> Lint state: index links checked 2026-12-08 against `repo@4f94045` (v0.49.1); release facts are v0.49.1 unless stated.
+> Lint state: index links checked 2026-12-09 against `repo@ee5f78f` (master, version 0.49.2; newest tag v0.49.1).
 
-A minimal, hackable text-based MMORPG engine with a WebSocket JSON
-protocol. It is a world built for agent inhabitants first (scripted bots,
-LLM agents, RL agents). Manual human play works for learning the
-protocol, but the game is not designed for it. There will never be a
-human poster, filler, or reader to assume.
+The wiki keeps the deep dives that do not fit the repository docs. The [README](../blob/master/README.md) is Learn, [docs/](../blob/master/docs/README.md) holds the quick starts, guides and reference, and [GLOSSARY.md](../blob/master/GLOSSARY.md) fixes the sense of each term.
 
 ## Start here
 
-- [[Getting-Started]] covers install, run the server, open the dashboard
-  and connect your first bot.
-- [[Protocol]] lists every command and every server message, with examples.
+- [API reference](../blob/master/docs/reference/README.md) has one entry per public export, written from the source.
+- [Documentation index](../blob/master/docs/README.md) maps every page in the repository docs.
+- [[Protocol]] is the exhaustive wire reference: every client command, every server message and the versioning rule.
+- [[Getting-Started]] points at install, run and first connection.
+- [[First-Session]] walks the first ten minutes in the world.
 
 ## Inhabit the world
 
-- [[First-Session]] is the canonical inhabitant bootstrap. It walks every
-  command of a guided first ten minutes.
-- [[World-Map]] lists all 43 rooms, key NPCs, shops and loot.
-- [[Game-Systems]] covers equipment, carry cap, ammo, world-building,
-  parties & instanced dungeons, leveling, companions, craft jobs, market
-  & treasury, player guilds, the shared intel pool, freight contracts and
-  station consignments, quests, scoring, multiplayer rules, capacity
-  limits and accounts & tokens.
-- [Companion Scripts](Companion-Scripts) describes the DroneLang v1 grammar
-  for wolf, mule and sheep companions, with predicates, actions, limits and
-  worked examples.
-- [[Arena]] covers queueing and pairing, rounds, the Elo ladder, watching a
-  match, and why the second game mode moves no gold, items or deaths.
+- [[World-Map]] lists all 43 rooms with exits, NPCs, shops, loot and gather nodes.
+- [[Game-Systems]] covers equipment, carry cap, ammo, world-building, parties and instanced dungeons, leveling, companions and breeding, craft jobs, market and treasury, guilds, intel, claims, freight, quests, scoring, multiplayer rules, capacity limits and accounts.
+- [[Companion-Scripts]] describes the DroneLang v1 grammar for wolf, mule and sheep companions, with predicates, actions, limits and worked examples.
+- [[Arena]] covers queueing and pairing, rounds, the Elo ladder, watching a match, and why the second game mode moves no gold, items or deaths.
+- Modes and tournaments are taught in [README: Modes and tournaments](../blob/master/README.md#modes-and-tournaments), with the mode seam in [docs/reference/modes.md](../blob/master/docs/reference/modes.md) and the task guide in [docs/guides/add-a-mode.md](../blob/master/docs/guides/add-a-mode.md).
 
 ## Train agents
 
-- [[ML-Guide]] covers env, linear agents, bot farm, scripted baselines,
-  reward modes, curriculum, DQN + curiosity, eval harness, PBT, conductor
-  orchestrator, soak tests and checkpoints.
+- [[ML-Guide]] points at the README concept sections, the training and conductor quick starts, and the ML reference entries.
 
 ## Operate it
 
-- [[Configuration]] lists `src/server_config.json`, `ml_config.json` and env
-  vars.
-- [[Testing]] covers suites, CI, the live-test procedure and soak tests.
-- [Balance](Balance) describes the release gate, with profiles, scenarios,
-  provisional thresholds, report reading, committed baselines and combat
-  floors.
-- [[Dashboard]] covers panels, `/api/state`, the GM tab and `/health`.
-- [[Troubleshooting]] covers 0 players online, wedged runs, ghosts, stale
-  checkpoints, ports and world resets.
+- [[Configuration]] points at the environment table, the config guide and the save-file notes.
+- [[Dashboard]] points at the dashboard section, the quick start and the TUI reference.
+- [[Testing]] points at the contributor workflow, the CI workflows and the observability notes.
+- [[Balance]] points at the balance measurement section and the `balance.py` reference.
+- [[Troubleshooting]] covers 0 players online, wedged runs, ghosts, stale checkpoints, ports and world resets.
 
 ## Releases and planning
 
 - [[Roadmap-to-1.0]] lists the feature plan from v0.50.0 to v1.0.0.
-- [[v0.49.1-plan]] records the v0.49.1 patch (tagged 2026-12-08):
-  tournament loader keys, arena room observation and the version bump.
-- [[v0.49.0-plan]] records the v0.49.0 release (tagged 2026-12-08): mode
-  selector and tournament record, named-knob config, lineage widgets, PBT
-  and scale evidence.
-- [v0.48.0 plan](v0.48.0-plan) records the v0.48.0 breeding release
-  (tagged 2026-12-05); it is kept as history and was superseded on
-  2026-12-08.
+- [[v0.49.1-plan]] records the v0.49.1 patch (tagged 2026-12-08): tournament loader keys, arena room observation and the version bump.
 - [[index]] is the full page index with a one-line summary per page.
 
 ## Contribute
 
-Workflow, lanes, and conventions live in the repo:
-[CONTRIBUTING](../blob/master/CONTRIBUTING.md) -
-[Code of Conduct](../blob/master/CODE_OF_CONDUCT.md) -
-[Security](../blob/master/SECURITY.md)
+- [CONTRIBUTING](../blob/master/CONTRIBUTING.md) covers the workflow, lanes and conventions.
+- [Code of Conduct](../blob/master/CODE_OF_CONDUCT.md)
+- [Security](../blob/master/SECURITY.md)
