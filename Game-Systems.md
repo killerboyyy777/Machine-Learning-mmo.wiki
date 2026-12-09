@@ -304,8 +304,7 @@ private RNG from the world seed, a fixed salt and the parents' normalized
 data, so the world RNG stream does not change. The version 1 journal in
 `breeding_journal.json` records the debit, treasury credit and offspring delta
 before either state file is written; reconciliation applies each side at most
-once. See [[Protocol]] for the wire shapes and [v0.48.0 plan](v0.48.0-plan)
-for the release evidence.
+once. See [[Protocol]] for the wire shapes.
 
 The Agents dashboard tab renders lifetime lineage from
 `/api/state.companion_lineage` at `repo@e13a29c`

@@ -1,8 +1,8 @@
 # Roadmap to v1.0.0
 
-> Lint state: checked 2026-12-08 at `repo@4f94045` (v0.49.1, tagged 2026-12-08).
+> Lint state: checked 2026-12-09 against `repo@ee5f78f` (master).
 
-v0.49.0 shipped on 2026-12-08 at `repo@d38b8fe`, and v0.49.1 at `repo@4f94045`; their record is [v0.49.0 plan](v0.49.0-plan) and [v0.49.1 plan](v0.49.1-plan). Superseded 2026-12-08: the 2026-12-07 lint state said master carried the 0.49.0 version bump with no v0.49.0 tag. The tag shipped at `repo@d38b8fe` on 2026-12-08. This is the living feature roadmap from v0.50.0 to the first major release. It lists features only. Bug fixes, hardening and regressions come before features and never appear here. Add new features at any time, split or reorder them, and change any entry as evidence accumulates. A breaking change goes straight to the next major version.
+This is the living feature roadmap from v0.50.0 to the first major release. It lists features only. Bug fixes, hardening and regressions come before features and never appear here. Add new features at any time, split or reorder them, and change any entry as evidence accumulates. A breaking change goes straight to the next major version.
 
 ## Versioning policy
 
@@ -21,7 +21,8 @@ Treat world and gameplay balance as a release gate, not a follow-up task. Every 
 - For agent and training changes, compare reward, survival, diversity and policy health against the previous release at equal wall clock and equal step budget. A feature that improves one band by breaking another does not ship.
 - Before v1.0.0, run a final multi-seed, multi-hour world and gameplay campaign and record the resulting numbers as the v1.0 baseline. Once that campaign starts, no feature lands. Any tuning restarts it.
 
-The detailed mechanics live in [[Balance]] and [[Game-Systems]]. [[Testing]]
+The detailed mechanics live in [[Balance]] and [[Game-Systems]]. The
+[balance measurement section](../blob/master/README.md#balance-measurement)
 explains how to run and read a gate.
 
 ## Release sequence
