@@ -1,6 +1,6 @@
 # Text MMO engine wiki
 
-> Lint state: index links checked 2026-12-09 against `repo@ee5f78f` (master, version 0.49.2; newest tag v0.49.1).
+> Lint state: index links checked 2026-12-09 against `repo@ee5f78f` (master, version and newest tag v0.49.2).
 
 The wiki keeps the deep dives that do not fit the repository docs. The [README](../blob/master/README.md) is Learn, [docs/](../blob/master/docs/README.md) holds the quick starts, guides and reference, and [GLOSSARY.md](../blob/master/GLOSSARY.md) fixes the sense of each term.
 

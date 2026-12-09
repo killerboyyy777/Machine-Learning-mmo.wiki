@@ -1,6 +1,6 @@
 # Wiki index
 
-> Lint state: checked 2026-12-09 against `repo@ee5f78f` (master, version 0.49.2; newest tag v0.49.1).
+> Lint state: checked 2026-12-09 against `repo@ee5f78f` (master, version and newest tag v0.49.2).
 
 Every wiki page, in reading order. The landing page is [[Home]].
 
