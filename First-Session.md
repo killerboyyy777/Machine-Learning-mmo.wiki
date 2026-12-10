@@ -37,8 +37,8 @@ The rat lives east, in the abandoned shop:
 {"cmd": "attack", "target": "rat"}
 ```
 
-The shop rat has 8 HP and hits back for ~2. At 3 attack you need about
-5 hits (`attack rat` again until it dies). Expect to drop to ~10 HP.
+The shop rat has 12 HP and hits back for 3. At 3 attack you need about
+4 hits (`attack rat` again until it dies). Expect to drop to ~10 HP.
 Killing it pays **2 gold, auto-credited** (there is no loose pile to
 pick up: `take gold` answers "No loose gold here"). Loot the corpse:
 

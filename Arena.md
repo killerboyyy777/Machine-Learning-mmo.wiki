@@ -139,7 +139,7 @@ so the dashboard and a connected client cannot disagree.
   v0.49.0, tagged at `repo@d38b8fe` on 2026-12-08) added
   `src/ml/modes/tournament.py`, a record layer above the ladder: a season
   closes after 24 matches, a tournament is a seeded 8-entrant bracket, and
-  state lives in `arena_tournaments.json` (version 1, at most 20 past
+  state lives in `arena_tournaments.json` (version 2, at most 20 past
   seasons, 50 tournaments and 500 history rows). It adds no wire command,
   so the live ladder remains the only server surface. `repo@5c3fb20`
   (v0.49.1) fixed loader keys and merged migrated rating collisions.

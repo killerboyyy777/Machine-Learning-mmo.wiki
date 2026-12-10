@@ -18,15 +18,15 @@ Rooms marked (R) are rest areas (`rest` works there).
 
 - `town_square` (N/E/S/W, R) is the spawn point. Town Guard (40 HP,
   quest giver: guard_charm + delver). Benches, notice board.
-- `market` (E/W, R) is home to the wandering merchant (shop: Healing Herb 5g,
+- `market` (N/E/W, R) is home to the wandering merchant (shop: Healing Herb 5g,
   Rusty Sword 15g, Wooden Shield 8g, Arrow 2g). Bunkhouse rest.
-- `old_shop` (W/E) is an abandoned shop. Shop rat (8 HP, hostile),
+- `old_shop` (W) is an abandoned shop. Shop rat (12 HP, hostile),
   Old Shield on the floor. First-kill territory.
-- `artisan_row` (E/W/N) has workshops. Stray dog (12 HP).
+- `artisan_row` (N/E/S/W) has workshops. Stray dog (12 HP).
 - `tannery` (E) is for curing hides. Wolf pelt on the floor.
 - `smithy` (E/S) has a forge trough. Iron ore on the floor, scrap-iron
   gather node.
-- `forge` (W) is the inner forge. Soot imp (38 HP, hostile).
+- `forge` (S/W) is the inner forge. Soot imp (38 HP, hostile).
 
 ## Guild hall
 
@@ -72,7 +72,7 @@ the walk to the frontiers:
 - `frozen_pass` (N/S) is a snowy transit with no residents.
 - `lumber_camp` (W) is an abandoned camp. Bandit (42 HP), Oak Longbow
   + 3 arrows on the ground, pine-timber node.
-- `storm_summit` (S) is the highest peak. Ice wraith (70 HP).
+- `storm_summit` (N/S) is the highest peak. Ice wraith (70 HP).
 - `highland_trail` (W/E/N) has meadows. Mountain lion (48 HP),
   mountain berries on the ground, mountain-herb node.
 - `eagle_roost` (W/up) has cliffs. The `up` exit leads to the sky nest.
@@ -84,11 +84,11 @@ the walk to the frontiers:
 
 ## Water ring
 
-- `harbor_lane` (W/E/N) is a cobbled lane down to the water.
+- `harbor_lane` (N/E/S) is a cobbled lane down to the water.
 - `salt_docks` (W/S) has piers. Dock thug (22 HP).
 - `chandlery` (S) is a tar-smelling supply shop. Healing herb on
   the shelves.
-- `tide_pools` (N) has tidal pools. Mud crab (14 HP), healing herb
+- `tide_pools` (N/S) has tidal pools. Mud crab (14 HP), healing herb
   on the ground, salt-crystal node.
 - `stillwater_lake` (W/E/N) is a glassy lake. Lake serpent (58 HP).
 - `reed_beds` (W/N) has muddy channels. Healing herb on the ground,
@@ -106,8 +106,8 @@ the walk to the frontiers:
   dungeon (see [[Game-Systems]] Parties & the dungeon).
 - `crypt_hall` (up/E/S) is the hall beneath the graveyard. Cave bat
   (10 HP).
-- `burial_chamber` (N) is the sealed kings' chamber. Crypt wight
+- `burial_chamber` (N/up) is the sealed kings' chamber. Crypt wight
   (51 HP), healing herb among the grave goods.
-- `bone_pit` (W/down) has shifting bones. Bone construct (61 HP).
-- `deep_catacombs` (up) is the lowest dark. No residents; a lost
+- `bone_pit` (W/down/up) has shifting bones. Bone construct (61 HP).
+- `deep_catacombs` (S/up) is the lowest dark. No residents; a lost
   Rusty Sword lies on the ground.
