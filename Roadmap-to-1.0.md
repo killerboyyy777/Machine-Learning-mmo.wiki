@@ -29,7 +29,6 @@ explains how to run and read a gate.
 
 ### v1.0.0, first major (major)
 
-- [#66](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/66) Game modes program, second half. Add MOBA and tower defense on the mode seam. Each new mode needs its own multi-seed campaign, and a mode with a degenerate dominant strategy does not ship.
 - The mode engine and config format become stable. Legacy adapters may remain for one deprecation cycle.
 - Seasons and tournaments become the default way to play.
 - Full documentation and wiki sync, themed release notes, all milestones closed.
@@ -37,11 +36,15 @@ explains how to run and read a gate.
 
 The major bump comes from the stable engine contract and the breaking config change, not from the accumulated features.
 
+### v1.1.0, game modes (minor)
+
+- [#66](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/66) Game modes program, second half. Add MOBA and tower defense on the mode seam, tracked in [#1540](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1540), [#1323](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1323) and [#1324](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1324). Each new mode needs its own multi-seed campaign, and a mode with a degenerate dominant strategy does not ship.
+
 ## Concepts not yet planned
 
-These are candidates rather than commitments. Add any of them to a release above when the evidence supports it. For [#25](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/25), [#27](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/27), [#309](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/309), [#310](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/310) and [#311](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/311), the lead decision in the project brief keeps them deferred until each has a paired source or sink, a stable band and a ready seam.
+These are candidates rather than commitments. Add any of them to a release above when the evidence supports it. For [#27](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/27), [#309](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/309), [#310](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/310) and [#311](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/311), the lead decision in the project brief keeps them deferred until each has a paired source or sink, a stable band and a ready seam.
 
-- [#25](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/25) Faction territory control. v0.47.0 delivered labels, not control. Control would move gold and spawn access, so it needs a liability rule and an upkeep sink. The gate must measure gold velocity and spawn access on several seeds. The conditional mid-ring room growth path may also need a re-baseline.
+- Faction territory control. The #25 item is closed, and v0.47.0 delivered labels, not control. Control would move gold and spawn access, so it needs a liability rule and an upkeep sink. The gate must measure gold velocity and spawn access on several seeds. The conditional mid-ring room growth path may also need a re-baseline.
 - [#27](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/27) Seasonal world events, invasions and resource rushes. A resource rush needs a matching sink before the gate will accept its faucet. Stability must hold through a full cycle on several seeds. A world chronicle could record major events for replay and dashboard views.
 - [#309](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/309) Proximity party synergy through exchange and contagion. Party members standing near each other would share regen and buffs up to a cap. It compounds with the ally, teamwork and companion bonuses, so the gate must measure the combined effect against the survival and progression bands.
 - [#310](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/310) NPC personality archetypes plus a relationship matrix. Per-pair affinity weights change which targets NPCs pick, so retargeting moves the death distribution. The gate must show that deaths per kill stays inside the band across seeds before the matrix lands.
