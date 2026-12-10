@@ -214,9 +214,10 @@ A spectator is read-only: while `arena_spectating` is set, every command except
 `watch`, `unwatch` and `leave` are allowed. See [[Arena]] for the match rules,
 the rating ladder and what an audience may see.
 
-At `repo@4f94045` (v0.49.1) the tournament and season record layer is not a
-wire command. `arena` still takes only the actions above; the record layer
-lives in `src/ml/modes/tournament.py` (`repo@3fd2f15`, v0.49.0).
+At `repo@4d83e36` (1.0) the tournament and season record is still not a wire
+command. `arena` takes only the actions above; the server drives the record in
+`src/ml/modes/tournament.py` from its rated matches and publishes it in the
+`/api/state` arena block.
 
 ## Server messages
 
@@ -271,8 +272,10 @@ Server -> client messages have a `type` field:
   `rounds_to_win`, `scores`, `teams` (name lists) and `hp` per name.
 - `/api/state` carries an additive `arena` block for the dashboard:
   `version`, `queues`, `live`, `ladder`, `ladder_size`, `ranked_size`,
-  `provisional_size`, `min_matches`, `recent` (the last ten history rows) and
-  `rating_clamps`. `GET /api/arena/<match_id>` returns one live match in the
+  `provisional_size`, `min_matches`, `recent` (the last ten history rows),
+  `rating_clamps` and `tournaments` (the read-only season view: season, season
+  matches and limit, standings, brackets, closed seasons, bout count and
+  rating total). `GET /api/arena/<match_id>` returns one live match in the
   `arena_view` shape and 404s once it has ended.
 - `death_log` appears on `/api/state` (not on the WebSocket stream):
   the most recent player deaths as `{t, player, level, room, killer,

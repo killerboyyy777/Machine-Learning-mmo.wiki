@@ -92,6 +92,29 @@ future-versioned file loads as an empty ladder with a warning instead of
 stopping the server. History rows hold the match id, the size, the winner, the
 score, both team rosters and the landed delta per name.
 
+## Seasons and tournaments
+
+The arena is played in seasons, and the server owns the season path since
+`repo@4d83e36` (1.0). Every rated match, a win, a loss, a draw or a forfeit,
+is folded into the season record in `arena_tournaments.json`: one league bout
+per cross-team pair, so a 2v2 match records four and a 1v1 match records one.
+A season closes at 24 bouts. The server then runs a seeded single-elimination
+bracket over the standings (up to eight entrants, decided by the recorded
+ratings), stores the closed season with the standings it had at close, carries
+the ratings into the next season and starts it.
+
+The record nests one league book under `league`, with the same Elo formula as
+the ladder (K = 32, start 1000, floor 100). It is a record layer, not a second
+live ladder: `arena.json` stays authoritative for `arena ladder` and
+matchmaking, and the season book only sees finished matches. A closed season
+is immutable. The file is version 2 and keeps at most 20 past seasons, 50
+tournaments and 500 bracket history rows. It refuses to overwrite a
+newer-version file.
+
+The dashboard Arena tab and the TUI render the season, standings, brackets and
+closed seasons read-only from the `/api/state` arena block. There is no wire
+command for the season: `arena status` and `arena ladder` are unchanged.
+
 ## Watching
 
 ```text
@@ -129,7 +152,7 @@ so the dashboard and a connected client cannot disagree.
   mirrors it from the same snapshot block.
 - The `/api/state` `arena` block carries `queues`, `live`, `ladder`,
   `ladder_size`, `ranked_size`, `provisional_size`, `min_matches`, `recent`,
-  `rating_clamps` and `version`.
+  `rating_clamps`, `tournaments` and `version`.
 
 ## Known limits
 
@@ -140,8 +163,9 @@ so the dashboard and a connected client cannot disagree.
   `src/ml/modes/tournament.py`, a record layer above the ladder: a season
   closes after 24 matches, a tournament is a seeded 8-entrant bracket, and
   state lives in `arena_tournaments.json` (version 2, at most 20 past
-  seasons, 50 tournaments and 500 history rows). It adds no wire command,
-  so the live ladder remains the only server surface. `repo@5c3fb20`
+  seasons, 50 tournaments and 500 history rows). It still adds no wire
+  command; since `repo@4d83e36` the server drives the record from its rated
+  matches (see Seasons and tournaments). `repo@5c3fb20`
   (v0.49.1) fixed loader keys and merged migrated rating collisions.
 - A match id is an integer; there is no per-match URL beyond
   `/api/arena/<match_id>`.
