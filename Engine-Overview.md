@@ -82,19 +82,20 @@ The dashboard's reads have no auth. [SECURITY.md](https://github.com/killerboyyy
 
 The server keeps durable state in JSON files in `TEXTMMO_DATA_DIR`, which defaults to the directory you start the server from. A pip-installed server therefore writes state to a user-writable directory, never into `site-packages`. Set `TEXTMMO_DATA_DIR` to keep runs in separate directories. Saves go through a temporary file, and most files rotate the previous copy to a `.1` name first, so a crash mid-write cannot leave a truncated file.
 
-| File | Holds | If you delete it |
-| --- | --- | --- |
-| `scores.json` | Short-lived per-player scores, flushed every five seconds and evicted on a TTL. | Player score entries reset; the next start begins with an empty table. |
-| `arena.json` | Arena ratings, recent match history, and the clamp count. | The ladder, history, and clamps reset to empty. |
-| `guilds.json` | Guilds, their vaults, and pending transfer offers with their rolling caps. | Guilds, vault balances and pending offers are lost. |
-| `market.json` | Open sell orders and escrowed standing bids. | Listed items and bid escrow are lost; restore the file or its `.1` backup. |
-| `commissions.json` | Open and recent bounties with their prepaid escrow. | Bounties and their escrow are lost; restore the file or its `.1` backup. |
-| `companions.json` | Player companions. | Companion progress is lost; restore the file or its `.1` backup. |
-| `breeding_journal.json` | Pending and recent breeding transactions with their debit, treasury and offspring delta. | Recovery of a split debit and offspring write is lost; completed breeds keep their saved state. |
-| `intel.json` | Bot-cadence intel rows. | Intel history is lost. |
-| `claims.json` | Unverified claim rows and their id counter, written when a claim is sent. | Claims and the counter are lost; the next claim starts at id 1. |
-| `trust.json` | Honest and total counts recorded by `claim outcome`, keyed by receiver and source, and the claim ids each receiver already reported. | Trust history is lost; a receiver can report an old claim again. |
-| `freight.json` | Freight contracts and the contract counter. | Freight state is lost. |
+| File | Holds | Current version | Readable versions | Generations | On a newer version | If you delete it |
+| --- | --- | --- | --- | --- | --- | --- |
+| `scores.json` | Short-lived per-player scores, flushed every five seconds and evicted on a TTL. | 1 | 1 (an unversioned file reads as 1) | 3 | Not loaded; saves blocked until it is moved aside and the server restarts. | Player score entries reset; the next start begins with an empty table. |
+| `arena.json` | Arena ratings, recent match history, and the clamp count. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | The ladder, history, and clamps reset to empty. |
+| `arena_tournaments.json` | Tournament records and the nested league book, including past seasons. | 2 | 1-2 | none | Left on disk; the server starts fresh and never writes it back. | Tournament history and league ratings are lost. |
+| `guilds.json` | Guilds, their vaults, and pending transfer offers with their rolling caps. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | Guilds, vault balances and pending offers are lost. |
+| `market.json` | Open sell orders and escrowed standing bids. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | Listed items and bid escrow are lost; restore the file or its `.1` backup. |
+| `commissions.json` | Open and recent bounties with their prepaid escrow. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | Bounties and their escrow are lost; restore the file or its `.1` backup. |
+| `companions.json` | Player companions. | 2 | 1-2 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | Companion progress is lost; restore the file or its `.1` backup. |
+| `breeding_journal.json` | Pending and recent breeding transactions with their debit, treasury and offspring delta. | 1 | 1 | none | Not loaded; saves blocked until it is moved aside and the server restarts. | Recovery of a split debit and offspring write is lost; completed breeds keep their saved state. |
+| `intel.json` | Bot-cadence intel rows. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | Intel history is lost. |
+| `claims.json` | Unverified claim rows and their id counter, written when a claim is sent. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | Claims and the counter are lost; the next claim starts at id 1. |
+| `trust.json` | Honest and total counts recorded by `claim outcome`, keyed by receiver and source, and the claim ids each receiver already reported. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | Trust history is lost; a receiver can report an old claim again. |
+| `freight.json` | Freight contracts and the contract counter. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | Freight state is lost. |
 
 `world.json` and `server_config.json` are inputs you edit, not saved state.
 
@@ -103,7 +104,7 @@ The rotated backups are safe to delete only while their primary file is present 
 <details>
 <summary>What the loaders do with damaged or old files</summary>
 
-Market and commission rows that fail validation are dropped with a warning, and their escrow is banked to the owner for the next login. An unknown version loads empty without blocking later saves. `scores.json` carries a `version` field and a `scores` object; an unversioned file is read as version 1, invalid entries are skipped with a warning instead of breaking login, and a foreign version is left untouched and blocks later saves until it is moved away. Companions loaded with an out-of-range level are clamped to 1-10, and rows with non-finite XP or timestamps are dropped.
+Market and commission rows that fail validation are dropped with a warning, and their escrow is banked to the owner for the next login. An unknown version loads empty, stays on disk, and blocks later saves until it is moved aside. `scores.json` carries a `version` field and a `scores` object; an unversioned file is read as version 1, invalid entries are skipped with a warning instead of breaking login, and a foreign version is left untouched and blocks later saves until it is moved away. Companions loaded with an out-of-range level are clamped to 1-10, and rows with non-finite XP or timestamps are dropped.
 
 </details>
 
