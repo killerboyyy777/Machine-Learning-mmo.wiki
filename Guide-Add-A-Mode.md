@@ -53,7 +53,7 @@ Task: add a ruleset that changes spawn placement and pays a kill bonus, select i
 4. Override its config from a JSON file:
 
    ```json
-   {"lobby": {"spawn": "town_square"}}
+   {"version": 1, "modes": {"lobby": {"spawn": "town_square"}}}
    ```
 
    ```bash
@@ -64,8 +64,10 @@ Task: add a ruleset that changes spawn placement and pays a kill bonus, select i
 
 - A hook that raises is logged, and the engine carries on as if it returned its default.
 - `ctx.world` is read-only. `ctx.mode_state` is the mode's private ledger, keyed by mode name.
-- The ledger belongs to the session, not a save file. A reconnect starts it empty.
+- The ledger belongs to the session, not a save file. A reconnect starts it empty, and that is the 1.0 contract: it is turn state, never durable storage.
+- `version` is the mode API version. Leave the inherited `MODE_API_VERSION` (1) unless you are deliberately writing against another major, which `select` will refuse.
 - An unknown mode name or config key fails at startup instead of silently falling back.
+- A mode config without a version is read as the v0 shape with a warning; `python src/server.py --migrate-config --mode-config <file>` writes the version 1 envelope.
 
 ## The complete result
 

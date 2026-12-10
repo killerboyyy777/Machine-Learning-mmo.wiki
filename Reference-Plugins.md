@@ -18,12 +18,26 @@ A subclass may override these members:
 
 - `name` is the slot name, unique and ASCII.
 - `agent_type` is one of [`KNOWN_AGENT_TYPES`](#known_agent_types).
+- `api_version` is the plugin API version, defaulting to [`PLUGIN_API_VERSION`](#plugin_api_version). Admission refuses a plugin that declares another major.
 - `config_schema()` returns `{param: {"type": callable, "default": value, "help": str}}`. [`instantiate`](#instantiate) validates config against it.
 - `act(obs, agent_id, mask=None)` is a learned-style policy and returns an action index.
 - `select(env)` is a scripted-style policy and returns an action index from the live environment.
-- `on_episode_end(info)`, `reward(signals)`, `learn(prev_obs, action, reward, next_obs, done, next_mask=None)`, `save(path)`, and `load(path)` are optional hooks. Each defaults to a no-op.
+- `goal_dim` is the goal-vector width the policy consumes, or `None` when it ignores goals.
+- `on_episode_end(info)`, `reward(signals)`, `learn(prev_obs, action, reward, next_obs, done, next_mask=None)`, `save(path)`, and `load(path)` are optional hooks. Each defaults to a no-op. The supervisor passes `next_mask` only when the hook accepts six positional arguments.
 
 `make_policy()` builds the supervisor closure for whichever of `act` or `select` the subclass defines.
+
+The v1 surface is the members above. Changing a signature or return contract is a v2 change.
+
+[Agents](Engine-Overview#agents)
+
+## PLUGIN_API_VERSION
+
+```python
+PLUGIN_API_VERSION = 1
+```
+
+The plugin API version this build implements. 1.0 pins it at 1: the v1 surface is `config_schema`, `act` or `select`, `goal_dim`, and the optional `on_episode_end`, `reward`, `learn`, `save` and `load` hooks. A plugin that declares no version of its own is admitted as v1 with a warning for this cycle; a newer major is refused at admission.
 
 [Agents](Engine-Overview#agents)
 
@@ -93,7 +107,7 @@ Discovers `plugin_dir` and admits only plugins with a sound manifest. It returns
 def manifest_problems(plugin_cls):
 ```
 
-Returns the reasons a plugin cannot be admitted, and an empty list when it can. It checks the name, the `agent_type`, the shape of `config_schema()`, and that the plugin can be built from its own defaults.
+Returns the reasons a plugin cannot be admitted, and an empty list when it can. It checks the name, the `agent_type`, the [`api_version`](#plugin_api_version), the shape of `config_schema()`, and that the plugin can be built from its own defaults.
 
 [Agents](Engine-Overview#agents)
 

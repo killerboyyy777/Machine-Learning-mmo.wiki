@@ -1,10 +1,14 @@
 # Public API
 
-The declared public surface, moved here with the reference docs. `public-api.json` sits beside this page in the wiki repository.
+The declared public surface, moved here with the reference docs. `public-api.json` sits beside this page in the wiki repository. The `versions` object pins the extension API version for each export group: `ml.modes` and `ml.plugins` are at v1 for 1.0, enforced by `MODE_API_VERSION` and `PLUGIN_API_VERSION`.
 
 ```json
 {
   "rule": "Public means what the package exposes to its users. Every name in a package __all__ is public. The remaining entries are the supported extension and programmatic interfaces, declared by hand and verified against the source. Each entry needs exactly one Reference heading named after it, on the listed page.",
+  "versions": {
+    "ml.modes": 1,
+    "ml.plugins": 1
+  },
   "exports": [
     {
       "module": "ml.plugins",
@@ -14,6 +18,11 @@ The declared public surface, moved here with the reference docs. `public-api.jso
     {
       "module": "ml.plugins",
       "name": "KNOWN_AGENT_TYPES",
+      "page": "Reference-Plugins"
+    },
+    {
+      "module": "ml.plugins",
+      "name": "PLUGIN_API_VERSION",
       "page": "Reference-Plugins"
     },
     {
@@ -59,6 +68,11 @@ The declared public surface, moved here with the reference docs. `public-api.jso
     {
       "module": "ml.modes",
       "name": "BaseMode",
+      "page": "Reference-Modes"
+    },
+    {
+      "module": "ml.modes",
+      "name": "MODE_API_VERSION",
       "page": "Reference-Modes"
     },
     {
