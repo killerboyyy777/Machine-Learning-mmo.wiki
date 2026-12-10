@@ -21,11 +21,12 @@ Task: change a server setting through an environment variable or a config file, 
    $env:TEXTMMO_GM_SEED = "700"; $env:TEXTMMO_DATA_DIR = "./run-a"; python src/server.py
    ```
 
-2. Or edit a knob in `src/server_config.json`. Keys are limited to those declared in `src/config_schema.py` and must fall inside its min/max bounds:
+2. Or edit a knob in `src/server_config.json`. The file is versioned (`"version": 1`), and keys must be declared in `src/config_schema.py`, nested under their own section, and inside that knob's min/max bounds:
 
    ```json
    {
-     "economy": {"market_tax_rate": 0.05}
+     "version": 1,
+     "economy": {"TAX_RATE": 0.05}
    }
    ```
 
@@ -35,14 +36,23 @@ Task: change a server setting through an environment variable or a config file, 
    python -c "import json; json.load(open('src/server_config.json'))"
    ```
 
-4. Restart the server. An out-of-range value is skipped with a warning, and the code default stays in force.
+4. Restart the server. If the file has an unknown key, a misplaced key, a wrong type or an out-of-range value, the server refuses to start and names the file, section, key and value.
+
+5. After an upgrade, write the versioned files once:
+
+   ```bash
+   python src/server.py --migrate-config
+   ```
+
+   It keeps a `.v0` backup and a second run changes nothing. A file without a version still loads, so this is optional, but it is what makes the file byte-stable for the editor.
 
 ## What to know
 
 - Environment variables are read at startup, so a change needs a restart.
 - A boolean variable is on for `1`, `true`, `yes`, or `on` (case-insensitive). Anything else leaves it off.
 - `TEXTMMO_DATA_DIR` moves the state files. [Save files and backups](Engine-Overview#save-files-and-backups) lists them.
-- `src/ml/ml_config.json` holds the agent reward-shaping knobs, separate from the server knobs.
+- `src/ml/ml_config.json` holds the agent reward-shaping knobs, separate from the server knobs, under the same versioned and strict rules.
+- The migration moves `config_hash` once, because it hashes the raw bytes. Existing checkpoints then report "config differs" in their provenance notes until they are retrained or re-saved. That is expected, not corruption.
 
 ## The complete result
 
