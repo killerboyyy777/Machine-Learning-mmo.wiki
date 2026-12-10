@@ -18,7 +18,7 @@ The simulation advances in steps, not wall-clock time, so a fingerprint of simul
 
 A client sends a JSON object with a `cmd` field, and the server replies with typed events that carry a `type` field. It is not JSON-RPC. The protocol is the contract between the server and every client, so a change to a command, event, or observation shape is a breaking change.
 
-The server speaks protocol version 2 (`PROTOCOL_VERSION = 2`). Login carries the client version, and a client that sends a different one is refused with a message naming the server's version.
+The server speaks protocol version 2 (`PROTOCOL_VERSION = 2`), and it stays 2 for the 1.x line: a v3 is a 2.0 change unless a security fix forces one. Login carries the client version. A client that sends a different one is not refused: the welcome names the server's version in `version_mismatch` and the session continues, so old clients keep working.
 
 | Port | Surface | Exposure |
 | --- | --- | --- |

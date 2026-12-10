@@ -8,13 +8,9 @@ server -> client messages have a `type` field. Directions use FULL names
 
 ## Versioning
 
-Wire-protocol version is **2** at `repo@0fee93a` (`PROTOCOL_VERSION` in both
-`src/server.py` and `src/ml/ml_env.py`, which must match). Clients SHOULD send
-their version on login (`{"cmd": "login", "name": ..., "protocol_version":
-2}`); the server echoes its own version plus the client's in the
-`welcome` event. Mismatches only warn (the ML env reports
-`version_match` in step info). Old version-less clients keep working
-unchanged. Bump the constant on any breaking protocol change.
+Wire-protocol version is **2** (`PROTOCOL_VERSION` in `src/server.py`; `src/ml/ml_env.py` takes the same constant from it, so the two cannot drift). Version 2 is frozen for the 1.x line: a v3 is a 2.0 change unless a security fix forces one. Clients SHOULD send their version on login (`{"cmd": "login", "name": ..., "protocol_version": 2}`); the server echoes its own version plus the client's in the `welcome` event. A mismatch warns, it never refuses: the welcome carries `version_mismatch`, the session continues, and the ML env reports `version_match` in step info. Old version-less clients keep working unchanged.
+
+The v2 shape is pinned by a golden session (`tests/fixtures/protocol/v2_session.json`, replayed by `tests/test_protocol_golden.py`): the recorded client commands must still be known and the recorded server events must still parse into the same state, so a field rename fails offline instead of only in the live suite.
 
 ## Client commands
 
