@@ -65,7 +65,7 @@ These keep their old URLs and lead to the canonical pages.
 
 ## Releases and planning
 
-- [[Roadmap-to-1.0]] - the feature plan from v0.50.0 to v1.0.0, plus the balance policy.
-- [[v0.49.1-plan]] - the v0.49.1 patch: tournament loader, arena observation and version bump.
+- [[Roadmap-to-1.0]] - the feature plan for v1.0.0, plus the balance policy.
+- [[v0.50.0-plan]] - the v0.50.0 feature release: architecture wave, arena brackets, equal-cost replay, wheel packaging and the documentation move.
 
 Older release records are in the wiki repository's git history.

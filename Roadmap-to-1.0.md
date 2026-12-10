@@ -1,8 +1,8 @@
 # Roadmap to v1.0.0
 
-> Lint state: checked 2026-12-09 against `repo@ee5f78f` (master).
+> Lint state: checked 2026-12-10 against `repo@f9625dc` (v0.50.0).
 
-This is the living feature roadmap from v0.50.0 to the first major release. It lists features only. Bug fixes, hardening and regressions come before features and never appear here. Add new features at any time, split or reorder them, and change any entry as evidence accumulates. A breaking change goes straight to the next major version.
+This is the living feature roadmap to the first major release. It lists features only. Bug fixes, hardening and regressions come before features and never appear here. Add new features at any time, split or reorder them, and change any entry as evidence accumulates. A breaking change goes straight to the next major version.
 
 ## Versioning policy
 
@@ -27,16 +27,9 @@ explains how to run and read a gate.
 
 ## Release sequence
 
-### v0.50.0, competition and replay (minor)
-
-- [#66](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/66) Game modes program, second half. Add MOBA and tower defense on the new seam.
-- [#629](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/629) Transcript replay for equal-cost comparison. Compare a language model and RL on the same canonical trace at equal wall clock. The result stays informational and never fails CI.
-- Spectator and bracket views for tournaments.
-
-Balance gate: give every new mode its own multi-seed campaign before the release. A mode with a degenerate dominant strategy does not ship.
-
 ### v1.0.0, first major (major)
 
+- [#66](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/66) Game modes program, second half. Add MOBA and tower defense on the mode seam. Each new mode needs its own multi-seed campaign, and a mode with a degenerate dominant strategy does not ship.
 - The mode engine and config format become stable. Legacy adapters may remain for one deprecation cycle.
 - Seasons and tournaments become the default way to play.
 - Full documentation and wiki sync, themed release notes, all milestones closed.

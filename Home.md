@@ -39,8 +39,8 @@ This wiki is the documentation home. The [README](https://github.com/killerboyyy
 
 ## Releases and planning
 
-- [[Roadmap-to-1.0]] lists the feature plan from v0.50.0 to v1.0.0.
-- [[v0.49.1-plan]] records the v0.49.1 patch (tagged 2026-12-08): tournament loader keys, arena room observation and the version bump.
+- [[Roadmap-to-1.0]] lists the feature plan for v1.0.0.
+- [[v0.50.0-plan]] records the v0.50.0 feature release (tagged 2026-12-10): the architecture wave, arena brackets, equal-cost replay, wheel packaging and the documentation move.
 - [[index]] is the full page index with a one-line summary per page.
 
 ## Contribute
