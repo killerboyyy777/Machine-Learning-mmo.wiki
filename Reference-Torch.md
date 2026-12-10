@@ -8,6 +8,28 @@ import torch_agents
 
 These entries need the training requirements (`pip install -r requirements-train.txt`).
 
+## Checkpoint compatibility
+
+`torch_agents.checkpoint` owns the payload. `format_version` is `1`, separate from the provenance dict, and a payload without it is read as version 1. Every refusal below leaves the agent unchanged.
+
+| Payload | Outcome |
+| --- | --- |
+| `format_version` 1, or absent | Loads |
+| `format_version` newer than 1, zero, or not an integer | Refused with `format_version` |
+| `obs_size` other than 228 | Refused with `obs_size` |
+| `n_actions` other than 69 | Refused with `n_actions` |
+| HER checkpoint in a HER run | Loads |
+| HER checkpoint in a non-HER run | Refused with `policy_input_size` |
+| Non-HER checkpoint in a HER run | Refused with `her` |
+| RND keys present | Restored as one group |
+| RND keys absent | Loads, RND starts fresh |
+| `td_norm`, `td_clip` or `noop_penalty` differ | Loads, with a warning |
+| Farm sidecar stale | Ignored; the model's lifetime count wins |
+| Primary missing, best file present | Falls back to the best file |
+| Rank above 0 | Writes no checkpoint |
+
+`OBS_SIZE` (228) and `N_ACTIONS` (69) are frozen for 1.x. Adding an observation field, even an optional one, is a 2.0 change.
+
 ## DQN
 
 ```python

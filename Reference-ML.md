@@ -96,6 +96,21 @@ Returns the provenance dict embedded in every checkpoint: git SHA, config hash, 
 
 [Checkpoints](Engine-Overview#checkpoints)
 
+### Checkpoint format versions
+
+`CHECKPOINT_FORMAT_VERSION` is `1`. It travels in the payload as `format_version`, separate from the provenance dict above, and a payload without it is read as version 1. The 1.x line reads 1 and refuses anything newer.
+
+The linear agent (`LinearQAgent`) writes a JSON checkpoint. Its matrix:
+
+| Payload | Outcome |
+| --- | --- |
+| `format_version` 1, or absent | Loads |
+| `format_version` newer than 1, zero, or not an integer | Refused with `format_version`, live weights kept |
+| Weights or bias not matching the observation and action size | Refused with a schema warning, live weights kept |
+| Provenance `version` dict from another build | Loads, with git, config or world notes |
+
+`OBS_SIZE` (228) and `N_ACTIONS` (69) are frozen for 1.x. Adding an observation field, even an optional one, is a 2.0 change.
+
 ## compile_formula
 
 ```python

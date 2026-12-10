@@ -114,6 +114,8 @@ A checkpoint is a saved policy, not world state. Every save embeds provenance th
 
 Loaders enforce the dimensions structurally, so a checkpoint trained against a different observation or action size is refused, and an agent retrains after an observation change. Goal-conditioned training with HER widens the policy input, so a checkpoint saved without it is refused on load.
 
+A checkpoint carries a `format_version`, separate from the provenance dict. Version 1 is the current schema, and a payload without the key is read as version 1. The 1.x line reads version 1 and refuses a newer one with a named reason: `format_version`, `obs_size`, `n_actions`, `policy_input_size` or `her`. `OBS_SIZE` (228) and `N_ACTIONS` (69) are frozen for 1.x, so adding an observation field, even an optional one, is a 2.0 change. After the 1.0 config migration the config hash moves once, so older checkpoints report "config differs" in their notes. That is expected, not corruption.
+
 ## The registry
 
 The registry is the conductor's pool of agents, implemented by [`Registry`](Reference-Conductor#registry) and [`AgentEntry`](Reference-Conductor#agententry) in `src/ml/conductor/registry.py`. Each entry tracks an agent id, its type, its branch (`stable` or `experimental`), its character name, its checkpoint path, its lineage and parent, its episode count, its total reward, its goal, and whether it is alive. Entries are read-only values: callers change them through `RegistryBackend` transitions such as `mark_dead` and `set_agent_type`, never by writing fields.
