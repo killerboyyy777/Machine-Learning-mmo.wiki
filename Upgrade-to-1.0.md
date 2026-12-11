@@ -36,7 +36,7 @@ python src/server.py --migrate-config
 
 - Add `--mode-config <file>` to migrate a mode config in the same run.
 - From a pip install, `python -m server --migrate-config` runs the same command. The config files live beside the installed package, so the process needs write access to them.
-- The dashboard Config editor writes the same envelope when you save.
+- The dashboard Config editor round-trips the envelope: once the file has a version, edits keep it and change only the keys you save.
 
 The command keeps the original bytes as `<file>.v0` and exits. The backup is written once and never replaced, and a second run is a no-op.
 
