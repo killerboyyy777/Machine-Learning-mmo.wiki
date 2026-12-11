@@ -29,6 +29,7 @@ The documentation has four parts, and each owns one kind of fact.
 | Train with a reward formula | [Train with a reward formula](Guide-Train-With-A-Reward-Formula) |
 | Replay a run | [Replay a run](Guide-Replay-A-Run) |
 | Compare agents at equal cost | [Compare agents at equal cost](Guide-Equal-Cost-Replay) |
+| Upgrade from 0.x | [Upgrade to 1.0](Upgrade-to-1.0) |
 
 ## How these docs relate to the repository
 

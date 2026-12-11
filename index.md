@@ -24,6 +24,7 @@ Every wiki page, in reading order. The landing page is [[Home]].
 - [[Guide-Train-With-A-Reward-Formula]] - replace the score reward with an expression.
 - [[Guide-Replay-A-Run]] - record transcripts, replay one, keep the artifact.
 - [[Guide-Equal-Cost-Replay]] - compare agents on one trace at equal recorded cost.
+- [[Upgrade-to-1.0]] - move from 0.x to 1.x: backup, config migration, saves, checkpoints and the compatibility promise.
 
 ## Reference
 

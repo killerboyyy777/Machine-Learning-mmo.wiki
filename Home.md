@@ -30,6 +30,7 @@ This wiki is the documentation home. The [README](https://github.com/killerboyyy
 ## Operate it
 
 - [[Operations]] covers observability, configuration, Docker, the standalone bundle and release history.
+- [[Upgrade-to-1.0]] covers the move from 0.x: backup, config migration, saves, checkpoints and the 1.x compatibility promise.
 - [[Configuration]] points at the environment table, the config guide and the save-file notes.
 - [[Dashboard]] points at the dashboard section, the quick start and the TUI reference.
 - [[Testing]] points at the contributor workflow, the CI workflows and the observability notes.

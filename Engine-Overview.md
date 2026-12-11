@@ -99,7 +99,7 @@ The server keeps durable state in JSON files in `TEXTMMO_DATA_DIR`, which defaul
 
 `world.json` and `server_config.json` are inputs you edit, not saved state.
 
-The rotated backups are safe to delete only while their primary file is present and valid: `scores.json.1`, `scores.json.2`, and `scores.json.3` are its three generations, while `companions.json`, `guilds.json`, `market.json`, `commissions.json`, `intel.json`, `claims.json`, `trust.json`, `freight.json`, and `arena.json` keep one `.1` copy each. A missing or unreadable primary falls back to a backup with a warning; a file written by a newer version is left on disk but not loaded. If both the primary and its backups are gone, that state is lost permanently.
+The rotated backups are safe to delete only while their primary file is present and valid: `scores.json.1`, `scores.json.2`, and `scores.json.3` are its three generations, while `companions.json`, `guilds.json`, `market.json`, `commissions.json`, `intel.json`, `claims.json`, `trust.json`, `freight.json`, and `arena.json` keep one `.1` copy each. A missing or unreadable primary falls back to a backup with a warning; a file written by a newer version is left on disk but not loaded. If both the primary and its backups are gone, that state is lost permanently. [Upgrade to 1.0](Upgrade-to-1.0) covers the 1.x save readers and the downgrade policy.
 
 <details>
 <summary>What the loaders do with damaged or old files</summary>
@@ -114,7 +114,7 @@ A checkpoint is a saved policy, not world state. Every save embeds provenance th
 
 Loaders enforce the dimensions structurally, so a checkpoint trained against a different observation or action size is refused, and an agent retrains after an observation change. Goal-conditioned training with HER widens the policy input, so a checkpoint saved without it is refused on load.
 
-A checkpoint carries a `format_version`, separate from the provenance dict. Version 1 is the current schema, and a payload without the key is read as version 1. The 1.x line reads version 1 and refuses a newer one with a named reason: `format_version`, `obs_size`, `n_actions`, `policy_input_size` or `her`. `OBS_SIZE` (228) and `N_ACTIONS` (69) are frozen for 1.x, so adding an observation field, even an optional one, is a 2.0 change. After the 1.0 config migration the config hash moves once, so older checkpoints report "config differs" in their notes. That is expected, not corruption.
+A checkpoint carries a `format_version`, separate from the provenance dict. Version 1 is the current schema, and a payload without the key is read as version 1. The 1.x line reads version 1 and refuses a newer one with a named reason: `format_version`, `obs_size`, `n_actions`, `policy_input_size` or `her`. `OBS_SIZE` (228) and `N_ACTIONS` (69) are frozen for 1.x, so adding an observation field, even an optional one, is a 2.0 change. After the 1.0 config migration the config hash moves once, so older checkpoints report "config differs" in their notes. That is expected, not corruption. [Upgrade to 1.0](Upgrade-to-1.0) covers the rest of the 1.0 migration.
 
 ## The registry
 

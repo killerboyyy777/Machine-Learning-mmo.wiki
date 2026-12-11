@@ -52,7 +52,7 @@ Task: change a server setting through an environment variable or a config file, 
 - A boolean variable is on for `1`, `true`, `yes`, or `on` (case-insensitive). Anything else leaves it off.
 - `TEXTMMO_DATA_DIR` moves the state files. [Save files and backups](Engine-Overview#save-files-and-backups) lists them.
 - `src/ml/ml_config.json` holds the agent reward-shaping knobs, separate from the server knobs, under the same versioned and strict rules.
-- The migration moves `config_hash` once, because it hashes the raw bytes. Existing checkpoints then report "config differs" in their provenance notes until they are retrained or re-saved. That is expected, not corruption.
+- The migration moves `config_hash` once, because it hashes the raw bytes. Existing checkpoints then report "config differs" in their provenance notes until they are retrained or re-saved. That is expected, not corruption. [Upgrade to 1.0](Upgrade-to-1.0) covers the rest of the migration.
 
 ## The complete result
 
