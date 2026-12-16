@@ -110,7 +110,7 @@ Not guaranteed:
 - **Dashboard HTML.** The dashboard is static markup with no build step. Tabs, layout and markup can change in any release.
 - **CLI text.** Command output, help text and log lines can change. Scripts should not parse them.
 - **Internals.** Private modules, functions, file layout and internal state beyond the documented readers.
-- **Live-run determinism.** A live run is not byte-identical across processes. The conductor is wall clock driven and the server's tick interleaving is not controlled, so same-seed live fingerprints differ. Determinism is promised for a replay under a fixed command/tick interleaving, not for live scheduling. [#1561](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1561) holds the evidence.
+- **Live-run determinism.** A live run is not byte-identical across processes. The conductor is wall clock driven and the server's tick interleaving is not controlled, so same-seed live fingerprints differ. Determinism is promised for a replay under a fixed command/tick interleaving, not for live scheduling. `python src/ml/balance.py replay --trace path --repeats 2` checks that promise by replaying a recorded tick trace in fresh servers and comparing the per-tick digests. [#1561](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1561) holds the evidence.
 
 ## Where to get help
 

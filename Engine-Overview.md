@@ -276,6 +276,14 @@ The economy bands score convergence, not one instant. The treasury must reach wi
 
 The 1.0 campaign runs a named horizon set with `campaign --set core`: H0 `determinism-1h` (two repeats per seed), H1 `gate`, H2 `gate-12h`, H3 `stability-24h` (the full matrix plus the stability slopes) and H4 `endurance-72h` (economy, combat and liveness on one seed). Each horizon keeps its measurement files and its own report, and the campaign writes one index with the commit, the config hash and, per horizon, its seeds, repeats, run paths, report path and verdict. A failing horizon stops the set and the remaining horizons are recorded as `not_run`. H0's same-seed fingerprint comparison is a non-blocking observation with its reason recorded in the report (`out_of_scope`, #1561): a live run's command/tick interleaving is not controlled and the fingerprint includes the episode count, so H0 records the fingerprints without stopping the campaign. Determinism is promised for a replay under a fixed interleaving, not for live scheduling.
 
+Deterministic tick replay fixes the interleaving the live gate cannot control. Record a trace by starting the server with `TEXTMMO_REPLAY_RECORD=path`. Every dispatched game command, connection and disconnect becomes one JSONL row tagged with the world tick it ran on, and the header holds the seed and tick size. Play it on a fresh server (fresh `TEXTMMO_DATA_DIR`) with `TEXTMMO_REPLAY_PLAY=path`. The server drives the world one tick at a time under a logical clock and runs each command at its recorded tick. `TEXTMMO_REPLAY_OUT` names the result JSON, which defaults to `<trace>.replay.json` and carries the per-tick digests and the final fingerprint.
+
+```bash
+python src/ml/balance.py replay --trace path --repeats 2
+```
+
+The command runs the trace in two fresh servers and prints the same `determinism.same_seed.<seed>` check the gate uses. The check hashes the whole per-tick digest list, not just the final digest, so a mid-run divergence that reconverges still fails, and the command exits nonzero when the fingerprints differ. In replay mode the check stays blocking even where the live profile records equality as an observation. The replay fingerprint is the gate's simulation-only fingerprint with the wall-clock gauges stripped. Replay is opt-in and off by default, and a normal live run does not use it. The conductor replays recorded churn rows through `ChurnManager(replay=..., seed=...)`: agent ids, types and goal weights come from the trace, and each lifetime draw uses a per-agent stream instead of the shared global one.
+
 ## Generalist doctrine pilot
 
 `src/ml/generalist.py` supplies a generalist whose TRAINING reward is one signal summed across four archetype rewards, plus purist specialists trained on one archetype each. Registering the plugins is an explicit opt-in; the module has no runtime, gate, or reward-default hook. Its same-frame curves and pilot report are informational and never gate a run.

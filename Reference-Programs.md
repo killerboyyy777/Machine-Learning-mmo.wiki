@@ -8,9 +8,10 @@ All commands run from the repository root unless noted. `PYTHONPATH=src` is need
 
 ```text
 python src/ml/balance.py [--url URL] [--http-url HTTP_URL] [--gm-url GM_URL] [--profile PROFILE] [--out OUT] [--thresholds FILE] [--baseline FILE] [--seed N] [--save-measurements]
+python src/ml/balance.py replay --trace FILE [--repeats N] [--timeout S] [--profile PROFILE]
 ```
 
-Runs the balance harness against a live server. Subcommands are `matrix`, `run`, `evaluate`, `baseline`, and `scale-evidence`. `run` drives agents and writes measurements, `evaluate` scores them against thresholds and a baseline, and the rest list or capture inputs.
+Runs the balance harness against a live server. Subcommands are `matrix`, `run`, `evaluate`, `baseline`, `scale-evidence`, and `replay`. `run` drives agents and writes measurements, `evaluate` scores them against thresholds and a baseline, and the rest list or capture inputs. `replay` runs a recorded tick trace in fresh servers and checks same-seed equality. `--repeats` defaults to 2, and `--profile` defaults to `determinism-1h`, the profile whose determinism scope applies.
 
 [Balance measurement](Engine-Overview#balance-measurement)
 

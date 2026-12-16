@@ -40,6 +40,9 @@ Environment variables are read at startup. A boolean option is enabled by `1`, `
 | `TEXTMMO_TELEMETRY` | off | Conductor/soak only: write `telemetry.jsonl` for a run. |
 | `TEXTMMO_STRUCTURED_LOG` | off | Conductor/soak only: write the `structured.jsonl` event log. |
 | `TEXTMMO_RELOAD` | off | Conductor/soak only: watch the reload directory for changed checkpoints. |
+| `TEXTMMO_REPLAY_RECORD` | unset | Record every dispatched game command, connection and disconnect as a JSONL trace row, tagged with the world tick it ran on. Off by default. |
+| `TEXTMMO_REPLAY_PLAY` | unset | Replay a recorded trace on a fresh server under a logical clock, one tick at a time, running each command at its recorded tick. Use a fresh `TEXTMMO_DATA_DIR`. |
+| `TEXTMMO_REPLAY_OUT` | unset | Result JSON for a replay, defaulting to `<trace>.replay.json`. It carries the per-tick digests and the final fingerprint. |
 
 `src/server_config.json` holds the game's tuning knobs, and `src/ml/ml_config.json` holds agent reward shaping. Both files are versioned: `"version": 1` is the current envelope, and a file without a version is read as the pre-1.0 (v0) shape. Overrides are limited to keys declared in `src/config_schema.py`, nested under their own section, and inside that knob's min/max bounds. An unknown section or key, a misplaced key, a wrong type or an out-of-range value stops the server at startup with the file, section, key and value in the message; nothing falls back to the default. The old `AUTH_TOKEN_REQUIRED` file override is retired: `TEXTMMO_REQUIRE_TOKEN` is the only token switch. `--mode-config` takes the same kind of envelope, `{"version": 1, "modes": {mode: {knob: value}}}`; a bare `{mode: {knob: value}}` object is read as v0 with a warning for this cycle.
 
