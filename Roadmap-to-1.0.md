@@ -1,7 +1,5 @@
 # Roadmap to v1.0.0
 
-> Lint state: checked 2026-12-10 against `repo@f9625dc` (v0.50.0).
-
 This is the living feature roadmap to the first major release. It lists features only. Bug fixes, hardening and regressions come before features and never appear here. Add new features at any time, split or reorder them, and change any entry as evidence accumulates. A breaking change goes straight to the next major version.
 
 ## Versioning policy
@@ -44,17 +42,17 @@ The major bump comes from the stable engine contract and the breaking config cha
 
 These are candidates rather than commitments. Add any of them to a release above when the evidence supports it. For [#27](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/27), [#309](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/309), [#310](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/310) and [#311](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/311), the lead decision in the project brief keeps them deferred until each has a paired source or sink, a stable band and a ready seam.
 
-- Faction territory control. The #25 item is closed, and v0.47.0 delivered labels, not control. Control would move gold and spawn access, so it needs a liability rule and an upkeep sink. The gate must measure gold velocity and spawn access on several seeds. The conditional mid-ring room growth path may also need a re-baseline.
+- Faction territory control. Region labels exist, but nothing controls territory. Control would move gold and spawn access, so it needs a liability rule and an upkeep sink. The gate must measure gold velocity and spawn access on several seeds. The conditional mid-ring room growth path may also need a re-baseline.
 - [#27](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/27) Seasonal world events, invasions and resource rushes. A resource rush needs a matching sink before the gate will accept its faucet. Stability must hold through a full cycle on several seeds. A world chronicle could record major events for replay and dashboard views.
 - [#309](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/309) Proximity party synergy through exchange and contagion. Party members standing near each other would share regen and buffs up to a cap. It compounds with the ally, teamwork and companion bonuses, so the gate must measure the combined effect against the survival and progression bands.
 - [#310](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/310) NPC personality archetypes plus a relationship matrix. Per-pair affinity weights change which targets NPCs pick, so retargeting moves the death distribution. The gate must show that deaths per kill stays inside the band across seeds before the matrix lands.
 - [#311](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/311) World-clock environmental rhythm. A global oscillator would drive spawn rates, loot and risk-zone intensity. It needs a full-cycle stability run on several seeds, with each affected rate inside its band throughout the cycle.
-- [#307](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/307) Vitality scalar for agent and pet health. It was listed in v0.48.0 and did not ship. It needs a health signal shared by agents and companions, plus a survival band that covers both.
-- [#308](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/308) Mood-coupled upkeep and neglect mechanics. It was listed in v0.48.0 and did not ship. It needs a stable mood signal and a gate for gold velocity and survival before it returns to the sequence.
+- [#307](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/307) Vitality scalar for agent and pet health. It needs a health signal shared by agents and companions, plus a survival band that covers both.
+- [#308](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/308) Mood-coupled upkeep and neglect mechanics. It needs a stable mood signal and a gate for gold velocity and survival before it enters the sequence.
 - [#40](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/40) Hierarchical RL, manager and worker. GCRL provides the goal substrate, but the subgoal vocabulary and termination critic are undefined. It stays parked until both are specified.
 - [#42](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/42) Multi-agent RL, MAPPO and QMIX. Communication channels would change observations and the protocol, and the centralized critic has no data seam.
 - [#43](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/43) Meta-learning, MAML and Reptile. There is no task distribution, meta-batch or meta-optimizer. The dungeon generator produces floor plans, not training tasks.
-- [#44](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/44) Evolutionary agents, NEAT and CMA-ES. The issue makes this conditional on gradient methods failing, which the v0.44.0 gate did not show. It needs a new dependency and a speciation design.
+- [#44](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/44) Evolutionary agents, NEAT and CMA-ES. It ships only if gradient methods fail, and it needs a new dependency and a speciation design.
 - [#365](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/365) Multi-character agents, one brain controlling several characters. It needs a session model for several characters per connection and a decision on per-character versus per-brain attribution. It also overlaps [#42](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/42).
 - [#41](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/41) LM-guided RL, where the language model proposes actions and RL executes them. No provider, model, price or bounded fixture exists yet, and CI must not call an API, so this stays a concept.
 - [#323](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/323) An in-process single-exe test baseline with no ports.
@@ -66,7 +64,7 @@ These are candidates rather than commitments. Add any of them to a release above
 - Quest chains generated from world events and faction territory.
 - Deterministic seed pins per release for reproducible balance comparisons.
 - A standard soak-report format recording gates, bands and pass or fail per seed.
-- [#24](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/24) ML relative-position and threat-assessment observations. It needs a server threat and position data seam before its observation shape can change, so it leaves v0.43.0.
+- [#24](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/24) ML relative-position and threat-assessment observations. It needs a server threat and position data seam before its observation shape can change, so it waits on that seam.
 - [#348](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/348) System-wide gear and character power score, level-weighted. The owner decision of 2026-11-25 keeps it durably parked in milestone 13 with no consumer. If it is ever built, it stays in the display layer and never enters agent observations.
 - [#156](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/156) GE tax-funded item sink. It spends the same reserve sink that funds bank interest, so the two compete.
 - [#20](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/20) Optional SQLite persistence for scores and world state. It stays parked until a bottleneck arrives.

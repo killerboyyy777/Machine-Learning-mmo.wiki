@@ -110,5 +110,3 @@ The one-download idea started in [#323](https://github.com/killerboyyy777/Machin
 ## Release history
 
 Releases live in [GitHub Releases](https://github.com/killerboyyy777/Machine-Learning-mmo/releases). Each carries the notes for its version and the tag it was cut from.
-
-Through v0.13.0 the project also kept a `CHANGELOG.md` in this repository. It was retired so a version has one history rather than two. The file is still readable at the last commit that carried it: [`CHANGELOG.md` at 5677bc6](https://github.com/killerboyyy777/Machine-Learning-mmo/blob/5677bc6/CHANGELOG.md). That is where the detail behind the early releases lives, including anything before v0.6.0 and the longer form of the terse v0.6.0 to v0.8.0 notes.

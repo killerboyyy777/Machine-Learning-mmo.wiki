@@ -26,7 +26,9 @@ The package exposes two kinds of interface to its users:
 | [Reference-Programs](Reference-Programs) | The command-line entry points |
 | [Reference-Public-API](Reference-Public-API) | The declared public surface as JSON |
 
-Each entry gives the signature, what the export does, and a link to the Learn section behind it.
+Each entry gives the signature, what the export does, and a link to the Concepts section behind it.
+
+The wire and the client examples are reference too: [Protocol](Protocol) lists every client command and server message, and [Client-Recipes](Client-Recipes) has working Python and browser clients.
 
 ## Conventions
 

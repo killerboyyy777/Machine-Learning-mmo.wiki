@@ -1,6 +1,5 @@
 # Troubleshooting
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 ## Dashboard shows 0 players online
 

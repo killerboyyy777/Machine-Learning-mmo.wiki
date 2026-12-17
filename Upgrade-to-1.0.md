@@ -10,7 +10,7 @@ This page covers the move from the 0.x line to 1.x: what to back up, what change
 | `server_config.json`, `ml_config.json` | no version field (v0) | 1 |
 | `--mode-config` | bare `{mode: {...}}` (v0) | `{"version": 1, "modes": {...}}` |
 | Checkpoint `format_version` | absent or 1 | 1 |
-| Observation and action space | 228 / 69 at 0.50 | 228 / 69, frozen |
+| Observation and action space | 228 / 69 (varies across 0.x) | 228 / 69, frozen |
 
 ## Before you upgrade
 

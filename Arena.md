@@ -1,6 +1,5 @@
 # Arena
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 The arena is a second game mode. Instead of the shared open world, two sides
 fight in an instanced pit until one of them takes two rounds. It runs on the
@@ -156,17 +155,6 @@ so the dashboard and a connected client cannot disagree.
 
 ## Known limits
 
-- At `repo@0fee93a` (v0.48.0) there were no tournaments or seasons. The ladder
-  was a single standing and the history ring was the only record.
-  `repo@3fd2f15` ([#66](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/66),
-  v0.49.0, tagged at `repo@d38b8fe` on 2026-12-08) added
-  `src/ml/modes/tournament.py`, a record layer above the ladder: a season
-  closes after 24 matches, a tournament is a seeded 8-entrant bracket, and
-  state lives in `arena_tournaments.json` (version 2, at most 20 past
-  seasons, 50 tournaments and 500 history rows). It still adds no wire
-  command; since `repo@4d83e36` the server drives the record from its rated
-  matches (see Seasons and tournaments). `repo@5c3fb20`
-  (v0.49.1) fixed loader keys and merged migrated rating collisions.
 - A match id is an integer; there is no per-match URL beyond
   `/api/arena/<match_id>`.
 - Spectating is live only. A finished match keeps its history row, not its

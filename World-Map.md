@@ -1,16 +1,14 @@
 # World map (all 43 rooms)
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 Generated from `src/world.json` at `repo@0fee93a`; the file moved under
 `src/` at `repo@b9e3def` (2026-11-28). Purposes hand-checked against NPCs,
 shops, loot, and gather nodes. Move with `east`/`west`/`north`/`south`
 (or `move {dir}`); `up`/`down`/`enter` appear where listed.
 
-Since `repo@08c5c89` ([#25](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/25), v0.47.0), every room also carries a `region`
-label (`Town`, `Forest`, `Highlands`, `Harbor`, `Necropolis`) and an integer
+Every room carries a `region` label (`Town`, `Forest`, `Highlands`, `Harbor`, `Necropolis`) and an integer
 `density`; `world.json` sets `territory.density_radius` to 2. These are labels
-only. Territory control did not ship in v0.47.0.
+only. There is no territory control.
 
 Rooms marked (R) are rest areas (`rest` works there).
 

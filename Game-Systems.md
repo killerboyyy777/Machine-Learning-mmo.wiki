@@ -1,6 +1,5 @@
 # Game systems
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 ## Equipment slots
 
@@ -182,8 +181,7 @@ Servers that expose NPC telemetry publish `aggro_acquired`,
 `flee_succeeded` counts, so a bot's death can be traced to the transition
 that caused it rather than guessed at.
 
-`repo@00f5ed7` ([#1251](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1251), v0.47.0) added ambient, state-derived NPC barks. They
-are flavor only and carry no state.
+Ambient, state-derived NPC barks ([#1251](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1251)) are flavor only and carry no state.
 
 Rooms flagged `wild` in `world.json` are high-risk, high-reward ground:
 death there costs more (broader drops, larger score penalty), but only
@@ -215,10 +213,9 @@ de-level system).
 ## Companions
 
 Every player can keep **one active companion** at a time: a wolf, a pack
-mule, or a sheep. Since `repo@2467acd` ([#1282](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1282), v0.48.0), a player may store up
-to eight companions (`COMPANION_MAX_PER_PLAYER`), and breeding fills the extra
-slots. The older one-companion-total rule was superseded on 2026-12-05.
-Companions are persistent entities in `companions.json` (version 2 at
+mule, or a sheep. A player may store up
+to eight companions (`COMPANION_MAX_PER_PLAYER`, [#1282](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1282)), and breeding fills the extra
+slots. Companions are persistent entities in `companions.json` (version 2 at
 `repo@0fee93a`; version 1 rows still load; atomic save, bounded at 5000
 players), not temporary buffs. The file was version 1 before `repo@2467acd`
 added breeding records. A companion is adopted, summoned, and dismissed with
@@ -281,8 +278,8 @@ Companions level on their own share of the owner's progress ([#533](https://gith
 
 ### Breeding
 
-Since `repo@2467acd` ([#1282](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1282), v0.48.0), two owners in the same room can breed
-their active pets. An offer costs nothing; acceptance rechecks both players,
+Two owners in the same room can breed
+their active pets ([#1282](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/1282)). An offer costs nothing; acceptance rechecks both players,
 both pets, the room, health, traits and balances. Each owner pays a base of 40
 gold, rising toward 60 as that parent's health falls (48 at the 60 percent
 floor). Both pets must be awake and at least 60 percent healthy, their passives
@@ -307,9 +304,9 @@ before either state file is written; reconciliation applies each side at most
 once. See [[Protocol]] for the wire shapes.
 
 The Agents dashboard tab renders lifetime lineage from
-`/api/state.companion_lineage` at `repo@e13a29c`
-([#317](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/317),
-v0.49.0): breeds, deepest chain, parents seen, depth distribution and
+`/api/state.companion_lineage`
+([#317](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/317)):
+breeds, deepest chain, parents seen, depth distribution and
 prolific parents. These are durable journal aggregates, not per-pet stats.
 
 ### Species passives
@@ -516,8 +513,8 @@ constant.
 
 ## Unverified claims
 
-`repo@847c929` ([#627](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/627), v0.47.0) added a claim channel separate from verified
-intel. It is off unless `TEXTMMO_CLAIMS` is truthy. `claim send` costs a sunk
+A claim channel separate from verified
+intel ([#627](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/627)) is off unless `TEXTMMO_CLAIMS` is truthy. `claim send` costs a sunk
 5 percent of the stated worth, at least 1 gold, and grants no bonus to the
 sender or the reader. Kinds are `route`, `price` and `loot`; a route claim must
 name a real room and one of its exits, and a price claim must name a known

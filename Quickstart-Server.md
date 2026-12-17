@@ -24,7 +24,7 @@ Nothing. Running from a checkout needs Python 3.12 or newer.
 
 2. Open http://localhost:8766/ for the dashboard.
 
-3. Connect a client to `ws://localhost:8765`. The ML stack and the terminal harness are clients too, so the next quick starts can use this same server.
+3. Connect a client to `ws://localhost:8765`. The ML stack and the terminal harness are clients too, so the next quickstarts can use this same server.
 
 4. Stop the server with Ctrl+C.
 

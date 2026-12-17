@@ -1,6 +1,6 @@
 # Programs
 
-The command-line entry points. Each signature lists the core options, and the help output (`--help`) has the rest. The quick starts show them in use.
+The command-line entry points. Each signature lists the core options, and the help output (`--help`) has the rest. The quickstarts show them in use.
 
 All commands run from the repository root unless noted. `PYTHONPATH=src` is needed for the `-m` forms.
 

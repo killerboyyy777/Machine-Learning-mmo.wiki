@@ -1,6 +1,5 @@
 # Companion DroneLang
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 **DroneLang** is a flat IF/ELSE script grammar driving companion behaviour
 ([#534](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/534)). Scripts are stored per-companion and evaluated on each tick

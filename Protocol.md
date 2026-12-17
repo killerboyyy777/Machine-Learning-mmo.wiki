@@ -1,6 +1,5 @@
 # Protocol reference
 
-> Lint state: code claims verified at `repo@0fee93a` (v0.48.0, 2026-12-05); re-checked 2026-12-08 at `repo@4f94045` (v0.49.1). Later changes name their commit.
 
 Every message is JSON. Client -> server messages have a `cmd` field;
 server -> client messages have a `type` field. Directions use FULL names
@@ -251,9 +250,8 @@ Server -> client messages have a `type` field:
   the number of guilds running a non-default permission table.
 - `companion_lineage` appears on `/api/state` (not the WebSocket stream):
   `breeds`, `parents`, `max_depth`, `depth` rows (`depth`, `offspring`) and
-  up to ten `prolific` rows (`parent`, `offspring`). Added at `repo@e13a29c`
-  ([#317](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/317),
-  v0.49.0); journal compaction keeps the lifetime counts (`repo@dff7610`).
+  up to ten `prolific` rows (`parent`, `offspring`). Journal compaction
+  keeps the lifetime counts (`repo@dff7610`).
 - `arena` is the reply to `arena status`: `in_match`, `queues` (`{"1v1": n,
   "2v2": n}`), `queued` (`"1v1"`, `"2v2"` or null), `rating`, `matches`,
   `provisional`, `rank` (null while unrated) and `watching`; while in a match it

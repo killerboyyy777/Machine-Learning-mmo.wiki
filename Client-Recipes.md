@@ -1,6 +1,5 @@
 # Client recipes
 
-> Lint state: restored 2026-12-09 from the pre-restructure Getting-Started page; checked against `repo@ee5f78f` (master).
 
 Any client is a WebSocket connection speaking JSON. It sends objects with a `cmd` field, and the server replies with objects that carry a `type` field. [[Protocol]] is the full command and message reference. These recipes are the shortest working starting points.
 
