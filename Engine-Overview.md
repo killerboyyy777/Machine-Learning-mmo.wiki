@@ -293,3 +293,19 @@ Training reward is not an evaluation score. Because the generalist reward adds a
 `pilot_report` makes the distinction explicit. With `objective` set, its curves are cumulative outcomes on one common objective from separate per-policy trajectories on matched seeds and frames, and a positive lead is a genuine outcome difference. Without `objective`, curves are treated as training rewards and the generalist is reduced to a weighted average across its active archetypes, so summing more axes cannot manufacture a lead and the verdict stays inconclusive. Curves of unequal length are rejected as `misaligned_data` instead of being compared over a common prefix.
 
 The same-frame training-reward comparison is provisional: it carries no honest performance claim. A lead counts only once it survives this normalization on a common objective; otherwise the pilot does not compare generalist and purist performance.
+
+## Prior art
+
+We surveyed comparable projects during design and borrowed ideas, never code. We share no code with any of them, and any resemblance is design-level.
+
+- SpaceMolt shaped the agent-facing interface: a manual written for agents, structured tool errors, and marketplace and social ergonomics that work for a model.
+- Neural MMO shaped persistent multi-agent worlds and merge-style checkpoint comparisons.
+- Melting Pot shaped evaluation against held-out partners and robust aggregates.
+- Crafter and Craftax shaped reward-agnostic milestone scoring and fast iteration.
+- The NetHack Learning Environment, Jericho and TextWorld shaped our view that long-horizon competence is unsolved: keep symbolic baselines on the board and mask actions the agent cannot take.
+- AI Town and Generative Agents, and Concordia, shaped memory with provenance and an authoritative referee that hands agents read-only context.
+- Voyager shaped curriculum plus reusable skills.
+- Evennia and Ranvier shaped the split between transport and simulation.
+- PettingZoo, CleanRL and Tianshou shaped minimal versioned APIs and single-file reference implementations.
+
+These are design debts we are glad to name. Each project's own license governs its code, and none of it is ours.
