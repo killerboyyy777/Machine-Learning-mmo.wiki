@@ -40,7 +40,7 @@ Environment variables are read at startup. A boolean option is enabled by `1`, `
 | `TEXTMMO_TELEMETRY` | off | Conductor/soak only: write `telemetry.jsonl` for a run. |
 | `TEXTMMO_STRUCTURED_LOG` | off | Conductor/soak only: write the `structured.jsonl` event log. |
 | `TEXTMMO_RELOAD` | off | Conductor/soak only: watch the reload directory for changed checkpoints. |
-| `TEXTMMO_REPLAY_RECORD` | unset | Record every dispatched game command, connection and disconnect as a JSONL trace row, tagged with the world tick it ran on. Off by default. |
+| `TEXTMMO_REPLAY_RECORD` | unset | Record every dispatched game command, connection and disconnect as a JSONL trace row, tagged with the world tick it ran on. A successful login also records a non-secret auth row, so a token-gated trace replays under the same gate without keeping the token. Off by default. |
 | `TEXTMMO_REPLAY_PLAY` | unset | Replay a recorded trace on a fresh server under a logical clock, one tick at a time, running each command at its recorded tick. Use a fresh `TEXTMMO_DATA_DIR`. |
 | `TEXTMMO_REPLAY_OUT` | unset | Result JSON for a replay, defaulting to `<trace>.replay.json`. It carries the per-tick digests and the final fingerprint. |
 

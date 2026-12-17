@@ -95,7 +95,7 @@ score, both team rosters and the landed delta per name.
 ## Seasons and tournaments
 
 The arena is played in seasons, and the server owns the season path since
-`repo@4d83e36` (1.0). Every rated match, a win, a loss, a draw or a forfeit,
+`repo@4d83e36`. Every rated match, a win, a loss, a draw or a forfeit,
 is folded into the season record in `arena_tournaments.json`: one league bout
 per cross-team pair, so a 2v2 match records four and a 1v1 match records one.
 A season closes at 24 bouts. The server then runs a seeded single-elimination

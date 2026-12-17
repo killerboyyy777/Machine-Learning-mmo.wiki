@@ -8,7 +8,7 @@ server -> client messages have a `type` field. Directions use FULL names
 
 ## Versioning
 
-Wire-protocol version is **2** (`PROTOCOL_VERSION` in `src/server.py`; `src/ml/ml_env.py` takes the same constant from it, so the two cannot drift). Version 2 is frozen for the 1.x line: a v3 is a 2.0 change unless a security fix forces one. Clients SHOULD send their version on login (`{"cmd": "login", "name": ..., "protocol_version": 2}`); the server echoes its own version plus the client's in the `welcome` event. A mismatch warns, it never refuses: the welcome carries `version_mismatch`, the session continues, and the ML env reports `version_match` in step info. Old version-less clients keep working unchanged.
+Wire-protocol version is **2** (`PROTOCOL_VERSION` in `src/protocol.py`; `src/server.py` and `src/ml/ml_env.py` import the same constant, so the copies cannot drift). Version 2 is frozen for the 1.x line: a v3 is a 2.0 change unless a security fix forces one. Clients SHOULD send their version on login (`{"cmd": "login", "name": ..., "protocol_version": 2}`); the server echoes its own version plus the client's in the `welcome` event. A mismatch warns, it never refuses: the welcome carries `version_mismatch`, the session continues, and the ML env reports `version_match` in step info. Old version-less clients keep working unchanged.
 
 The v2 shape is pinned by a golden session (`tests/fixtures/protocol/v2_session.json`, replayed by `tests/test_protocol_golden.py`): the recorded client commands must still be known and the recorded server events must still parse into the same state, so a field rename fails offline instead of only in the live suite.
 
@@ -214,7 +214,7 @@ A spectator is read-only: while `arena_spectating` is set, every command except
 `watch`, `unwatch` and `leave` are allowed. See [[Arena]] for the match rules,
 the rating ladder and what an audience may see.
 
-At `repo@4d83e36` (1.0) the tournament and season record is still not a wire
+At `repo@4d83e36` the tournament and season record is still not a wire
 command. `arena` takes only the actions above; the server drives the record in
 `src/ml/modes/tournament.py` from its rated matches and publishes it in the
 `/api/state` arena block.

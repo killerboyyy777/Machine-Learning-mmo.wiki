@@ -99,7 +99,7 @@ Manages isolated agent tasks with fault recovery. It owns policy timeouts and re
 ## geometric_lifetime
 
 ```python
-def geometric_lifetime(mean_episodes):
+def geometric_lifetime(mean_episodes, rng=None):
 ```
 
 Draws an agent lifetime in episodes from a geometric distribution with the given mean.
@@ -109,7 +109,7 @@ Draws an agent lifetime in episodes from a geometric distribution with the given
 ## poisson_interval
 
 ```python
-def poisson_interval(rate_per_minute):
+def poisson_interval(rate_per_minute, rng=None):
 ```
 
 Draws the next inter-arrival time in seconds for a Poisson process at the given rate.
@@ -119,7 +119,7 @@ Draws the next inter-arrival time in seconds for a Poisson process at the given 
 ## wave_startup
 
 ```python
-def wave_startup(count, wave_size, wave_delay_seconds):
+def wave_startup(count, wave_size, wave_delay_seconds, rng=None):
 ```
 
 Generates per-agent waits for a wave-based startup, so a large population comes up in bounded batches.

@@ -36,3 +36,7 @@ The documentation has four parts, and each owns one kind of fact.
 These pages moved out of the main repository on 2026-12-09. The repository keeps the README landing page, the contributor files GitHub surfaces (CONTRIBUTING, SECURITY, CODE_OF_CONDUCT), and the plugin contract beside the plugin code. Everything a reader needs beyond that lives here.
 
 The wiki is a separate git repository, so a docs change is a wiki commit, not a pull request. Before pushing, check the links: every `[[Page]]` and every relative link must resolve to a page or anchor in this repository. The repository's Docs Check workflow still covers the files left there: codespell, an offline link check and a README render.
+
+## Keeping the wiki current
+
+A release updates every page that states a fact: the quick starts (commands and ports), Operations (environment table and release history), the Reference pages (exports and signatures), Glossary (terms), Roadmap-to-1.0 (features only) and the release plan. Keep one plan page, `<version>-plan.md`, and delete the previous one in the same push; older records stay in the wiki repository's git history. Home and index list every page, so update both when a page is added or removed. Push directly to the wiki repository as killerboyyy777-agent. No pull request. Keep environment, machine and harness details out of these public pages.

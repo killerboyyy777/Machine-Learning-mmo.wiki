@@ -40,7 +40,7 @@ End result: a custom agent plugin registered and running inside a soak.
    python src/ml/conductor/soak.py --agents 4 --duration 20 --min-agents 1 --slot hello:speed=5
    ```
 
-4. Point at another directory with `--plugin-dir`.
+4. Point at another directory with `--plugin-dir`. In a source checkout it defaults to `plugins/`; an installed wheel has no writable copy of that folder, so it defaults to `plugins/` under the data directory (`TEXTMMO_DATA_DIR` or the working directory).
 
 ## The complete result
 
