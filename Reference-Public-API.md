@@ -2,6 +2,8 @@
 
 The declared public surface, moved here with the reference docs. `public-api.json` sits beside this page in the wiki repository. The `versions` object pins the extension API version for each export group: `ml.modes` and `ml.plugins` are at v1 for 1.0, enforced by `MODE_API_VERSION` and `PLUGIN_API_VERSION`.
 
+The checked snapshot of this surface lives in `tests/test_public_api.py`, with its golden in `tests/public_api_expected.json`. Regenerate the golden with `python tests/test_public_api.py --update`, only in a major release: a 1.x fix that must change a signature is a bug in the 1.0 plan, not a snapshot edit.
+
 ```json
 {
   "rule": "Public means what the package exposes to its users. Every name in a package __all__ is public. The remaining entries are the supported extension and programmatic interfaces, declared by hand and verified against the source. Each entry needs exactly one Reference heading named after it, on the listed page.",
