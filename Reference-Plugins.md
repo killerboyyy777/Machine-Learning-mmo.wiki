@@ -37,7 +37,7 @@ The v1 surface is the members above. Changing a signature or return contract is 
 PLUGIN_API_VERSION = 1
 ```
 
-The plugin API version this build implements. 1.0 pins it at 1: the v1 surface is `config_schema`, `act` or `select`, `goal_dim`, and the optional `on_episode_end`, `reward`, `learn`, `save` and `load` hooks. A plugin that declares no version of its own is admitted as v1 with a warning for this cycle; a newer major is refused at admission.
+The plugin API version this build implements. 1.0 pins it at 1: the v1 surface is `config_schema`, `act` or `select`, `goal_dim`, and the optional `on_episode_end`, `reward`, `learn`, `save` and `load` hooks. A plugin that declares no version of its own is admitted as v1 with a warning; that grace is removed in 2.0.0 ([#2363](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/2363), [ledger](Upgrade-to-1.0#the-10-deprecation-ledger)). A newer major is refused at admission.
 
 [Agents](Engine-Overview#agents)
 

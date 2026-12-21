@@ -42,7 +42,7 @@ Manages agent lifecycle: arrivals, deaths, and wave startup. It draws arrivals f
 class Conductor:
 ```
 
-Top-level orchestrator for large-scale agent management. It ties the registry, supervisor, churn, mixer, metrics, and PBT together against one server. `Conductor(pbt={})` enables PBT for custom experiments.
+Top-level orchestrator for large-scale agent management. It ties the registry, supervisor, churn, mixer, metrics, and PBT together against one server. `Conductor(pbt={})` enables PBT for custom experiments. The single `runner` argument is a legacy alias for one `runners` slot; it is removed in 2.0.0 ([#2365](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/2365), [ledger](Upgrade-to-1.0#the-10-deprecation-ledger)).
 
 [The conductor](Engine-Overview#the-conductor)
 

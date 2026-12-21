@@ -44,7 +44,7 @@ Every hook passes through by default: `initial_state()`, `spawn_room(ctx)`, `on_
 MODE_API_VERSION = 1
 ```
 
-The mode API version this build implements. 1.0 pins it at 1: the v1 hooks are `initial_state`, `spawn_room`, `on_login`, `on_respawn`, `on_tick`, `score_kill`, `score_death`, `on_kill`, `on_death` and `config_schema`, and `ModeContext.mode_state` is session-only. A mode that declares no version of its own is admitted as v1 with a warning for this cycle; a newer major is refused by [`select`](#select) and [`instantiate`](#instantiate).
+The mode API version this build implements. 1.0 pins it at 1: the v1 hooks are `initial_state`, `spawn_room`, `on_login`, `on_respawn`, `on_tick`, `score_kill`, `score_death`, `on_kill`, `on_death` and `config_schema`, and `ModeContext.mode_state` is session-only. A mode that declares no version of its own is admitted as v1 with a warning; that grace is removed in 2.0.0 ([#2362](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/2362), [ledger](Upgrade-to-1.0#the-10-deprecation-ledger)). A newer major is refused by [`select`](#select) and [`instantiate`](#instantiate).
 
 [Modes and tournaments](Engine-Overview#modes-and-tournaments)
 
@@ -104,7 +104,7 @@ Returns the isolated ledger for `name` in `store`, creating it when absent. A le
 def load_config(path):
 ```
 
-Reads the mode config from a JSON file. The 1.0 shape is `{"version": 1, "modes": {mode: {knob: value}}}`. A bare `{mode: {knob: value}}` object is the v0 shape and is read with a warning for this cycle. It returns `{}` for an empty path or an unusable file, and raises `ValueError` for a version this build does not know instead of half-reading it.
+Reads the mode config from a JSON file. The 1.0 shape is `{"version": 1, "modes": {mode: {knob: value}}}`. A bare `{mode: {knob: value}}` object is the v0 shape and is read with a warning; it is removed in 2.0.0 ([#2360](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/2360), [ledger](Upgrade-to-1.0#the-10-deprecation-ledger)). It returns `{}` for an empty path or an unusable file, and raises `ValueError` for a version this build does not know instead of half-reading it.
 
 [Modes and tournaments](Engine-Overview#modes-and-tournaments)
 

@@ -10,7 +10,7 @@ These entries need the training requirements (`pip install -r requirements-train
 
 ## Checkpoint compatibility
 
-`torch_agents.checkpoint` owns the payload. `format_version` is `1`, separate from the provenance dict, and a payload without it is read as version 1. Every refusal below leaves the agent unchanged.
+`torch_agents.checkpoint` owns the payload. `format_version` is `1`, separate from the provenance dict, and a payload without it is read as version 1. The pre-split names `ml_weights.json` and `ml_best.json` are still read when the current checkpoint file is absent; that fallback is removed in 2.0.0 ([#2364](https://github.com/killerboyyy777/Machine-Learning-mmo/issues/2364), [ledger](Upgrade-to-1.0#the-10-deprecation-ledger)). The absent-`format_version` default is kept, because a newer payload declares its version and is refused. Every refusal below leaves the agent unchanged.
 
 | Payload | Outcome |
 | --- | --- |
