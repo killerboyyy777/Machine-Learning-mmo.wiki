@@ -85,6 +85,7 @@ The server keeps durable state in JSON files in `TEXTMMO_DATA_DIR`, which defaul
 | File | Holds | Current version | Readable versions | Generations | On a newer version | If you delete it |
 | --- | --- | --- | --- | --- | --- | --- |
 | `scores.json` | Short-lived per-player scores, flushed every five seconds and evicted on a TTL. | 1 | 1 (an unversioned file reads as 1) | 3 | Not loaded; saves blocked until it is moved aside and the server restarts. | Player score entries reset; the next start begins with an empty table. |
+| `bank.json` | Bank interest clock (`last_interest_ts`), saved every 30 seconds. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | Banked credits stay in `scores.json`. The interest clock starts at the current time, capped by the newest payout stamp in `scores.json`, so the last unpaid period is not skipped. |
 | `arena.json` | Arena ratings, recent match history, and the clamp count. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | The ladder, history, and clamps reset to empty. |
 | `arena_tournaments.json` | Tournament records and the nested league book, including past seasons. | 2 | 1-2 | none | Left on disk; the server starts fresh and never writes it back. | Tournament history and league ratings are lost. |
 | `guilds.json` | Guilds, their vaults, and pending transfer offers with their rolling caps. | 1 | 1 | 1 | Not loaded; saves blocked until it is moved aside and the server restarts. | Guilds, vault balances and pending offers are lost. |
@@ -99,7 +100,7 @@ The server keeps durable state in JSON files in `TEXTMMO_DATA_DIR`, which defaul
 
 `world.json` and `server_config.json` are inputs you edit, not saved state.
 
-The rotated backups are safe to delete only while their primary file is present and valid: `scores.json.1`, `scores.json.2`, and `scores.json.3` are its three generations, while `companions.json`, `guilds.json`, `market.json`, `commissions.json`, `intel.json`, `claims.json`, `trust.json`, `freight.json`, and `arena.json` keep one `.1` copy each. A missing or unreadable primary falls back to a backup with a warning; a file written by a newer version is left on disk but not loaded. If both the primary and its backups are gone, that state is lost permanently. [Upgrade to 1.0](Upgrade-to-1.0) covers the 1.x save readers and the downgrade policy.
+The rotated backups are safe to delete only while their primary file is present and valid: `scores.json.1`, `scores.json.2`, and `scores.json.3` are its three generations, while `companions.json`, `guilds.json`, `market.json`, `commissions.json`, `intel.json`, `claims.json`, `trust.json`, `freight.json`, `arena.json`, and `bank.json` keep one `.1` copy each. A missing or unreadable primary falls back to a backup with a warning; a file written by a newer version is left on disk but not loaded. If both the primary and its backups are gone, that state is lost permanently. [Upgrade to 1.0](Upgrade-to-1.0) covers the 1.x save readers and the downgrade policy.
 
 <details>
 <summary>What the loaders do with damaged or old files</summary>

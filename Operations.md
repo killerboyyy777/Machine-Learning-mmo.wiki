@@ -25,7 +25,9 @@ Environment variables are read at startup. A boolean option is enabled by `1`, `
 | Variable | Default | Effect |
 | --- | --- | --- |
 | `TEXTMMO_GM_SEED` | `0` | World RNG seed and starting GM treasury. Set it for reproducible runs and the live tests. |
-| `TEXTMMO_DATA_DIR` | current directory | Directory for mutable state files and their backups (`scores.json`, `arena.json`, `guilds.json`, `freight.json`, `companions.json`, `breeding_journal.json`, `intel.json`, `claims.json`, `trust.json`, `market.json`, `commissions.json`). Bundled inputs (`world.json`, `server_config.json`, `ml/ml_config.json`) stay with the installed package. |
+| `TEXTMMO_DATA_DIR` | current directory | Directory for mutable state files and their backups (`scores.json`, `bank.json`, `arena.json`, `arena_tournaments.json`, `guilds.json`, `freight.json`, `companions.json`, `breeding_journal.json`, `intel.json`, `claims.json`, `trust.json`, `market.json`, `commissions.json`). Bundled inputs (`world.json`, `server_config.json`, `ml/ml_config.json`) stay with the installed package. |
+| `TEXTMMO_PLUGIN_DIR` | unset | Directory for drop-in plugins. When set, it replaces the default, which is `plugins/` beside a source checkout or `<TEXTMMO_DATA_DIR>/plugins` in an installed or frozen tree. |
+| `TEXTMMO_MODE` | unset | Ruleset for every session. Unset runs `base`, the passthrough mode; `--mode` takes precedence. An unknown name stops startup. |
 | `TEXTMMO_CLAIMS` | off | Enable the unverified claim channel. Guild members can then send claims for a sunk fee of 5 percent of the stated worth, at least 1 gold. The [protocol](Engine-Overview#the-protocol) section explains the channel. Verified `intel` is unaffected. |
 | `TEXTMMO_GM_HOST` | `127.0.0.1` | Bind address for the GM stream on port 8767. That stream has no auth, so `0.0.0.0` opts into Docker-network reachability only; keep the port unpublished (see [SECURITY.md](https://github.com/killerboyyy777/Machine-Learning-mmo/blob/master/SECURITY.md)). |
 | `TEXTMMO_HTTP_HOST` | `127.0.0.1` | Bind address for the dashboard on port 8766. The dashboard has no auth, so `0.0.0.0` opts into LAN exposure. Passing `--http-host` to `src/server.py` does the same (see [SECURITY.md](https://github.com/killerboyyy777/Machine-Learning-mmo/blob/master/SECURITY.md)). |
@@ -33,13 +35,19 @@ Environment variables are read at startup. A boolean option is enabled by `1`, `
 | `TEXTMMO_ML_AUTH_SECRET` | per-user file `~/.textmmo/ml_auth_secret` | Secret that keys the login tokens of ML harness characters. Set the same value on every host of a distributed run. A token is an HMAC of the character name under this secret, never a hash of the public name, so a character keeps its account across restarts. An unreadable or empty secret stops the run. |
 | `TEXTMMO_ALLOW_LEGACY_TOKEN_CLAIM` | off | Security-sensitive: let an account with no stored token hash claim a token at login. Off by default; only a server that never issued tokens should enable it. It is kept, because it is the only recovery path for a pre-binding account; see the [deprecation ledger](Upgrade-to-1.0#the-10-deprecation-ledger). |
 | `TEXTMMO_MAX_CONNECTIONS` | `1000` | Cap on total connections. |
+| `TEXTMMO_MAX_PEER_CONNECTIONS` | `256` | Cap on connections from one peer address on the game port. The server refuses a new socket once this cap or `TEXTMMO_MAX_CONNECTIONS` is reached. |
 | `TEXTMMO_MAX_ROOM_PLAYERS` | `12` | Cap on players per room. |
 | `TEXTMMO_OUTBOUND_QUEUE` | `64` | Cap on the outbound queue. |
+| `TEXTMMO_OUTBOUND_BYTES` | `1 << 20` (1048576) | Byte cap on a connection's outbound queue, with a minimum of 4096 bytes. The server drops the oldest queued messages first when a new one would exceed the cap. |
+| `TEXTMMO_LOGIN_TIMEOUT` | `120` | Seconds an unauthenticated connection has before the game port closes it. The first well-formed command grants one more window, and logged-in sessions are exempt. |
 | `TEXTMMO_VERBOSE` | off | Print extra server logs and full tracebacks for handler errors. |
 | `TEXTMMO_LOG_FILE` | unset | Append server stdout and stderr to this file instead of the console. |
 | `TEXTMMO_METRICS` | off | Serve `/metrics` on the dashboard port. Passing `--metrics` to `src/server.py` does the same; see [Observability](#observability). |
 | `TEXTMMO_TELEMETRY` | off | Conductor/soak only: write `telemetry.jsonl` for a run. |
 | `TEXTMMO_STRUCTURED_LOG` | off | Conductor/soak only: write the `structured.jsonl` event log. |
+| `TEXTMMO_REGISTRY_BACKEND` | `memory` | Conductor only. Choose the agent registry backend. Unset, `memory`, `inprocess`, or `in-process` keeps the registry in one process; `redis` shares it across conductors. Any other name stops startup. |
+| `TEXTMMO_REDIS_URL` | unset | Conductor only, used with `TEXTMMO_REGISTRY_BACKEND=redis`. Redis client URL for the shared registry. Unset uses `redis://localhost:6379/0`. |
+| `TEXTMMO_DISTRIBUTED` | off | Torch training only. Set to `1` to accept torchrun's `RANK`, `WORLD_SIZE`, and `LOCAL_RANK` variables. Off leaves the trainer at rank 0 of a single-rank run even when those variables are set; `--distributed` enables multi-rank training too. |
 | `TEXTMMO_RELOAD` | off | Conductor/soak only: watch the reload directory for changed checkpoints. |
 | `TEXTMMO_REPLAY_RECORD` | unset | Record every dispatched game command, connection and disconnect as a JSONL trace row, tagged with the world tick it ran on. A successful login also records a non-secret auth row, so a token-gated trace replays under the same gate without keeping the token. Off by default. |
 | `TEXTMMO_REPLAY_PLAY` | unset | Replay a recorded trace on a fresh server under a logical clock, one tick at a time, running each command at its recorded tick. Use a fresh `TEXTMMO_DATA_DIR`. |

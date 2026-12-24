@@ -59,7 +59,7 @@ A world hash mismatch is a different note. It means `world.json` changed, not th
 
 ### Save files
 
-Current versions: `scores.json` 1, `arena.json` 1, `arena_tournaments.json` 2 (reads 1-2), `guilds.json` 1, `market.json` 1, `commissions.json` 1, `companions.json` 2 (reads 1-2), `breeding_journal.json` 1, `intel.json` 1, `claims.json` 1, `trust.json` 1, `freight.json` 1. [Engine-Overview: Save files and backups](Engine-Overview#save-files-and-backups) has the full table with generations and what each file loses if deleted.
+Current versions: `scores.json` 1, `arena.json` 1, `arena_tournaments.json` 2 (reads 1-2), `guilds.json` 1, `market.json` 1, `commissions.json` 1, `companions.json` 2 (reads 1-2), `breeding_journal.json` 1, `intel.json` 1, `claims.json` 1, `trust.json` 1, `freight.json` 1, `bank.json` 1. [Engine-Overview: Save files and backups](Engine-Overview#save-files-and-backups) has the full table with generations and what each file loses if deleted.
 
 A 1.x server reads every version a 0.x release wrote for a file, up to the current version. An unversioned `scores.json` reads as version 1.
 
